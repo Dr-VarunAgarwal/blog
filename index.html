@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>lucidité — Varun Agarwal</title>
 <meta name="description" content="Varun Agarwal's personal site — books, travel photography, field notes, and other things found along the way.">
-<meta name="theme-color" content="#f1e7d2">
+<meta name="theme-color" content="#f1e7d2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17150f" media="(prefers-color-scheme: dark)">
 <link rel="alternate" type="application/rss+xml" title="lucidité" href="https://blog.varunagarwal.com/feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="lucidité">
@@ -56,6 +57,21 @@
     --rule-strong: rgba(42,36,28,0.28);
     --hover: var(--oxblood);
     --max: 760px;
+  }
+  /* night: same paper-and-ink idea, inverted — warm dark paper, cream ink */
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper: #17150f;
+      --paper-soft: #221e16;
+      --text-on-paper: #e9dfca;
+      --muted-on-paper: rgba(233,223,202,0.58);
+      --title-blue: #7fb0c4;
+      --title-orange: #e8813f;
+      --rule: rgba(233,223,202,0.14);
+      --rule-strong: rgba(233,223,202,0.26);
+      --hover: #d98a7e;
+    }
+    h1.title, h1.title .title-script{ background-blend-mode:normal; }
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
@@ -361,6 +377,13 @@
   [data-sec="notes"] { --sec-color:#a14a4a; }
   [data-sec="paws"]  { --sec-color:#b5572e; }
   [data-sec="site"]  { --sec-color:#9a7a38; }
+  @media (prefers-color-scheme: dark){
+    [data-sec="wander"]{ --sec-color:#7fb0c4; }
+    [data-sec="books"] { --sec-color:#8fbf9c; }
+    [data-sec="notes"] { --sec-color:#d98a7e; }
+    [data-sec="paws"]  { --sec-color:#e39a6e; }
+    [data-sec="site"]  { --sec-color:var(--gold); }
+  }
 </style>
 </head>
 <body>

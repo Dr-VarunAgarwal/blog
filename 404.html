@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Not found — lucidité</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f1e7d2">
+<meta name="theme-color" content="#f1e7d2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17150f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,480;1,9..144,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -13,6 +14,9 @@
   :root{
     --paper:#f1e7d2; --text:#2a241c; --muted:rgba(42,36,28,0.55);
     --rule:rgba(42,36,28,0.2); --accent:#7b3131; --blue:#3f7286;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --paper:#17150f; --text:#e9dfca; --muted:rgba(233,223,202,0.58); --rule:rgba(233,223,202,0.2); --accent:#d98a7e; --blue:#7fb0c4; }
   }
   *{box-sizing:border-box;}
   html,body{margin:0;}

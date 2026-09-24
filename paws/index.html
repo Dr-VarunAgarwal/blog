@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paws — lucidité</title>
 <meta name="description" content="Pets — photos by Varun Agarwal.">
-<meta name="theme-color" content="#f1e7d2">
+<meta name="theme-color" content="#f1e7d2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17150f" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="lucidité">
 <meta property="og:url" content="https://blog.varunagarwal.com/paws/">
@@ -54,6 +55,23 @@
     --muted-on-paper: rgba(42,36,28,0.55);
     --muted-on-dark: rgba(241,231,210,0.68);
     --max: 760px;
+    --cream: #f1e7d2;
+    --rule: rgba(42,36,28,0.16);
+    --rule-strong: rgba(42,36,28,0.28);
+  }
+  /* night: same paper-and-ink idea, inverted (matches the hub) */
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper: #17150f;
+      --paper-soft: #221e16;
+      --text-on-paper: #e9dfca;
+      --muted-on-paper: rgba(233,223,202,0.58);
+      --rule: rgba(233,223,202,0.14);
+      --rule-strong: rgba(233,223,202,0.26);
+      --clay-deep: #e39a6e;
+      --caramel: #d0a060;
+      --caramel-deep: #e0b77a;
+    }
   }
   *{ box-sizing: border-box; }
   body{
@@ -69,7 +87,7 @@
 
   header.site-header{
     padding: 1.1rem 1.5rem 0.9rem;
-    border-bottom: 1px solid rgba(42,36,28,0.16);
+    border-bottom: 1px solid var(--rule);
   }
   header.site-header .wrap{ display: flex; justify-content: space-between; align-items: baseline; }
   .back-link{
@@ -132,13 +150,13 @@
     padding: 0.6rem 1.1rem 0.75rem;
     background: var(--card-color);
     font-family: "Fraunces", serif; font-style: italic; font-weight: 500; font-size: 1.3rem;
-    color: var(--paper); line-height: 1.15;
+    color: var(--cream); line-height: 1.15;
   }
   .pet-card:hover .pet-name{ color: var(--gold); }
   .pet-card-body{
     padding: 1rem 1.1rem 1.35rem;
     background: var(--card-color);
-    color: var(--paper);
+    color: var(--cream);
   }
   .pet-tag{
     font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase;
@@ -152,7 +170,7 @@
   .upcoming-card{
     max-width: var(--max); margin: 1.5rem auto 0;
     padding: 0.85rem 1.1rem;
-    border: 2px dashed rgba(42,36,28,0.28);
+    border: 2px dashed var(--rule-strong);
     border-radius: 8px;
   }
   @media(min-width:640px){ .upcoming-card{ padding: 1.1rem 1.35rem; } }
@@ -175,7 +193,7 @@
   footer{
     max-width: var(--max); margin: 2rem auto 0; padding: 1.25rem 1.5rem 1.5rem;
     color: var(--muted-on-paper); font-size: 0.7rem; letter-spacing: 0.04em;
-    border-top: 1px solid rgba(42,36,28,0.14);
+    border-top: 1px solid var(--rule);
     text-align: center;
   }
   @media(min-width:640px){ footer{ margin: 3rem auto 0; padding: 2rem 1.5rem 3.5rem; } }

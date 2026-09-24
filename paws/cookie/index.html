@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>🍪 — lucidité</title>
 <meta name="description" content="A cat, remembered with a cookie emoji — photos by Varun Agarwal.">
-<meta name="theme-color" content="#f1e7d2">
+<meta name="theme-color" content="#f1e7d2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17150f" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="lucidité">
 <meta property="og:url" content="https://blog.varunagarwal.com/paws/cookie/">
@@ -55,6 +56,23 @@
     --text-on-paper: #2a241c;
     --muted-on-paper: rgba(42,36,28,0.55);
     --max: 1080px;
+    --cream: #f1e7d2;
+    --rule: rgba(42,36,28,0.16);
+    --rule-strong: rgba(42,36,28,0.28);
+  }
+  /* night: same paper-and-ink idea, inverted (matches the hub) */
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper: #17150f;
+      --paper-soft: #221e16;
+      --text-on-paper: #e9dfca;
+      --muted-on-paper: rgba(233,223,202,0.58);
+      --rule: rgba(233,223,202,0.14);
+      --rule-strong: rgba(233,223,202,0.26);
+      --clay-deep: #e39a6e;
+      --caramel: #d0a060;
+      --caramel-deep: #e0b77a;
+    }
   }
   *{ box-sizing: border-box; }
   html{ scroll-behavior: smooth; }
@@ -71,7 +89,7 @@
 
   header.site-header{
     padding: 1.1rem 1.5rem 0.9rem;
-    border-bottom: 1px solid rgba(42,36,28,0.16);
+    border-bottom: 1px solid var(--rule);
   }
   header.site-header .wrap{ display: flex; justify-content: space-between; align-items: baseline; }
   .back-link{
@@ -118,7 +136,7 @@
     border-radius: 6px;
     overflow: hidden;
     background: var(--paper-soft);
-    border: 1px solid rgba(42,36,28,0.1);
+    border: 1px solid var(--rule);
   }
   figure.photo img{
     display: block; width: 100%; height: auto;
@@ -140,7 +158,7 @@
   footer{
     max-width: var(--max); margin: 2rem auto 0; padding: 1.25rem 1.5rem 1.5rem;
     color: var(--muted-on-paper); font-size: 0.7rem; letter-spacing: 0.04em;
-    border-top: 1px solid rgba(42,36,28,0.14);
+    border-top: 1px solid var(--rule);
     text-align: center;
   }
   @media(min-width:640px){
