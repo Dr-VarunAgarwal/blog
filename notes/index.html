@@ -95,6 +95,7 @@
     {name:'Captain Claw on Switch', slug:'captain-claw-switch', status:'live', category:'gadget', date:'2026-10-11', blurb:'An AI-generated summary of porting a 1997 pirate-cat platformer to the Nintendo Switch as native homebrew. AI involvement: 7/7.'},
     {name:'Brick Game', slug:'brick', status:'live', category:'gadget', date:'2026-10-03', blurb:'A playable rebuild of the pocket Brick Game handheld: twelve games, ten speeds, ten levels, a clear shell and a battery door that opens.'},
     {name:'Conversations', slug:'conversations', status:'live', category:'essay', date:'2026-08-16', blurb:"Things I keep turning over out loud. First up — whose idea is it anyway?"},
+    {name:'Lab2Life', url:'https://varunagarwal.com/lab2life/', status:'live', category:'essay', tag:'Curation', date:'2026-11-23', blurb:"I was curious about how scientific discoveries actually affect and change the world around us. One instance that comes to mind is atomic switches: I remember reading that news and being wowed, unaware of how it could change the world. So I curated a set of scientific discoveries, when they came into real-world use, and how they have impacted other discoveries over time. Partly researched by Gemini and Claude, conceptualised by me."},
     {name:'WordPress blog', status:'locked', url:'https://arnuv.wordpress.com/', meta:'arnuv.wordpress.com'},
   ];
 
@@ -107,9 +108,9 @@
     const isLocked = e.status === 'locked';
     const clickable = isLive || isLocked;
     const tagClass = isLocked ? 'locked' : (!isLive ? 'coming' : (e.category === 'essay' ? 'essay' : 'gadget'));
-    const tagLabel = isLocked ? 'Blog' : (isLive ? (e.category === 'essay' ? 'Essay' : 'Gadget') : 'Coming soon');
-    const href = isLocked ? e.url : `${e.slug}/`;
-    const linkAttrs = isLocked ? ' target="_blank" rel="noopener"' : '';
+    const tagLabel = e.tag || (isLocked ? 'Blog' : (isLive ? (e.category === 'essay' ? 'Essay' : 'Gadget') : 'Coming soon'));
+    const href = e.url || `${e.slug}/`;
+    const linkAttrs = e.url ? ' target="_blank" rel="noopener"' : '';
     const inner = `
       <span class="retro-tag ${tagClass}">${tagLabel}</span>
       <div class="entry-header">
