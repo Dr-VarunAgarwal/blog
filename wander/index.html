@@ -632,6 +632,12 @@
   }
   .viewer-handle{ width:48px; height:4px; background:rgba(255,255,255,0.3); border-radius:100px; }
 </style>
+<style>
+/* page transitions: a soft cross-fade between pages on the same family of sites (ignored by browsers without support) */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+</style>
 </head>
 <body>
 
@@ -858,7 +864,7 @@ const HEADER_PHOTOS = [
   {src:'udupi/img/01-lake-boats-aerial.jpg', coords:'13.3409°N, 74.7421°E'},
   {src:'urotrip2026/amsterdam-film/img/06-canal-at-dusk.jpg', coords:'52.3676°N, 4.9041°E'},
   {src:'urotrip2026/berlin/img/12-skyline-fernsehturm.jpg', coords:'52.5200°N, 13.4050°E'},
-  {src:'urotrip2026/east-side-gallery/img/15-the-kiss.jpg', coords:'52.5029°N, 13.4393°E'},
+  {src:'urotrip2026/east-side-gallery/img/07-dawn-of-peace.jpg', coords:'52.5029°N, 13.4393°E'},
   {src:'urotrip2026/prague/img/32-charles-bridge-view.jpg', coords:'50.0909°N, 14.4005°E'},
   {src:'urotrip2026/prague/img/53-river-panorama.jpg', coords:'50.0960°N, 14.4180°E'},
 ];
