@@ -178,6 +178,29 @@
   .hint-row .sw.aside{ background:#fff; border:1px solid var(--line); }
   .hint-row .sw.hero{ background:var(--bg-deep); border:2px solid var(--accent); }
 
+  /* ---------- scroll-driven motion: panels settle in as they reach the viewport
+     and ease back as they leave; each photo drifts a touch against its frame.
+     Pure CSS, tied to the strip's own scrolling. Skipped without support or
+     when the visitor prefers reduced motion. ---------- */
+  @supports (animation-timeline: view(inline)){
+    @media (prefers-reduced-motion:no-preference){
+      @keyframes wall-in { from{ opacity:.18; translate:0 26px; } to{ opacity:1; translate:0 0; } }
+      @keyframes wall-out{ from{ opacity:1; } to{ opacity:.3; } }
+      @keyframes wall-drift{ from{ translate:-5% 0; } to{ translate:5% 0; } }
+      .panel{
+        animation:wall-in linear, wall-out linear;
+        animation-fill-mode:backwards, forwards;
+        animation-timeline:view(inline), view(inline);
+        animation-range:entry 0% entry 45%, exit 55% exit 100%;
+      }
+      .panel-photo{
+        scale:1.12;
+        animation:wall-drift linear both;
+        animation-timeline:view(inline);
+      }
+    }
+  }
+
   /* ---------- scroll progress: start of the gallery -> the bridge ---------- */
   .progress-row{
     max-width:640px; margin:1.1rem auto 0; padding:0 1.3rem;
