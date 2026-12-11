@@ -6,13 +6,13 @@
   <atom:link href="https://blog.varunagarwal.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>New things filed across Varun Agarwal's sites: photos, books, notes.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 23 Nov 2026 07:08:13 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 22 Nov 2026 18:30:00 GMT</lastBuildDate>
   <item>
-    <title>Notes: Lab2Life</title>
+    <title>Projects: Lab2Life</title>
     <link>https://blog.varunagarwal.com/projects/lab2life/</link>
     <guid isPermaLink="false">https://blog.varunagarwal.com/projects/lab2life/#2026-11-23</guid>
-    <pubDate>Mon, 23 Nov 2026 07:08:13 GMT</pubDate>
-    <description>&lt;p&gt;I was curious about how scientific discoveries actually affect and change the world around us. One instance that comes to mind is atomic switches: I remember reading that news and being wowed, unaware of how it could change the world. So I curated a set of scientific discoveries, when they came into real-world use, and how they have impacted other discoveries over time. Partly researched by Gemini and Claude, conceptualised by me.&lt;/p&gt;</description>
+    <pubDate>Sun, 22 Nov 2026 18:30:00 GMT</pubDate>
+    <description>&lt;p&gt;Scientific discoveries against the year of their first major real-world application.&lt;/p&gt;</description>
   </item>
   <item>
     <title>Notes: Captain Claw on Switch</title>
@@ -27,6 +27,13 @@
     <guid isPermaLink="false">https://blog.varunagarwal.com/notes/brick/#2026-10-03</guid>
     <pubDate>Sat, 03 Oct 2026 11:27:30 GMT</pubDate>
     <description>&lt;p&gt;&lt;img src=&quot;https://blog.varunagarwal.com/notes/brick/img/brick-play.jpg&quot; alt=&quot;&quot;&gt;&lt;/p&gt;&lt;p&gt;A playable rebuild of the pocket Brick Game handheld: twelve games, ten speeds, ten levels, a clear shell and a battery door that opens.&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>Projects: Brick Game</title>
+    <link>https://blog.varunagarwal.com/projects/brick/</link>
+    <guid isPermaLink="false">https://blog.varunagarwal.com/projects/brick/#2026-10-03</guid>
+    <pubDate>Fri, 02 Oct 2026 18:30:00 GMT</pubDate>
+    <description>&lt;p&gt;A playable rebuild of the classic pocket Brick Game handheld: twelve cartridges, ten speeds, ten levels, on your phone.&lt;/p&gt;</description>
   </item>
   <item>
     <title>Paws: Dexter.</title>
@@ -209,13 +216,6 @@
     <guid isPermaLink="false">https://blog.varunagarwal.com/wander/khajuraho/#2026-08-08</guid>
     <pubDate>Sat, 08 Aug 2026 14:07:32 GMT</pubDate>
     <description>&lt;p&gt;&lt;img src=&quot;https://blog.varunagarwal.com/wander/khajuraho/img/11-dusk-two-temples-pink-sky.jpg&quot; alt=&quot;&quot;&gt;&lt;/p&gt;&lt;p&gt;Sandstone temple towers, carved friezes and dusk skies over two days in Madhya Pradesh. — 26 pieces · MP 🇮🇳&lt;/p&gt;</description>
-  </item>
-  <item>
-    <title>Wander: London: Shoreditch</title>
-    <link>https://blog.varunagarwal.com/wander/london/</link>
-    <guid isPermaLink="false">https://blog.varunagarwal.com/wander/london/#2026-08-08</guid>
-    <pubDate>Sat, 08 Aug 2026 02:40:58 GMT</pubDate>
-    <description>&lt;p&gt;&lt;img src=&quot;https://blog.varunagarwal.com/wander/london/img/07-elephant-shutter.jpg&quot; alt=&quot;&quot;&gt;&lt;/p&gt;&lt;p&gt;Street art, stencils, wheatpaste and whatever else caught my eye on foot. — 75 pieces&lt;/p&gt;</description>
   </item>
 </channel>
 </rss>
