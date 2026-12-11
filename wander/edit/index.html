@@ -524,7 +524,7 @@ async function checkDeployStatus(){
   textEl.textContent = 'Checking the live site...';
   textEl.style.color = 'var(--ink-soft)';
   try {
-    const res = await fetch(`https://wander.varunagarwal.com/${lastPublish.pageSlug}/index.html?_=${Date.now()}`, { cache: 'no-store' });
+    const res = await fetch(`https://blog.varunagarwal.com/wander/${lastPublish.pageSlug}/index.html?_=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const text = await res.text();
     const isLive = text.includes(lastPublish.marker);

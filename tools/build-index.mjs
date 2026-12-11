@@ -1,12 +1,14 @@
 // build-index.mjs — regenerates filed.json (hub search + "Recently filed")
-// and feed.xml (RSS) from the sibling repos in ../../ .
+// and feed.xml (RSS) from the one site repo (sections live in books/, notes/,
+// wander/, paws/, projects/).
 //
-//   cd blog && node tools/build-index.mjs
+//   node tools/build-index.mjs        (from the repo root)
 //
-// Reads each repo's *pushed* state (origin/main), never the working tree,
-// so held/uncommitted work can't leak into the feed. Run `git fetch` in the
-// sibling repos first if they might be behind. "Filed" dates come from git
-// history: the first pushed commit that linked or added each thing.
+// Reads the *pushed* state (origin/main, else HEAD), never the working tree,
+// so held/uncommitted work can't leak into the feed. Run `git fetch` first if
+// the clone might be behind. "Filed" dates come from git history: the first
+// pushed commit that linked or added each thing. Projects carry fixed dates
+// below because their history predates this repo layout.
 // No dependencies — plain Node.
 
 import { execFileSync } from 'node:child_process';
@@ -16,31 +18,34 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const BLOG = path.resolve(HERE, '..');
-const WEB = path.resolve(BLOG, '..');
-const REF = 'origin/main';
+const SITE = 'https://blog.varunagarwal.com/';
 
+// one repo; each "repo" below is a folder prefix inside it
 const REPOS = {
-  wander: { dir: path.join(WEB, 'wander/field-notes'), base: 'https://wander.varunagarwal.com/' },
-  books:  { dir: path.join(WEB, 'books'),              base: 'https://books.varunagarwal.com/' },
-  notes:  { dir: path.join(WEB, 'notes'),              base: 'https://notes.varunagarwal.com/' },
-  blog:   { dir: BLOG,                                 base: 'https://blog.varunagarwal.com/' },
+  wander:   { prefix: 'wander/',   base: SITE + 'wander/' },
+  books:    { prefix: 'books/',    base: SITE + 'books/' },
+  notes:    { prefix: 'notes/',    base: SITE + 'notes/' },
+  projects: { prefix: 'projects/', base: SITE + 'projects/' },
+  blog:     { prefix: '',          base: SITE },
 };
+const P = (repo, file) => REPOS[repo].prefix + file;
 
 // ---------- git helpers ----------
-function git(repo, args) {
+function git(_repo, args) {
   try {
-    return execFileSync('git', ['-C', REPOS[repo].dir, ...args], { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] });
+    return execFileSync('git', ['-C', BLOG, ...args], { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] });
   } catch { return ''; }
 }
-const show = (repo, file) => git(repo, ['show', `${REF}:${file}`]);
-const exists = (repo, file) => git(repo, ['cat-file', '-t', `${REF}:${file}`]).trim() === 'blob';
+const REF = git('blog', ['rev-parse', '--verify', '-q', 'origin/main']).trim() ? 'origin/main' : 'HEAD';
+const show = (repo, file) => git(repo, ['show', `${REF}:${P(repo, file)}`]);
+const exists = (repo, file) => git(repo, ['cat-file', '-t', `${REF}:${P(repo, file)}`]).trim() === 'blob';
 function firstLine(s) { return s.split('\n').map(l => l.trim()).filter(Boolean).pop() || null; }
 // oldest pushed commit that added `file`
 const firstAdded = (repo, file) =>
-  firstLine(git(repo, ['log', REF, '--diff-filter=A', '--format=%aI', '--', file]));
+  firstLine(git(repo, ['log', REF, '--diff-filter=A', '--format=%aI', '--', P(repo, file)]));
 // oldest pushed commit whose diff of `file` introduced `needle`
 const firstSeen = (repo, file, needle) =>
-  firstLine(git(repo, ['log', REF, '--format=%aI', `-S${needle}`, '--', file]));
+  firstLine(git(repo, ['log', REF, '--format=%aI', `-S${needle}`, '--', P(repo, file)]));
 
 // ---------- parsing helpers ----------
 // Same bracket-matching trick the hub's Wander card already uses.
@@ -81,7 +86,8 @@ const add = o => items.push({ blurb: '', ...o });
 // ---------- sites themselves ----------
 add({ section: 'site', title: 'Books',   url: REPOS.books.base,  blurb: 'Reading log.' });
 add({ section: 'site', title: 'Wander',  url: REPOS.wander.base, blurb: 'Photos and travel.' });
-add({ section: 'site', title: 'Notes',   url: REPOS.notes.base,  blurb: 'Gadgets, projects, writeups.' });
+add({ section: 'site', title: 'Notes',   url: REPOS.notes.base,  blurb: 'Gadgets, writeups, essays.' });
+add({ section: 'site', title: 'Projects', url: REPOS.projects.base, blurb: 'Things I built.' });
 add({ section: 'site', title: 'Paws',    url: REPOS.blog.base + 'paws/', blurb: 'Pet photos.' });
 add({ section: 'site', title: 'Contact', url: 'https://contact.varunagarwal.com/', blurb: 'Email, phone, vCard.' });
 add({ section: 'site', title: 'CV',      url: 'https://varunagarwal.com/', blurb: 'Professional profile.' });
@@ -165,7 +171,7 @@ add({ section: 'site', title: 'CV',      url: 'https://varunagarwal.com/', blurb
   const ENTRIES = extractArray(show('notes', file), 'ENTRIES');
   for (const e of ENTRIES) {
     if (e.status === 'live' && e.url) {
-      // external live link (e.g. Lab2Life on varunagarwal.com): no page in this repo to read
+      // external live link: no page in this repo to read
       add({ section: 'notes', title: e.name, url: e.url, blurb: e.blurb || '',
         date: firstSeen('notes', file, `name:'${e.name}'`) || e.date });
     } else if (e.status === 'live') {
@@ -174,7 +180,7 @@ add({ section: 'site', title: 'CV',      url: 'https://varunagarwal.com/', blurb
         blurb: e.blurb || metaDescription(html), cover: pageImage(html, `${REPOS.notes.base}${e.slug}/`),
         date: firstAdded('notes', `${e.slug}/index.html`) || firstSeen('notes', file, `slug:'${e.slug}'`) });
       // one level of sub-pages (e.g. individual conversations)
-      const subs = git('notes', ['ls-tree', '-d', '--name-only', REF, `${e.slug}/`]).split('\n').filter(Boolean);
+      const subs = git('notes', ['ls-tree', '-d', '--name-only', REF, P('notes', `${e.slug}/`)]).split('\n').filter(Boolean).map(x => x.slice(REPOS.notes.prefix.length));
       for (const sub of subs) {
         const subHtml = show('notes', `${sub}/index.html`);
         if (!subHtml || sub.endsWith('/img') || sub.endsWith('/assets')) continue;
@@ -189,7 +195,18 @@ add({ section: 'site', title: 'CV',      url: 'https://varunagarwal.com/', blurb
   }
 }
 
-// ---------- paws (lives inside the blog repo) ----------
+// ---------- projects (playable / usable things; dates fixed, see header) ----------
+for (const pr of [
+  { slug: 'brick',    name: 'Brick Game', date: '2026-10-03T00:00:00+05:30' },
+  { slug: 'lab2life', name: 'Lab2Life',   date: '2026-11-23T00:00:00+05:30' },
+]) {
+  const html = show('projects', `${pr.slug}/index.html`);
+  if (!html) continue;
+  add({ section: 'projects', title: pr.name, url: `${REPOS.projects.base}${pr.slug}/`, keywords: pr.slug,
+    blurb: metaDescription(html), cover: pageImage(html, `${REPOS.projects.base}${pr.slug}/`), date: pr.date });
+}
+
+// ---------- paws (root of the same repo) ----------
 {
   const html = show('blog', 'paws/index.html');
   const cardRe = /<a class="pet-card[^"]*" href="([^"]+)">([\s\S]*?)<\/a>/g;
@@ -263,7 +280,7 @@ writeFileSync(path.join(BLOG, 'filed.json'), JSON.stringify(out) + '\n');
 
 // ---------- feed.xml (RSS 2.0) ----------
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const label = { wander: 'Wander', books: 'Books', notes: 'Notes', paws: 'Paws' };
+const label = { wander: 'Wander', books: 'Books', notes: 'Notes', paws: 'Paws', projects: 'Projects' };
 const feedItems = recent.slice(0, 30).map(i => {
   const title = i.section === 'books' && !i.kind ? `Books: ${i.title}` : `${label[i.section] || ''}: ${i.title}`;
   const desc = [i.blurb, i.meta].filter(Boolean).join(' — ');

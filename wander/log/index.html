@@ -714,11 +714,11 @@ function showDeployStatus(){
   `;
 }
 async function checkImageLive(imgPath){
-  const res = await fetch(`https://wander.varunagarwal.com/${imgPath}?_=${Date.now()}`, { cache: 'no-store', method: 'HEAD' });
+  const res = await fetch(`https://blog.varunagarwal.com/wander/${imgPath}?_=${Date.now()}`, { cache: 'no-store', method: 'HEAD' });
   return res.ok;
 }
 async function fetchLiveStoryOrder(){
-  const res = await fetch(`https://wander.varunagarwal.com/index.html?_=${Date.now()}`, { cache: 'no-store' });
+  const res = await fetch(`https://blog.varunagarwal.com/wander/index.html?_=${Date.now()}`, { cache: 'no-store' });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const text = await res.text();
   const marker = 'const STORIES = [';

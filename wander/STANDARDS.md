@@ -40,14 +40,14 @@ every page's `<head>`:
 <meta name="theme-color" content="#______">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wander">
-<meta property="og:url" content="https://wander.varunagarwal.com/<slug>/">
+<meta property="og:url" content="https://blog.varunagarwal.com/wander/<slug>/">
 <meta property="og:title" content="<Place Name> · Wander">
 <meta property="og:description" content="Same as the description above.">
-<meta property="og:image" content="https://wander.varunagarwal.com/<slug>/img/<best-photo>.jpg">
+<meta property="og:image" content="https://blog.varunagarwal.com/wander/<slug>/img/<best-photo>.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="<Place Name> · Wander">
 <meta name="twitter:description" content="Same as the description above.">
-<meta name="twitter:image" content="https://wander.varunagarwal.com/<slug>/img/<best-photo>.jpg">
+<meta name="twitter:image" content="https://blog.varunagarwal.com/wander/<slug>/img/<best-photo>.jpg">
 ```
 
 - `og:image`/`twitter:image` must be an **absolute URL** — the crawler

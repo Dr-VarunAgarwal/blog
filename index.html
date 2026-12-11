@@ -200,6 +200,7 @@
   .section-card--books{ --card-color:var(--forest); }
   .section-card--wander{ --card-color:var(--deep-teal); }
   .section-card--notes{ --card-color:var(--oxblood); }
+  .section-card--projects{ --card-color:var(--ink); }
   .section-card--paws{ --card-color:var(--clay); }
   .section-card:hover{
     transform:translateY(-3px);
@@ -462,7 +463,7 @@
   </div>
 
   <div class="sections">
-    <a class="section-card section-card--books" href="https://books.varunagarwal.com">
+    <a class="section-card section-card--books" href="books/">
       <div class="section-cover-wrap">
         <img class="section-cover" src="img/cover-books.jpg" alt="" fetchpriority="high">
         <p class="section-name">Books</p>
@@ -472,7 +473,7 @@
         <p class="section-blurb" data-edit="blurb-books">All my reads. Few random highlights pulled from the GoodReads library.</p>
       </div>
     </a>
-    <a class="section-card section-card--wander" href="https://wander.varunagarwal.com">
+    <a class="section-card section-card--wander" href="wander/">
       <div class="section-cover-wrap">
         <img class="section-cover" src="img/cover-field-notes.jpg" alt="" fetchpriority="high">
         <span class="wander-stamp" id="wander-stamp" hidden></span>
@@ -486,7 +487,7 @@
         </div>
       </div>
     </a>
-    <a class="section-card section-card--notes" href="https://notes.varunagarwal.com">
+    <a class="section-card section-card--notes" href="notes/">
       <div class="section-cover-wrap">
         <img class="section-cover" src="img/cover-notes.jpg" alt="">
         <p class="section-name">Notes</p>
@@ -494,6 +495,16 @@
       <div class="section-card-body">
         <span class="section-tag">Writeups</span>
         <p class="section-blurb" data-edit="blurb-notes">Thoughts, essays, gadgets, projects, and other stuff.</p>
+      </div>
+    </a>
+    <a class="section-card section-card--projects" href="projects/">
+      <div class="section-cover-wrap">
+        <img class="section-cover" src="img/cover-projects.jpg" alt="">
+        <p class="section-name">Projects</p>
+      </div>
+      <div class="section-card-body">
+        <span class="section-tag">Things I built</span>
+        <p class="section-blurb" data-edit="blurb-projects">Playable and usable things: a pocket handheld game, and a map of discoveries against the year they reached real life.</p>
       </div>
     </a>
     <a class="section-card section-card--paws" href="paws/">
@@ -521,7 +532,7 @@
 
   <div class="upcoming pinned">
     <span class="upcoming-tag">Also</span>
-    <a class="pinned-link" href="https://varunagarwal.com/lab2life/">
+    <a class="pinned-link" href="projects/lab2life/">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
         <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/>
         <path d="M7.5 15h9"/>

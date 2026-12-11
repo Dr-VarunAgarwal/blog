@@ -6,13 +6,18 @@ This file is the working design/architecture brief for Varun's personal web pres
 
 This is a personal website / personal internet, not a portfolio, résumé site, commercial blog, or social-media replacement.
 
-The site was migrated away from Cargo. The current structure deliberately uses small, independent static sites/repositories connected by subdomains:
+The site was migrated away from Cargo. It is now one static repo served at `blog.varunagarwal.com`, with sections as folders:
 
-- `blog.varunagarwal.com` — the hub / entrance
-- `books.varunagarwal.com` — reading
-- `wander.varunagarwal.com` — photographs, travel and visual field material
-- `notes.varunagarwal.com` — gadgets, projects, writeups and miscellaneous interests
-- `contact.varunagarwal.com` — contact
+- `blog.varunagarwal.com/` — the hub / entrance
+- `/books/` — reading
+- `/wander/` — photographs, travel and visual field material
+- `/notes/` — gadgets, writeups and essays
+- `/projects/` — things built (Brick Game, Lab2Life)
+- `/paws/` — pets
+- `contact.varunagarwal.com` — contact (its own small site, unchanged)
+- `varunagarwal.com` — professional page, separate repo
+
+The old `books.`, `notes.`, `wander.` and `lab.` subdomains are retired and redirect to the blog home.
 
 GitHub is currently the source/deployment substrate. Cloudflare handles the current web infrastructure/DNS layer. GoDaddy remains the domain registrar.
 
