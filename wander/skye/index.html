@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ISLE OF SKYE — Wander</title>
+<meta name="description" content="The train up from Inverness, then four days round the Isle of Skye — Eilean Donan, the Cuillins, Fairy Pools, Neist Point, the Quiraing — then home past Glenfinnan.">
+<meta name="theme-color" content="#F2EEE4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wander">
+<meta property="og:url" content="https://wander.varunagarwal.com/skye/">
+<meta property="og:title" content="Isle of Skye · Wander">
+<meta property="og:description" content="The train up from Inverness, then four days round the Isle of Skye — Eilean Donan, the Cuillins, Fairy Pools, Neist Point, the Quiraing — then home past Glenfinnan.">
+<meta property="og:image" content="https://wander.varunagarwal.com/skye/img/d3-08-quiraing.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Isle of Skye · Wander">
+<meta name="twitter:description" content="The train up from Inverness, then four days round the Isle of Skye — Eilean Donan, the Cuillins, Fairy Pools, Neist Point, the Quiraing — then home past Glenfinnan.">
+<meta name="twitter:image" content="https://wander.varunagarwal.com/skye/img/d3-08-quiraing.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../favicon-512.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root{
+    --paper:#F2EEE4;
+    --paper-2:#FBFAF5;
+    --ink:#242820;
+    --ink-soft:rgba(36,40,32,0.62);
+    --ink-faint:rgba(36,40,32,0.38);
+    --slate:#455166;
+    --heather:#7C6B8F;
+    --moss:#5B6A4D;
+    --amber:#9C6A35;
+    --line:rgba(36,40,32,0.14);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  img{ -webkit-touch-callout:none; }
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    min-height:100vh;
+  }
+  a{ color:inherit; }
+
+  .top-nav{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1.1rem 1.5rem; font-size:0.78rem; letter-spacing:0.04em;
+  }
+  .top-nav a{ text-decoration:none; color:var(--ink-soft); }
+  .top-nav a:hover{ color:var(--slate); }
+  .top-nav .mark{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size:1rem; color:var(--slate); }
+
+  /* ---------- masthead ---------- */
+  .masthead{ position:relative; height:64vh; min-height:420px; overflow:hidden; }
+  .masthead img{
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+  .masthead::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(20,22,18,0.1) 0%, rgba(20,22,18,0.15) 45%, rgba(20,22,18,0.78) 100%);
+  }
+  .masthead-inner{
+    position:absolute; left:0; right:0; bottom:0; z-index:2;
+    padding:2.2rem 1.5rem 2.6rem; max-width:900px; margin:0 auto;
+  }
+  .masthead .eyebrow{
+    font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase;
+    color:rgba(242,238,228,0.75); margin:0 0 0.6rem;
+  }
+  .masthead h1{
+    font-family:'Cormorant Garamond', serif; font-weight:500; font-style:italic;
+    font-size:clamp(2.6rem, 8vw, 4.6rem); line-height:0.98; margin:0 0 0.6rem; color:#FBFAF5;
+  }
+  .masthead .dates{
+    font-size:0.85rem; color:rgba(242,238,228,0.82); letter-spacing:0.02em;
+  }
+
+  /* ---------- intro ---------- */
+  .intro{
+    max-width:640px; margin:0 auto; padding:3rem 1.5rem 1rem;
+  }
+  .intro p{
+    font-family:'Cormorant Garamond', serif; font-size:1.35rem; font-style:italic;
+    line-height:1.55; color:var(--ink); margin:0;
+  }
+
+  /* ---------- route map ---------- */
+  .route-map{
+    max-width:820px; margin:2.4rem auto 0;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:2px;
+    box-shadow:0 20px 50px -30px rgba(20,22,18,0.45);
+    padding:1.8rem 1.6rem 1.5rem;
+  }
+  .route-map .rm-eyebrow{
+    font-size:0.7rem; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--ink-faint); margin:0 0 0.3rem;
+  }
+  .route-map .rm-title{
+    font-family:'Cormorant Garamond', serif; font-weight:500; font-style:italic;
+    font-size:clamp(1.6rem, 4vw, 2.1rem); margin:0 0 0.15rem; color:var(--ink); line-height:1;
+  }
+  .route-map .rm-dates{ font-size:0.78rem; color:var(--ink-soft); margin:0 0 1.2rem; }
+  #skye-map{
+    width:100%; height:480px; border:1px solid var(--line); border-radius:2px;
+    background:var(--paper-2);
+    filter: sepia(18%) saturate(65%) brightness(1.04) contrast(0.96);
+  }
+  .leaflet-container{ font-family:'Work Sans', sans-serif; background:var(--paper-2) !important; }
+  .leaflet-popup-content-wrapper{
+    background:var(--paper-2); color:var(--ink); border-radius:2px;
+    box-shadow:0 10px 26px -18px rgba(20,22,18,0.5);
+  }
+  .leaflet-popup-tip{ background:var(--paper-2); }
+  .rm-pop-day{ font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:600; font-size:0.8rem; margin:0 0 0.15rem; }
+  .rm-pop-title{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size:1.05rem; margin:0; color:var(--ink); }
+  .rm-pin-label-wrap{
+    background:none; border:none; box-shadow:none;
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-size:13px; color:var(--ink);
+    text-shadow:0 1px 0 var(--paper-2),0 -1px 0 var(--paper-2),1px 0 0 var(--paper-2),-1px 0 0 var(--paper-2),0 0 5px var(--paper-2),0 0 5px var(--paper-2);
+    padding:0 2px;
+  }
+  .rm-pin-label-wrap::before{ display:none; }
+  .rm-legend{
+    display:flex; flex-wrap:wrap; gap:0.5rem 1.4rem;
+    margin-top:1.3rem; padding-top:1.1rem; border-top:1px solid var(--line);
+  }
+  .rm-legend .rm-item{
+    display:flex; align-items:baseline; gap:0.5rem;
+    font-size:0.8rem; color:var(--ink-soft); line-height:1.4; flex:1 1 100%;
+  }
+  @media(min-width:600px){ .rm-legend .rm-item{ flex:1 1 calc(50% - 0.7rem); } }
+  .rm-legend .rm-num{
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:600;
+    font-size:1.05rem; flex:none; width:1.3em;
+  }
+  .rm-legend .rm-i .rm-num{ color:var(--slate); }
+  .rm-legend .rm-ii .rm-num{ color:var(--heather); }
+  .rm-legend .rm-iii .rm-num{ color:var(--moss); }
+  .rm-legend .rm-v .rm-num{ color:var(--amber); }
+  .rm-attrib{ font-size:0.65rem; color:var(--ink-faint); text-align:right; margin-top:0.4rem; }
+  .rm-attrib a{ color:var(--ink-faint); }
+
+  /* ---------- journey — how we actually got there ---------- */
+  .journey{ margin-top:1.6rem; }
+  .journey-list{ list-style:none; margin:1rem 0 0; padding:0; display:flex; flex-direction:column; gap:0.9rem; }
+  .journey-list li{ display:flex; align-items:baseline; gap:0.8rem; }
+  .journey-list .j-icon{ font-size:1.1rem; flex:none; width:1.6rem; text-align:center; }
+  .journey-list .j-text{ font-size:0.9rem; color:var(--ink-soft); line-height:1.5; }
+  .journey-list .j-text strong{ color:var(--ink); font-weight:600; }
+  .trip-aside{
+    max-width:440px; margin:0 auto; padding:0 1.5rem;
+    font-size:0.82rem; color:var(--ink-soft); line-height:1.6; font-style:italic; text-align:center;
+  }
+  .trip-aside em{ color:var(--heather); font-style:italic; }
+  .trip-aside a{ color:var(--heather); text-decoration:underline; text-decoration-color:rgba(124,107,143,0.4); text-underline-offset:2px; }
+  .trip-aside a:hover{ text-decoration-color:var(--heather); }
+
+  /* ---------- day sections ---------- */
+  #days{ background:#E9E4D3; padding:0.5rem 0 2.8rem; }
+  .day{ max-width:640px; margin:0 auto; padding:3.2rem 1.5rem 0; }
+  .day-head{
+    display:flex; align-items:baseline; gap:1rem;
+    border-top:1px solid var(--line); padding-top:1.4rem; margin-bottom:1.8rem;
+  }
+  .day-num{
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:500;
+    font-size:2.4rem; color:var(--heather); line-height:1; flex:none;
+  }
+  .day-head-text .day-date{
+    font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-faint);
+    margin:0 0 0.2rem;
+  }
+  .day-head-text .day-route{
+    font-size:0.92rem; color:var(--ink-soft); margin:0;
+  }
+
+  .scene{ margin-bottom:2.4rem; }
+  .scene-label{
+    font-family:'Cormorant Garamond', serif; font-weight:600; font-size:1.3rem;
+    color:var(--slate); margin:0 0 0.6rem;
+  }
+  .scene p.note{
+    font-size:0.92rem; line-height:1.7; color:var(--ink-soft); margin:0 0 1rem;
+  }
+
+  /* ---------- photo blocks ---------- */
+  .shot{ margin:0 0 0.9rem; }
+  .shot .mount{
+    position:relative; background:var(--paper-2);
+    border:1px solid var(--line); border-radius:2px;
+    overflow:hidden; cursor:pointer;
+    box-shadow:0 10px 26px -18px rgba(20,22,18,0.35);
+  }
+  .shot .mount::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:3px;
+    background:var(--frame-color, var(--heather)); opacity:0.85;
+  }
+  .shot img{ width:100%; height:auto; display:block; }
+  .shot figcaption{
+    display:flex; justify-content:space-between; align-items:baseline; gap:0.6rem;
+    padding:0.5rem 0.1rem 0; cursor:pointer;
+  }
+  .shot .cap-loc{
+    font-size:0.74rem; letter-spacing:0.03em; color:var(--ink-soft);
+  }
+  .shot .cap-loc .pin{ opacity:0.6; margin-right:0.3rem; }
+  .shot .cap-date{ font-size:0.68rem; color:var(--ink-faint); white-space:nowrap; }
+
+  .shot-row{ display:flex; flex-direction:column; gap:0.9rem; margin-bottom:0.9rem; clear:both; }
+  @media(min-width:600px){
+    .shot-row{ flex-direction:row; }
+    .shot-row .shot{ flex:1; margin-bottom:0; min-width:0; }
+  }
+
+  .shot--wide{
+    clear:both;
+    width:100vw; max-width:1320px; margin-left:50%; transform:translateX(-50%);
+  }
+  /* .shot--small only floats (text/next photos wrapping beside it) from
+     tablet width up — on a phone-width column a 280px float leaves too
+     little room beside it and squeezes whatever follows into an
+     unreadably narrow strip, so it just stacks full-width there. */
+  .shot--small{
+    width:100vw; max-width:1320px; margin-left:50%; transform:translateX(-50%); clear:both;
+  }
+  @media(min-width:600px){
+    .shot--small{
+      width:auto; max-width:280px; margin-left:0; transform:none;
+      float:right; margin:0 0 1rem 1.2rem;
+    }
+  }
+  .shot--small::after{ content:""; display:table; clear:both; }
+  .scene::after{ content:""; display:table; clear:both; }
+
+  .detail{
+    max-height:0; overflow:hidden; opacity:0;
+    transition:max-height .35s ease, opacity .3s ease, margin .35s ease;
+  }
+  .detail.open{
+    max-height:280px; opacity:1; margin-top:0.6rem;
+  }
+  .detail-inner{
+    background:var(--paper-2); border:1px solid var(--line); border-radius:2px;
+    padding:0.9rem 1rem;
+  }
+  .d-notes{ font-size:0.84rem; line-height:1.6; color:var(--ink); margin:0 0 0.7rem; white-space:pre-line; }
+  .d-notes.notes-empty{ color:var(--ink-faint); font-style:italic; }
+  .d-tags{ display:flex; gap:0.4rem; flex-wrap:wrap; }
+  .d-tags span{
+    font-size:0.66rem; letter-spacing:0.03em; color:var(--moss);
+    border:1px solid rgba(91,106,77,0.35); border-radius:100px; padding:0.2rem 0.6rem;
+  }
+
+  /* ---------- coda ---------- */
+  .coda{ background:var(--slate); color:var(--paper-2); margin-top:3.5rem; padding:3.2rem 1.5rem 3.6rem; }
+  .coda-inner{ max-width:640px; margin:0 auto; }
+  .coda .day-num{ color:rgba(251,250,245,0.55); }
+  .coda .day-head{ border-top-color:rgba(251,250,245,0.2); }
+  .coda .day-head-text .day-date{ color:rgba(251,250,245,0.55); }
+  .coda .day-head-text .day-route{ color:rgba(251,250,245,0.82); }
+  .coda .scene-label{ color:rgba(251,250,245,0.92); }
+  .coda .scene p.note{ color:rgba(251,250,245,0.72); }
+  .coda .shot .cap-loc{ color:rgba(251,250,245,0.72); }
+  .coda .shot .cap-date{ color:rgba(251,250,245,0.45); }
+  .coda .shot .mount{ border-color:rgba(251,250,245,0.18); background:rgba(251,250,245,0.06); }
+  .coda .detail-inner{ background:rgba(251,250,245,0.08); border-color:rgba(251,250,245,0.18); }
+  .coda .d-notes{ color:rgba(251,250,245,0.9); }
+  .coda .d-notes.notes-empty{ color:rgba(251,250,245,0.5); }
+
+  /* ---------- signoff + footer ---------- */
+  .signoff{ text-align:center; padding:3.4rem 1.5rem 2rem; }
+  .signoff h3{
+    font-family:'Cormorant Garamond', serif; font-weight:500; font-style:italic;
+    font-size:clamp(1.7rem, 5vw, 2.4rem); margin:0; line-height:1.15; color:var(--slate);
+  }
+  footer{ text-align:center; padding:1.2rem 1.5rem 3rem; color:var(--ink-faint); font-size:0.72rem; }
+  footer .foot-nav{ display:flex; justify-content:center; gap:1rem; margin-bottom:0.8rem; }
+  footer .foot-nav a{ text-decoration:none; color:var(--ink-soft); font-weight:600; font-size:0.78rem; }
+  footer .foot-nav a:hover{ color:var(--slate); }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <a href="../">← wander ~ field notes</a>
+  <span class="mark">Isle of Skye</span>
+</nav>
+
+<header class="masthead">
+  <img id="masthead-img" src="" alt="">
+  <div class="masthead-inner">
+    <p class="eyebrow">wander / isle of skye</p>
+    <h1>Isle of Skye</h1>
+    <p class="dates">7–10 June 2018</p>
+  </div>
+</header>
+
+<div class="intro">
+  <p>The train up from Inverness, then four days working anticlockwise round Skye — a castle on the mainland side, the Cuillins from Sligachan, waterfalls and cliffs on the west coast, then the Trotternish ridge, before heading back over the water and inland past Glenfinnan.</p>
+</div>
+
+<figure class="route-map">
+  <p class="rm-eyebrow">wander / isle of skye</p>
+  <h2 class="rm-title">The Route</h2>
+  <p class="rm-dates">7–10 June 2018 &nbsp;·&nbsp; four days, anticlockwise round the island, out of Portree</p>
+
+  <div id="skye-map"></div>
+  <p class="rm-attrib">Map &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
+
+  <div class="rm-legend">
+    <p class="rm-item rm-i"><span class="rm-num">I</span> The train up, then onto the island at Kyleakin</p>
+    <p class="rm-item rm-ii"><span class="rm-num">II</span> Eilean Donan Castle → Sligachan → Portree</p>
+    <p class="rm-item rm-iii"><span class="rm-num">III</span> Fairy Pools → Neist Point → Fairy Glen → Quiraing → Kilt Rock → Portree</p>
+    <p class="rm-item rm-v"><span class="rm-num">V</span> Back over the water, toward Glenfinnan</p>
+  </div>
+</figure>
+
+<figure class="route-map journey">
+  <p class="rm-eyebrow">wander / isle of skye</p>
+  <h2 class="rm-title">Getting There, and Back</h2>
+  <p class="rm-dates">Core sequence for now — more to fill in from the journals</p>
+
+  <ol class="journey-list">
+    <li><span class="j-icon">✈️</span><span class="j-text"><strong>Flight</strong> to Inverness</span></li>
+    <li><span class="j-icon">🚂</span><span class="j-text"><strong>Train</strong> up the Kyle Line to Kyle of Lochalsh</span></li>
+    <li><span class="j-icon">👍</span><span class="j-text"><strong>Hitchhiked</strong> to Sligachan, for a pint at Seumas' Bar</span></li>
+    <li><span class="j-icon">👍</span><span class="j-text"><strong>Hitchhiked</strong> on to Portree</span></li>
+    <li><span class="j-icon">🚕</span><span class="j-text"><strong>Taxi</strong> on the way out</span></li>
+    <li><span class="j-icon">⛴️</span><span class="j-text"><strong>Ferry</strong> off the island</span></li>
+    <li><span class="j-icon">🚂</span><span class="j-text"><strong>Train</strong> onward — the Jacobite, the "Harry Potter train," over the Glenfinnan Viaduct</span></li>
+  </ol>
+</figure>
+
+<main id="days">
+
+  <section class="coda">
+    <div class="coda-inner">
+    <div class="day-head">
+      <span class="day-num">I</span>
+      <div class="day-head-text">
+        <p class="day-date">7 June</p>
+        <p class="day-route">The train up, then onto the island at Kyleakin</p>
+      </div>
+    </div>
+
+    <div class="scene">
+      <p class="scene-label">The train up</p>
+      <figure class="shot shot--wide" data-id="37"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--wide" data-id="38"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--wide" data-id="39"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <p class="note">The Kyle Line up from Inverness — gorse in full bloom along the tracks, rivers doubling back on themselves through the moor.</p>
+      <figure class="shot shot--wide" data-id="40"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--wide" data-id="41"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--wide" data-id="42"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+    </div>
+
+    <div class="scene">
+      <figure class="shot shot--wide" data-id="2"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--wide" data-id="3"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+    </div>
+      </div>
+  </section>
+
+  <section class="day">
+    <div class="day-head">
+      <span class="day-num">II</span>
+      <div class="day-head-text">
+        <p class="day-date">8 June</p>
+        <p class="day-route">Eilean Donan Castle → Sligachan → Portree</p>
+      </div>
+    </div>
+
+    <div class="scene">
+      <p class="scene-label">Eilean Donan Castle</p>
+      <figure class="shot shot--wide" data-id="4"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--wide" data-id="5"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--wide" data-id="6"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--wide" data-id="7"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--small" data-id="8"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <p class="note">Between the wide shots of the castle, a run of close-ups — window ironwork, wildflowers by the car park, lichen on the shoreline rocks.</p>
+      <figure class="shot shot--wide" data-id="9"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--wide" data-id="10"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--small" data-id="11"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+    </div>
+
+    <div class="scene">
+      <p class="scene-label">Sligachan</p>
+      <figure class="shot shot--wide" data-id="12"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--wide" data-id="13"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <p class="note">A stop at the Sligachan Hotel for a pint at Seumas' Bar.</p>
+      <figure class="shot shot--small" data-id="14"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+    </div>
+
+    <div class="scene">
+      <p class="scene-label">Portree, evening</p>
+      <figure class="shot shot--small" data-id="15"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <p class="note">Checked into a colourful hostel in town before heading down toward the harbour.</p>
+      <figure class="shot shot--wide" data-id="16"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--wide" data-id="17"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--wide" data-id="18"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--wide" data-id="19"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+    </div>
+  </section>
+
+  <section class="day">
+    <div class="day-head">
+      <span class="day-num">III</span>
+      <div class="day-head-text">
+        <p class="day-date">9 June</p>
+        <p class="day-route">Fairy Pools → Neist Point → Fairy Glen → Quiraing → Kilt Rock → Portree</p>
+      </div>
+    </div>
+
+    <div class="scene">
+      <p class="scene-label">Fairy Pools, Glenbrittle</p>
+      <figure class="shot shot--wide" data-id="20"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--wide" data-id="21"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+    </div>
+
+    <div class="scene">
+      <p class="scene-label">Neist Point</p>
+      <figure class="shot shot--wide" data-id="22"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--wide" data-id="23"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--wide" data-id="24"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+    </div>
+
+    <div class="scene">
+      <p class="scene-label">Fairy Glen, Uig</p>
+      <figure class="shot shot--wide" data-id="25"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--small" data-id="26"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <p class="note">The spiral on the tallest hill is a visitor tradition, not an ancient one — foxgloves grew straight out of a nearby wall.</p>
+    </div>
+
+    <div class="scene">
+      <p class="scene-label">The Quiraing</p>
+      <figure class="shot shot--wide" data-id="27"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+    </div>
+
+    <div class="scene">
+      <p class="scene-label">Kilt Rock</p>
+      <figure class="shot shot--wide" data-id="28"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+    </div>
+
+    <div class="scene">
+      <p class="scene-label">Portree, dusk</p>
+      <figure class="shot shot--wide" data-id="29"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--small" data-id="30"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <p class="note">Still light past 9pm — a last portrait by the water before turning in.</p>
+    </div>
+  </section>
+
+  <section class="day">
+    <div class="day-head">
+      <span class="day-num">IV</span>
+      <div class="day-head-text">
+        <p class="day-date">10 June</p>
+        <p class="day-route">Portree, last morning</p>
+      </div>
+    </div>
+
+    <div class="scene">
+      <figure class="shot shot--small" data-id="31"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--small" data-id="32"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <p class="note">A morning walk along the shore, then one last look round the harbour town before heading out.</p>
+      <figure class="shot shot--wide" data-id="33"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+    </div>
+  </section>
+
+</main>
+
+<section class="coda">
+  <div class="coda-inner">
+    <div class="day-head">
+      <span class="day-num">V</span>
+      <div class="day-head-text">
+        <p class="day-date">10 June, later</p>
+        <p class="day-route">Back over the water, toward Glenfinnan</p>
+      </div>
+    </div>
+    <div class="scene">
+      <p class="note">Skye behind, the road and rail line home cut through Lochaber — past the Glenfinnan Viaduct, the "Harry Potter train" crossing it right on cue, and a stop at the roadside grave known locally as "Dumbledore's grave."</p>
+      <figure class="shot shot--wide" data-id="34"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--wide" data-id="35"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--wide" data-id="36"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+      <figure class="shot shot--wide" data-id="1"><div class="mount"><img src="" alt=""></div><figcaption><span class="cap-loc"></span><span class="cap-date"></span></figcaption><div class="detail"></div></figure>
+    </div>
+  </div>
+</section>
+
+<div class="signoff">
+  <h3>Slower than planned.<br>Better for it.</h3>
+</div>
+
+<p class="trip-aside">Honourable mention: the music discovered along the way — Martyn Bennett's <a href="https://www.youtube.com/watch?v=jSRHpA2giUk" target="_blank" rel="noopener"><em>Blackbird</em></a> and <a href="https://www.youtube.com/watch?v=-7blRCnjFDE" target="_blank" rel="noopener"><em>Liberation</em></a>, both a real find on this trip.</p>
+
+<footer>
+  <nav class="foot-nav">
+    <a href="https://books.varunagarwal.com">Books</a>
+    <a href="https://notes.varunagarwal.com">Notes</a>
+    <a href="https://contact.varunagarwal.com">Contact</a>
+  </nav>
+  lucidité — wander, catalogued as I go
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-polylinedecorator@1.6.0/dist/leaflet.polylineDecorator.js"></script>
+<script>
+/* ============================================================
+   THE ROUTE — a real map (OpenStreetMap tiles)
+   with the four-day route drawn over it. Independent of the
+   photo DATA below; place changes here if the itinerary changes.
+   ============================================================ */
+(function(){
+  const COLORS = { I:'#455166', II:'#7C6B8F', III:'#5B6A4D', V:'#9C6A35' };
+
+  const STOPS = [
+    {day:'I',  name:'Kyleakin',            lat:57.2721, lng:-5.7301, note:'Onto the island, last light near midnight.'},
+    {day:'II', name:'Eilean Donan Castle', lat:57.2736, lng:-5.5157, note:'Across Loch Duich, where three sea lochs meet.'},
+    {day:'II', name:'Sligachan',           lat:57.2934, lng:-6.1806, note:'A pint at Seumas’ Bar, the Cuillins behind the old bridge.'},
+    {day:'II', name:'Portree',             lat:57.4126, lng:-6.1946, note:'Base for three nights.', big:true},
+    {day:'III',name:'Fairy Pools',         lat:57.2225, lng:-6.2751, note:'Turquoise plunge pools, up Glen Brittle.'},
+    {day:'III',name:'Neist Point',         lat:57.4251, lng:-6.7871, note:'Skye’s westernmost tip.'},
+    {day:'III',name:'Fairy Glen, Uig',     lat:57.5931, lng:-6.3612, note:'Miniature conical hills near Uig.'},
+    {day:'III',name:'The Quiraing',        lat:57.6435, lng:-6.2807, note:'Trotternish landslip; ‘The Prison’ pinnacle.'},
+    {day:'III',name:'Kilt Rock',           lat:57.6122, lng:-6.1719, note:'Pleated basalt cliffs above the sea.'},
+    {day:'V',  name:'Glenfinnan Viaduct',  lat:56.8814, lng:-5.4335, note:'The “Harry Potter train” crossing, right on cue.'},
+  ];
+
+  const map = L.map('skye-map', { scrollWheelZoom:false, zoomControl:true });
+
+  // OpenStreetMap's own tiles — CARTO's basemaps started watermarking
+  // every tile "API KEY REQUIRED" (noticed 2026-09-24).
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution:'', maxZoom:19
+  }).addTo(map);
+
+  const bounds = L.latLngBounds(STOPS.map(s => [s.lat, s.lng]));
+  map.fitBounds(bounds, { padding:[36,36] });
+  window.addEventListener('load', () => {
+    map.invalidateSize();
+    map.fitBounds(bounds, { padding:[36,36] });
+  });
+
+  function pinIcon(color, big){
+    const size = big ? 26 : 18;
+    return L.divIcon({
+      className:'', iconSize:[size,size], iconAnchor:[size/2,size/2],
+      html:`<div style="width:${size}px;height:${size}px;border-radius:50%;background:${color};border:2.5px solid #FBFAF5;box-shadow:0 2px 6px rgba(20,22,18,0.35);"></div>`
+    });
+  }
+
+  const BRIDGE = [57.2799, -5.7241];
+  const dayIPath   = [[57.4778,-4.2247], [57.2721,-5.7301]];
+  const dayIIPath  = [[57.2721,-5.7301], BRIDGE, [57.2736,-5.5157], BRIDGE, [57.2934,-6.1806], [57.4126,-6.1946]];
+  const dayIIIPath = [[57.4126,-6.1946], [57.2225,-6.2751], [57.4251,-6.7871], [57.5931,-6.3612], [57.6435,-6.2807], [57.6122,-6.1719], [57.4126,-6.1946]];
+  const dayVPath   = [[57.4126,-6.1946], BRIDGE, [57.2736,-5.5157], [56.8814,-5.4335]];
+
+  [[dayIPath,'I'], [dayIIPath,'II'], [dayIIIPath,'III'], [dayVPath,'V']].forEach(([path, day]) => {
+    const dashed = (day === 'I' || day === 'V');
+    const line = L.polyline(path, {
+      color: COLORS[day], weight: 2.6, opacity: 0.9,
+      dashArray: dashed ? '1 8' : (day === 'III' ? '7 5' : null),
+      lineJoin:'round', lineCap:'round'
+    }).addTo(map);
+
+    L.polylineDecorator(line, {
+      patterns: [{ offset: '10%', repeat: '18%', symbol: L.Symbol.arrowHead({
+        pixelSize: 8, pathOptions: { color: COLORS[day], fillOpacity: 1, weight: 0 }
+      })}]
+    }).addTo(map);
+  });
+
+  STOPS.forEach(s => {
+    const marker = L.marker([s.lat, s.lng], { icon: pinIcon(COLORS[s.day], s.big) }).addTo(map);
+    marker.bindTooltip(s.name, { permanent:true, direction: s.big ? 'right' : 'top', offset: s.big ? [12,0] : [0,-10], className:'rm-pin-label-wrap' });
+    marker.bindPopup(`<p class="rm-pop-day" style="color:${COLORS[s.day]}">Day ${s.day}</p><p class="rm-pop-title">${s.name}</p><p style="font-size:0.78rem;color:var(--ink-soft);margin:0.3rem 0 0;">${s.note}</p>`);
+  });
+})();
+</script>
+
+<script>
+/* ============================================================
+   DATA — one object per photo. Same schema as the other place
+   pages (id, img, type, category, title, location, notes,
+   altText, tags, ratio, date, order, colorFrame) — but this
+   page's HTML is hand-placed rather than generated into a grid,
+   so DATA is read by id to populate each figure's caption and
+   its click-to-expand detail panel, not to build the layout.
+
+   notes   — YOUR words only, left blank until you write them.
+   altText — Claude's description of the piece, used as the image's
+             accessible name (img.alt) — never shown as visible copy.
+   ============================================================ */
+const CATEGORIES = [
+  {id:'coast', label:'Coast'},
+  {id:'castle', label:'Castle'},
+  {id:'bridge', label:'Bridge'},
+  {id:'waterfall', label:'Waterfall'},
+  {id:'glen', label:'Glen'},
+  {id:'wildlife-flora', label:'Flora'},
+  {id:'portrait', label:'Portrait'},
+  {id:'journey', label:'Journey'},
+];
+
+const DATA = [
+  {id:1, img:'img/d1-01-loch-island-dusk.jpg', type:'photo', category:'coast', title:'', location:'Eilean na Moine, Loch Eilt', notes:"", altText:"Eilean na Moine, the tiny tree-covered island in Loch Eilt used as the real-world filming location for Dumbledore's grave (\"The White Tomb\") in the Harry Potter films — shot in long evening light.", tags:['island','loch',"dumbledore's grave",'lochaber'], ratio:'1280/960', date:'', order:37},
+  {id:2, img:'img/d1-02-shore-lowsun.jpg', type:'photo', category:'coast', title:'', location:'Highlands coast, near Kyle of Lochalsh', notes:"", altText:"Low-tide rock pools catching the last sun, nine minutes after the previous shot — same stretch of coast.", tags:['low tide','rocks','golden hour'], ratio:'960/1280', date:'2018-06-07T20:26:07', order:2},
+  {id:3, img:'img/d1-03-harbor-duskclouds.jpg', type:'photo', category:'coast', title:'', location:'Kyleakin, Isle of Skye', notes:"", altText:"Last light at almost 11pm — proper Scottish summer daylight — over the harbour car park at Kyleakin, the village at Skye's end of the bridge. First stop on the island.", tags:['sunset','clouds','arrival'], ratio:'960/1280', date:'2018-06-07T22:56:30', order:3, colorFrame:'61,100,140'},
+
+  {id:4, img:'img/d2-01-skye-bridge-kyleakin.jpg', type:'photo', category:'bridge', title:'', location:'Skye Bridge, Kyleakin', notes:"", altText:"Daylight view back across Skye Bridge to the mainland, the KYLEAKIN sign visible on the far pier — shot the next morning before setting off for Eilean Donan.", tags:['skye bridge','morning','kyleakin'], ratio:'1280/680', date:'', order:4},
+  {id:5, img:'img/d2-02-eilean-donan-wide.jpg', type:'photo', category:'castle', title:'', location:'Eilean Donan Castle, Dornie', notes:"", altText:"Eilean Donan Castle from across Loch Duich — one of Scotland's most photographed castles, sitting where three sea lochs meet.", tags:['castle','loch','landmark'], ratio:'1280/960', date:'2018-06-08T10:56:16', order:5, colorFrame:'140,112,58'},
+  {id:6, img:'img/d2-03-eilean-donan-close.jpg', type:'photo', category:'castle', title:'', location:'Eilean Donan Castle, Dornie', notes:"", altText:"Closer in, on the arched stone footbridge leading to the castle gate.", tags:['castle','footbridge'], ratio:'1280/960', date:'2018-06-08T11:13:04', order:6},
+  {id:7, img:'img/d2-04-castle-wall-portrait.jpg', type:'photo', category:'portrait', title:'', location:'Eilean Donan Castle, Dornie', notes:"", altText:"Portrait against the castle's boundary wall, Loch Duich behind.", tags:['portrait','castle wall'], ratio:'1280/960', date:'2018-06-08T11:19:31', order:7},
+  {id:8, img:'img/d2-05-castle-window-bars.jpg', type:'photo', category:'castle', title:'', location:'Eilean Donan Castle, Dornie', notes:"", altText:"Looking out through one of the castle's barred windows, the loch framed by ironwork.", tags:['detail','ironwork'], ratio:'960/1280', date:'2018-06-08T11:51:32', order:8},
+  {id:9, img:'img/d2-06-daisies.jpg', type:'photo', category:'wildlife-flora', title:'', location:'Eilean Donan Castle grounds, Dornie', notes:"", altText:"Daisies in the grass by the castle car park — a small, quiet frame between the bigger landmark shots.", tags:['flowers','macro','daisies'], ratio:'1280/960', date:'2018-06-08T12:18:22', order:9},
+  {id:10, img:'img/d2-07-sea-pinks.jpg', type:'photo', category:'wildlife-flora', title:'', location:'Eilean Donan Castle grounds, Dornie', notes:"", altText:"Sea pinks (thrift) growing wild by the water's edge — common along Scotland's west coast in June.", tags:['flowers','sea pinks','macro'], ratio:'1280/960', date:'2018-06-08T12:30:39', order:10, colorFrame:'107,140,49'},
+  {id:11, img:'img/d2-08-lichen-rock.jpg', type:'photo', category:'castle', title:'', location:'Eilean Donan Castle, Dornie', notes:"", altText:"Orange lichen on a shoreline rock, castle just out of frame — one of a few close-up details taken between the wide castle views.", tags:['lichen','macro','rock'], ratio:'1280/960', date:'2018-06-08T12:41:01', order:11},
+  {id:12, img:'img/d2-09-sligachan-painter.jpg', type:'photo', category:'bridge', title:'', location:'Sligachan Old Bridge', notes:"", altText:"A painter working at an easel right by the old bridge, the Cuillins as the subject — caught mid-brushstroke.", tags:['sligachan','cuillins','painter'], ratio:'1280/960', date:'2018-06-08T14:15:18', order:12},
+  {id:13, img:'img/d2-10-sligachan-bridge-cuillins.jpg', type:'photo', category:'bridge', title:'', location:'Sligachan Old Bridge', notes:"", altText:"The Old Bridge at Sligachan with the jagged Cuillin ridge behind — one of Skye's most-photographed viewpoints.", tags:['sligachan','cuillins','stone bridge'], ratio:'1280/960', date:'2018-06-08T14:17:44', order:13, colorFrame:'124,140,50'},
+  {id:14, img:'img/d2-11-seumas-bar-sign.jpg', type:'photo', category:'journey', title:'', location:"Seumas' Bar, Sligachan Hotel", notes:"Met the owner here — such an interesting logo — in memory of Seumas, his dog, who he arrived with to the island.", altText:"The bar's sign, established 1987, with a paw-print worked into the crest.", tags:['pub sign','seumas bar'], ratio:'960/1280', date:'2018-06-08T15:08:08', order:14},
+  {id:15, img:'img/d2-12-bunkroom.jpg', type:'photo', category:'journey', title:'', location:'Colourful hostel, Portree', notes:"", altText:"A bunk room, red and yellow paintwork — a hostel in Portree, not the one at Sligachan.", tags:['hostel','room','portree'], ratio:'960/1280', date:'2018-06-08T16:15:10', order:15, colorFrame:'156,63,41'},
+  {id:16, img:'img/d2-13-rhododendron-path.jpg', type:'photo', category:'coast', title:'', location:'Portree, Isle of Skye', notes:"", altText:"A gravel path through flowering rhododendron, evening light — walking down toward Portree harbour.", tags:['path','rhododendron','walk'], ratio:'960/1280', date:'2018-06-08T18:47:46', order:16, colorFrame:'96,140,22'},
+  {id:17, img:'img/d2-14-portree-from-height.jpg', type:'photo', category:'coast', title:'', location:'Portree, Isle of Skye', notes:"", altText:"Portree's harbour and headland from up on the path, clear evening sky.", tags:['portree','harbour','viewpoint'], ratio:'1280/960', date:'2018-06-08T18:59:12', order:17},
+  {id:18, img:'img/d2-15-fish-farm.jpg', type:'photo', category:'coast', title:'', location:'Portree Harbour, Isle of Skye', notes:"", altText:"Fishing boats moored by the salmon-farm cages in Portree harbour.", tags:['portree','fishing boats','fish farm'], ratio:'960/1280', date:'2018-06-08T19:12:18', order:18},
+  {id:19, img:'img/d2-16-portree-harbor-wide.jpg', type:'photo', category:'coast', title:'', location:'Portree Harbour, Isle of Skye', notes:"", altText:"Portree's harbour at anchor — the colourful row of buildings along the front is just out of frame here.", tags:['portree','harbour','boats'], ratio:'960/1280', date:'2018-06-08T19:16:06', order:19},
+
+  {id:20, img:'img/d3-01-fairy-pools-falls.jpg', type:'photo', category:'waterfall', title:'', location:'Fairy Pools, Glenbrittle', notes:"", altText:"One of the lower falls at the Fairy Pools, the Black Cuillin rising behind — a short but popular walk up Glen Brittle.", tags:['fairy pools','waterfall','cuillins'], ratio:'960/1280', date:'2018-06-09T10:45:04', order:20, colorFrame:'117,142,59'},
+  {id:21, img:'img/d3-02-fairy-pools-turquoise.jpg', type:'photo', category:'waterfall', title:'', location:'Fairy Pools, Glenbrittle', notes:"", altText:"The clear turquoise plunge pools the walk is named for.", tags:['fairy pools','turquoise water'], ratio:'1280/960', date:'2018-06-09T10:49:29', order:21, colorFrame:'133,140,57'},
+  {id:22, img:'img/d3-03-neist-point-path.jpg', type:'photo', category:'coast', title:'', location:'Neist Point, Isle of Skye', notes:"", altText:"The grass path out to Neist Point lighthouse, Skye's westernmost tip — two walkers ahead give a sense of scale.", tags:['neist point','lighthouse walk','cliff path'], ratio:'1280/960', date:'2018-06-09T13:39:18', order:22},
+  {id:23, img:'img/d3-04-neist-point-cliff.jpg', type:'photo', category:'coast', title:'', location:'Neist Point, Isle of Skye', notes:"", altText:"Sheer cliff face dropping to the sea at Neist Point.", tags:['neist point','cliffs','sea stack'], ratio:'960/1280', date:'2018-06-09T13:42:38', order:23},
+  {id:24, img:'img/d3-05-neist-point-coast.jpg', type:'photo', category:'coast', title:'', location:'Neist Point, Isle of Skye', notes:"", altText:"Looking back along the cliff line from further out on the point.", tags:['neist point','coastline','sheep'], ratio:'1280/960', date:'2018-06-09T14:02:11', order:24},
+  {id:25, img:'img/d3-06-fairy-glen-spiral.jpg', type:'photo', category:'glen', title:'', location:'Fairy Glen, Uig', notes:"", altText:"The Fairy Glen's miniature conical hills near Uig — the spiral of stones on top of the tallest one is made by visitors, not a natural or ancient feature.", tags:['fairy glen','spiral','uig'], ratio:'960/1280', date:'2018-06-09T15:51:33', order:25, colorFrame:'126,140,45'},
+  {id:26, img:'img/d3-07-foxgloves-wall.jpg', type:'photo', category:'wildlife-flora', title:'', location:'Fairy Glen, Uig', notes:"", altText:"Foxgloves growing out of a dry stone wall near the Fairy Glen.", tags:['foxgloves','dry stone wall'], ratio:'960/1280', date:'2018-06-09T16:03:44', order:26, colorFrame:'127,140,42'},
+  {id:27, img:'img/d3-08-quiraing.jpg', type:'photo', category:'glen', title:'', location:'The Quiraing, Trotternish', notes:"", altText:"The Quiraing, part of the Trotternish landslip — the jagged pinnacle left of centre is 'The Prison'.", tags:['quiraing','landslip','trotternish'], ratio:'1280/960', date:'2018-06-09T16:51:03', order:27, colorFrame:'127,140,51'},
+  {id:28, img:'img/d3-09-kilt-rock.jpg', type:'photo', category:'coast', title:'', location:'Kilt Rock, Trotternish', notes:"", altText:"Kilt Rock's layered basalt columns, named for the pleated-kilt look of the cliff face.", tags:['kilt rock','basalt cliffs'], ratio:'960/1280', date:'2018-06-09T17:19:52', order:28},
+  {id:29, img:'img/d3-10-portree-dusk-pano.jpg', type:'photo', category:'coast', title:'', location:'Portree, Isle of Skye', notes:"", altText:"Portree harbour again, this time near 8pm and still fully light — a panorama stitched in-camera.", tags:['portree','panorama','dusk'], ratio:'1280/436', date:'2018-06-09T19:52:17', order:29},
+  {id:30, img:'img/d3-11-portrait-loch-evening.jpg', type:'photo', category:'portrait', title:'', location:'near Portree, Isle of Skye', notes:"", altText:"Evening portrait by the water, hills turning grey-green in the fading light.", tags:['portrait','evening'], ratio:'1280/853', date:'2018-06-09T20:55:46', order:30},
+
+  {id:31, img:'img/d4-01-foxgloves-coast.jpg', type:'photo', category:'wildlife-flora', title:'', location:'Portree, Isle of Skye', notes:"", altText:"Foxgloves against the shoreline on the last morning, low tide exposing the rocks below.", tags:['foxgloves','coast','morning'], ratio:'960/1280', date:'2018-06-10T08:43:59', order:31, colorFrame:'126,140,34'},
+  {id:32, img:'img/d4-02-notebook-shop.jpg', type:'photo', category:'journey', title:'', location:'Portree, Isle of Skye', notes:"", altText:"A notebook off a shop shelf in Portree — “Don't count the days, make the days count.”", tags:['souvenir','shop','notebook'], ratio:'960/1280', date:'2018-06-10T09:36:33', order:32},
+  {id:33, img:'img/d4-03-portree-harbor-calm.jpg', type:'photo', category:'coast', title:'', location:'Portree Harbour, Isle of Skye', notes:"", altText:"Portree harbour dead calm on the way out of town.", tags:['portree','harbour','still water'], ratio:'1280/960', date:'2018-06-10T10:26:49', order:33},
+
+  {id:34, img:'img/coda-01-highland-loch.jpg', type:'photo', category:'journey', title:'', location:'Lochaber, Scottish Highlands', notes:"", altText:"Back on the mainland, a highland loch along the route home — Skye already behind.", tags:['highlands','loch','return journey'], ratio:'960/1280', date:'2018-06-10T15:08:57', order:34},
+  {id:35, img:'img/coda-02-glenfinnan-viaduct.jpg', type:'photo', category:'journey', title:'', location:'Glenfinnan Viaduct, Lochaber', notes:"", altText:"The Glenfinnan Viaduct — the 21-arch curve made famous by the Hogwarts Express shots in the Harry Potter films.", tags:['glenfinnan','viaduct','west highland line'], ratio:'1280/960', date:'2018-06-10T15:24:41', order:35, colorFrame:'110,140,47'},
+  {id:36, img:'img/coda-03-steam-train.jpg', type:'photo', category:'journey', title:'', location:'West Highland Line, Scotland', notes:"", altText:"Steam locomotive 62005 at the platform — the Jacobite, better known as the \"Harry Potter train\" for crossing the Glenfinnan Viaduct on its way up the West Highland Line.", tags:['steam train','jacobite','harry potter train'], ratio:'1280/960', date:'2018-06-10T16:01:51', order:36, colorFrame:'140,109,40'},
+
+  {id:37, img:'img/train-01-loch-table.jpg', type:'photo', category:'journey', title:'', location:'Kyle Line, Scottish Highlands', notes:"", altText:"A loch from the train, table in the foreground — the last leg up from Inverness before the Skye Bridge.", tags:['train','kyle line','loch'], ratio:'960/1280', date:'2018-06-07T19:05:38', order:0},
+  {id:38, img:'img/train-02-window-loch.jpg', type:'photo', category:'journey', title:'', location:'Kyle Line, Scottish Highlands', notes:"", altText:"Another loch through the carriage window, the blue upholstery giving away the seat.", tags:['train','kyle line','window'], ratio:'1280/960', date:'2018-06-07T19:08:02', order:1},
+  {id:39, img:'img/train-03-gorse-river.jpg', type:'photo', category:'journey', title:'', location:'Kyle Line, Scottish Highlands', notes:"", altText:"Gorse in full yellow bloom by the tracks, a river doubling back through the moor behind it.", tags:['train','gorse','river'], ratio:'960/1280', date:'2018-06-07T19:11:50', order:2, colorFrame:'140,99,0'},
+  {id:40, img:'img/train-05-window-moor.jpg', type:'photo', category:'journey', title:'', location:'Kyle Line, Scottish Highlands', notes:"", altText:"Open moorland from the window, flatter and greyer than the loch views either side of it.", tags:['train','moor','window'], ratio:'1280/960', date:'2018-06-07T19:15:58', order:3},
+  {id:41, img:'img/train-04-forest-river-bend.jpg', type:'photo', category:'journey', title:'', location:'Kyle Line, Scottish Highlands', notes:"", altText:"A river bending through forest and moorland, shot clear of the window this time.", tags:['train','river','forest'], ratio:'1280/960', date:'2018-06-07T19:31:01', order:4},
+  {id:42, img:'img/train-06-loch-hills-evening.jpg', type:'photo', category:'journey', title:'', location:'Kyle Line, Scottish Highlands', notes:"", altText:"Evening light on a loch and the hills behind it, not long before the line reaches Kyle of Lochalsh and the bridge over to Skye.", tags:['train','loch','evening'], ratio:'1280/960', date:'2018-06-07T19:42:05', order:5, colorFrame:'128,140,59'},
+  {id:43, img:'img/d2-17-sligachan-bridge-portrait.jpg', type:'photo', category:'journey', title:'', location:'Sligachan, Isle of Skye', notes:"", altText:"Standing by the old stone bridge at Sligachan with the blue backpack — the one with all the patches — parked on the wall beside him.", tags:['sligachan','bridge','portrait'], ratio:'3024/4032', date:'2018-06-08T14:21:27', order:12.5},
+];
+
+/* ============================================================
+   Colour-sampled frames — identical algorithm to the other pages'
+   extractVividColor, mirrored in Python for the baked-in DATA value.
+   ============================================================ */
+function rgbToHsv(r, g, b){
+  r/=255; g/=255; b/=255;
+  const mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn;
+  let h=0;
+  if(d!==0){
+    if(mx===r) h = ((g-b)/d) % 6;
+    else if(mx===g) h = (b-r)/d + 2;
+    else h = (r-g)/d + 4;
+    h *= 60; if(h<0) h+=360;
+  }
+  return [h/360, mx===0?0:d/mx, mx];
+}
+function hsvToRgb(h,s,v){
+  const i = Math.floor(h*6), f = h*6-i;
+  const p=v*(1-s), q=v*(1-f*s), t=v*(1-(1-f)*s);
+  let r,g,b;
+  switch(i%6){
+    case 0: r=v;g=t;b=p; break; case 1: r=q;g=v;b=p; break;
+    case 2: r=p;g=v;b=t; break; case 3: r=p;g=q;b=v; break;
+    case 4: r=t;g=p;b=v; break; default: r=v;g=p;b=q;
+  }
+  return [Math.round(r*255), Math.round(g*255), Math.round(b*255)];
+}
+function extractVividColor(url, callback){
+  const img = new Image();
+  img.onload = () => {
+    try{
+      const size = 48;
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0, size, size);
+      const data = ctx.getImageData(0, 0, size, size).data;
+      let cutoff = 0.45;
+      let best = null;
+      while(!best && cutoff > 0.1){
+        const bins = {};
+        for(let i=0; i<data.length; i+=4){
+          const [h,s,v] = rgbToHsv(data[i], data[i+1], data[i+2]);
+          if(s < cutoff || v < 0.2) continue;
+          const bi = Math.floor(h*24) % 24;
+          const w = s*v;
+          if(!bins[bi]) bins[bi] = {w:0, r:0, g:0, b:0};
+          bins[bi].w += w; bins[bi].r += data[i]*w; bins[bi].g += data[i+1]*w; bins[bi].b += data[i+2]*w;
+        }
+        const keys = Object.keys(bins);
+        if(keys.length){
+          best = keys.reduce((a,b)=> bins[a].w > bins[b].w ? a : b);
+          best = bins[best];
+        } else {
+          cutoff -= 0.1;
+        }
+      }
+      if(!best) return;
+      let r = best.r/best.w, g = best.g/best.w, b = best.b/best.w;
+      let [h,s,v] = rgbToHsv(r,g,b);
+      s = Math.min(1, s*1.2); v = Math.min(1, Math.max(v, 0.55));
+      const [fr,fg,fb] = hsvToRgb(h,s,v);
+      callback(`rgb(${fr},${fg},${fb})`);
+    } catch(e){ /* canvas blocked — baked-in colour stays */ }
+  };
+  img.src = url;
+}
+function applyColorFrames(){
+  document.querySelectorAll('[data-color-frame="1"]').forEach(mountEl => {
+    const url = mountEl.dataset.img;
+    if(!url || mountEl.dataset.colorApplied) return;
+    mountEl.dataset.colorApplied = '1';
+    extractVividColor(url, (color) => { mountEl.style.setProperty('--frame-color', color); });
+  });
+}
+
+/* ============================================================
+   Wire up every [data-id] figure already in the HTML: load its
+   image, fill the caption line, and wire the click-to-expand
+   detail panel from DATA.
+   ============================================================ */
+function formatDate(iso){
+  if(!iso) return '';
+  const d = new Date(iso);
+  if(isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+}
+
+function hydrateShots(){
+  document.querySelectorAll('.shot[data-id]').forEach(el => {
+    const item = DATA.find(d => d.id === parseInt(el.dataset.id, 10));
+    if(!item) return;
+
+    const mount = el.querySelector('.mount');
+    const img = el.querySelector('img');
+    img.src = item.img;
+    img.alt = item.altText || item.title || item.location || '';
+    if(item.ratio) mount.style.aspectRatio = item.ratio;
+    if(item.colorFrame){
+      mount.style.setProperty('--frame-color', `rgb(${item.colorFrame})`);
+      mount.dataset.colorFrame = '1';
+      mount.dataset.img = item.img;
+    }
+
+    const locEl = el.querySelector('.cap-loc');
+    if(locEl) locEl.innerHTML = `<span class="pin">📍</span>${item.location}`;
+    const dateEl = el.querySelector('.cap-date');
+    if(dateEl) dateEl.textContent = formatDate(item.date);
+
+    const detail = el.querySelector('.detail');
+    if(detail){
+      const hasNotes = item.notes && item.notes.trim();
+      const notesTxt = hasNotes ? item.notes : '— add your notes —';
+      detail.innerHTML = `
+        <div class="detail-inner">
+          <p class="d-notes${hasNotes ? '' : ' notes-empty'}">${notesTxt}</p>
+          <div class="d-tags">${(item.tags||[]).map(t=>`<span>${t}</span>`).join('')}</div>
+        </div>`;
+      const toggle = () => detail.classList.toggle('open');
+      el.querySelector('.mount').addEventListener('click', toggle);
+      el.querySelector('figcaption').addEventListener('click', toggle);
+    }
+  });
+
+  applyColorFrames();
+
+  // masthead — use the Quiraing shot if present, else first photo
+  const heroItem = DATA.find(d => d.id === 43) || DATA[0];
+  if(heroItem) document.getElementById('masthead-img').src = heroItem.img;
+}
+
+hydrateShots();
+</script>
+
+</body>
+</html>

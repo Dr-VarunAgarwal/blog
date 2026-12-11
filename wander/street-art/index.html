@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>EXIT THROUGH THE GIFT SHOP — Wander</title>
+<meta name="description" content="Specific pieces of street art, singled out — a curated tour through Shoreditch, Camden, Glasgow, Amsterdam and wherever comes next, with the full compendium one tap away.">
+<meta name="theme-color" content="#14100D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wander">
+<meta property="og:url" content="https://wander.varunagarwal.com/street-art/">
+<meta property="og:title" content="Exit Through the Gift Shop · Wander">
+<meta property="og:description" content="Specific pieces of street art, singled out — a curated tour through Shoreditch, Camden, Glasgow, Amsterdam and wherever comes next, with the full compendium one tap away.">
+<meta property="og:image" content="https://wander.varunagarwal.com/london/img/32-heron-mural-gable.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Exit Through the Gift Shop · Wander">
+<meta name="twitter:description" content="Specific pieces of street art, singled out — a curated tour through Shoreditch, Camden, Glasgow, Amsterdam and wherever comes next, with the full compendium one tap away.">
+<meta name="twitter:image" content="https://wander.varunagarwal.com/london/img/32-heron-mural-gable.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../favicon-512.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asphalt:#14100d;
+    --concrete:#1f1a15;
+    --concrete-2:#262019;
+    --chalk:#f2ece1;
+    --chalk-dim:#93877a;
+    --acid:#ff8a3d;
+    --hot:#ff3366;
+    --tape:#d8cdbb;
+    --line: rgba(242,236,225,0.09);
+    --city-london:#e7ff3c;
+    --city-camden:#ff2e63;
+    --city-glasgow:#a993c9;
+    --city-manchester:#e0a030;
+    --city-amsterdam:#29d3c7;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+  img{ -webkit-touch-callout: none; }
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(255,138,61,0.06), transparent 40%),
+      radial-gradient(ellipse at 90% 30%, rgba(255,46,99,0.05), transparent 45%),
+      var(--asphalt);
+    color:var(--chalk);
+    font-family:'Space Mono', monospace;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0; pointer-events:none; z-index:999;
+    opacity:0.045; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:linear-gradient(180deg, var(--asphalt) 70%, transparent);
+    padding:16px 18px 10px;
+    border-bottom:1px solid var(--line);
+    backdrop-filter: blur(6px);
+    transition:padding .3s ease;
+  }
+  .header-top{
+    position:absolute; top:14px; right:18px; z-index:2;
+    display:flex; align-items:center; gap:8px;
+  }
+  .header-mark{
+    width:46px; height:46px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--line);
+    font-family:'Anton', sans-serif; font-size:17px; letter-spacing:0.01em;
+    color:var(--chalk);
+    flex:0 0 auto;
+    transition:width .3s ease, height .3s ease, font-size .3s ease;
+  }
+  .mode-icon-btn{
+    width:34px; height:34px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--line); background:var(--concrete);
+    color:var(--chalk-dim); font-size:15px; cursor:pointer;
+    flex:0 0 auto; transition:color .2s ease, border-color .2s ease;
+  }
+  .mode-icon-btn.is-fun{ color:var(--acid); border-color:rgba(255,138,61,0.35); }
+  .header-inner{position:relative; padding-right:96px;}
+  .eyebrow{ position:relative; z-index:2;
+    font-size:11px; letter-spacing:0.25em; color:var(--chalk-dim);
+    text-transform:uppercase; margin-bottom:8px;
+    transition:opacity .3s ease;
+  }
+  .eyebrow a{color:var(--chalk-dim); text-decoration:none; border-bottom:1px dotted var(--chalk-dim);}
+  h1{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size:clamp(28px, 6vw, 40px);
+    letter-spacing:0.01em;
+    margin:0;
+    line-height:0.9;
+    color:var(--chalk);
+    text-transform:uppercase;
+    position:relative;
+    display:inline-block;
+    transition:font-size .3s ease;
+  }
+  h1 span{color:var(--acid);}
+  .sub{
+    color:var(--chalk-dim); font-size:12.5px; margin-top:8px; max-width:60ch; line-height:1.5;
+    transition:opacity .25s ease, max-height .3s ease, margin .3s ease;
+  }
+
+  @media(min-width:860px){
+    .header-inner{ display:flex; align-items:center; justify-content:space-between; gap:40px; padding-top:10px; }
+    .title-block{ flex:0 0 auto; }
+    .sub{ margin-top:0; max-width:320px; text-align:right; }
+  }
+
+  header.collapsed{ padding-top:10px; padding-bottom:6px; }
+  header.collapsed h1{ font-size:20px; }
+  header.collapsed .eyebrow{ opacity:0; height:0; margin:0; overflow:hidden; }
+  header.collapsed .sub{ opacity:0; max-height:0; margin:0; overflow:hidden; }
+  header.collapsed .header-mark{ width:34px; height:34px; font-size:13px; }
+
+  .view-toggle{
+    display:inline-flex; gap:2px; padding:14px 0 0;
+    border-bottom:1px solid var(--line);
+  }
+  .vt-btn{
+    font-family:'Space Mono', monospace;
+    font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    padding:8px 14px 10px;
+    border:none; border-bottom:2px solid transparent;
+    background:none;
+    color:var(--chalk-dim);
+    cursor:pointer;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .vt-btn.active{ color:var(--acid); border-bottom-color:var(--acid); font-weight:700; }
+
+  .filters{
+    display:flex; gap:8px; overflow-x:auto; padding:14px 0 4px;
+    scrollbar-width:none;
+  }
+  .filters::-webkit-scrollbar{display:none;}
+  .chip{
+    flex:0 0 auto;
+    font-family:'Space Mono', monospace;
+    font-size:11px; letter-spacing:0.06em; text-transform:uppercase;
+    padding:7px 13px;
+    border:1px solid var(--line);
+    border-radius:100px;
+    background:var(--concrete);
+    color:var(--chalk-dim);
+    cursor:pointer;
+    white-space:nowrap;
+    transition:all .15s ease;
+  }
+  .chip.active{
+    background:var(--acid); color:#1c0f00; border-color:var(--acid);
+    font-weight:700;
+  }
+  .chip.city-london.active{ background:var(--city-london); color:#1e1f00; border-color:var(--city-london); }
+  .chip.city-camden.active{ background:var(--city-camden); color:#26000c; border-color:var(--city-camden); }
+  .chip.city-glasgow.active{ background:var(--city-glasgow); color:#211a2c; border-color:var(--city-glasgow); }
+  .chip.city-manchester.active{ background:var(--city-manchester); color:#241a00; border-color:var(--city-manchester); }
+  .chip.city-amsterdam.active{ background:var(--city-amsterdam); color:#04211f; border-color:var(--city-amsterdam); }
+  .artist-select{
+    display:block; margin:10px auto 0; max-width:260px;
+    font-family:'Space Mono', monospace; font-size:11px; letter-spacing:0.05em; text-transform:uppercase;
+    padding:7px 10px; border:1px solid var(--line); border-radius:100px;
+    background:var(--concrete); color:var(--chalk-dim);
+  }
+  .gift-cta{
+    display:block; width:max-content; margin:26px auto 0;
+    font-family:'Anton', sans-serif; font-size:15px; letter-spacing:0.06em;
+    padding:12px 22px; border:1px solid var(--acid); border-radius:100px;
+    color:var(--acid); text-decoration:none;
+  }
+  .gift-cta:hover{ background:var(--acid); color:#1a0009; }
+
+  .count{font-size:11px; color:var(--chalk-dim); padding:6px 0 2px;}
+  .count b{color:var(--chalk);}
+
+  main{padding:6px 14px 80px; max-width:1150px; margin:0 auto;}
+  /* .wall uses JS masonry (see layoutMasonry()), not CSS columns/grid —
+     native column-count balances by total height, which produces large
+     dead gaps once card heights get as varied as this collection's mix
+     of landscape and portrait photos. position:relative + per-card
+     absolute placement avoids that regardless of height variance. */
+  .wall{
+    position:relative;
+    padding-top:18px;
+  }
+  @media(min-width:640px){
+    .wall{ padding-top:28px; }
+  }
+  .card{
+    position:absolute; top:0; left:0;
+    opacity:0; transform:translateY(calc(28px + var(--y,0px))) rotate(var(--r,0deg));
+    transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.3,1), box-shadow .25s ease, left .25s ease, top .25s ease, width .25s ease;
+    cursor:pointer;
+  }
+  .card.in{opacity:1; transform:translateY(var(--y,0px)) rotate(var(--r,0deg));}
+  .card:nth-child(6n+1){--r:-2.2deg; --y:6px;}
+  .card:nth-child(6n+2){--r:1.6deg;  --y:-10px;}
+  .card:nth-child(6n+3){--r:-0.8deg; --y:14px;}
+  .card:nth-child(6n+4){--r:2.4deg;  --y:-4px;}
+  .card:nth-child(6n+5){--r:-1.5deg; --y:8px;}
+  .card:nth-child(6n+6){--r:0.9deg;  --y:-12px;}
+  @media(min-width:640px){
+    .card:hover{ z-index:5; transform:translateY(calc(var(--y,0px) - 6px)) rotate(0deg) scale(1.025); }
+    .card:hover .frame{ box-shadow:0 24px 50px -18px rgba(0,0,0,0.8); }
+  }
+
+  .frame{
+    position:relative;
+    background:var(--concrete);
+    border:1px solid var(--line);
+    padding:10px 10px 14px;
+    box-shadow:0 18px 40px -20px rgba(0,0,0,0.7);
+    transition:border-color .3s ease, box-shadow .3s ease;
+  }
+  .card:active .frame{transform:scale(0.98); transition:transform .1s;}
+
+  .frame.color-framed{
+    border-width:2px; border-style:solid;
+    border-color: var(--frame-color, var(--line));
+    box-shadow:0 18px 40px -20px rgba(0,0,0,0.7), 0 0 0 2px var(--frame-color, transparent);
+  }
+  .frame.color-framed .tape{ background: var(--frame-color, var(--tape)); opacity:0.85; }
+
+  body.mode-simple .card{ --r:0deg !important; --y:0px !important; }
+  body.mode-simple .frame.color-framed{
+    border-color:var(--line);
+    box-shadow:0 18px 40px -20px rgba(0,0,0,0.7);
+  }
+  body.mode-simple .frame.color-framed .tape{ background:rgba(216,205,187,0.85); opacity:1; }
+  body.mode-simple .card:hover{ transform:none; }
+
+  .tape{
+    position:absolute; top:-10px; left:50%; transform:translateX(-50%) rotate(-2deg);
+    width:64px; height:20px; background:rgba(216,205,187,0.85);
+    box-shadow:0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .thumb{
+    width:100%; min-height:80px;
+    background:var(--concrete-2);
+    position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    -webkit-user-select:none; user-select:none;
+    -webkit-user-drag:none;
+  }
+  .thumb.has-photo{
+    display:block;
+    background-size:contain;
+    background-position:center;
+    background-repeat:no-repeat;
+  }
+  .thumb.has-photo.crop{
+    background-size:cover;
+  }
+  .thumb .glyph{font-size:38px; opacity:0.85;}
+  .thumb::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(160deg, rgba(255,255,255,0.03), transparent 40%);
+  }
+  .wm-mark{
+    position:absolute; z-index:3; pointer-events:none;
+    bottom:10px; right:10px;
+    width:30px; height:30px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(20,16,13,0.5); backdrop-filter:blur(2px);
+    border:1px solid rgba(242,236,225,0.25);
+    font-family:'Anton', sans-serif; font-size:11px; letter-spacing:0.01em;
+    color:rgba(242,236,225,0.8);
+  }
+  .video-badge{
+    position:absolute; top:8px; right:8px;
+    background:rgba(0,0,0,0.55); color:var(--chalk);
+    font-size:9px; letter-spacing:0.08em; padding:3px 7px; border-radius:3px;
+    border:1px solid rgba(242,236,225,0.2);
+  }
+  .repeat-badge{
+    position:absolute; top:8px; left:8px;
+    background:var(--acid); color:#1c0f00;
+    font-size:9px; font-weight:700; letter-spacing:0.06em;
+    padding:3px 7px; border-radius:3px;
+  }
+
+  .meta{padding-top:10px;}
+  .meta .loc{
+    font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--chalk-dim);
+    display:flex; align-items:center; gap:5px; justify-content:space-between;
+  }
+  .meta .date{color:rgba(242,236,225,0.3); font-style:normal;}
+  .meta .title{
+    font-family:'Anton', sans-serif; font-weight:400; text-transform:uppercase;
+    font-size:19px; letter-spacing:0.01em; margin:5px 0 4px; line-height:1.05;
+  }
+  .tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;}
+  .tag{
+    font-size:9.5px; letter-spacing:0.05em; text-transform:uppercase;
+    padding:3px 8px; border:1px solid var(--line); border-radius:3px; color:var(--chalk-dim);
+  }
+  .tag.t-political{color:var(--hot); border-color:rgba(255,51,102,0.4);}
+  .tag.t-artist{color:var(--acid); border-color:rgba(255,138,61,0.35);}
+  .tag.city-london{color:var(--city-london); border-color:rgba(231,255,60,0.35);}
+  .tag.city-camden{color:var(--city-camden); border-color:rgba(255,46,99,0.35);}
+  .tag.city-glasgow{color:var(--city-glasgow); border-color:rgba(169,147,201,0.35);}
+  .tag.city-manchester{color:var(--city-manchester); border-color:rgba(224,160,48,0.35);}
+  .tag.city-amsterdam{color:var(--city-amsterdam); border-color:rgba(41,211,199,0.35);}
+
+  .scrim{
+    position:fixed; inset:0; background:rgba(9,7,5,0.75);
+    opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:100;
+    backdrop-filter: blur(2px);
+  }
+  .scrim.open{opacity:1; pointer-events:auto;}
+  .drawer{
+    position:fixed; left:0; right:0; bottom:0; z-index:101;
+    background:var(--concrete);
+    border-top:1px solid var(--line);
+    border-radius:14px 14px 0 0;
+    padding:22px 20px 28px;
+    transform:translateY(100%);
+    transition:transform .32s cubic-bezier(.2,.8,.2,1);
+    max-height:78vh; overflow-y:auto;
+    box-shadow:0 -20px 50px rgba(0,0,0,0.5);
+  }
+  .drawer.open{transform:translateY(0);}
+  .drawer-handle{
+    width:36px; height:4px; background:var(--line); border-radius:4px; margin:0 auto 16px;
+  }
+  .drawer .thumb{margin-bottom:16px;}
+  .drawer-close{
+    position:absolute; top:16px; right:16px;
+    background:none; border:1px solid var(--line); color:var(--chalk-dim);
+    width:30px; height:30px; border-radius:100px; font-size:14px; cursor:pointer;
+  }
+  .d-loc{font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--chalk-dim); display:flex; justify-content:space-between; align-items:center;}
+  .d-loc .date{color:rgba(242,236,225,0.35); font-style:normal; letter-spacing:0.06em;}
+  .d-title{font-family:'Anton',sans-serif; font-size:26px; text-transform:uppercase; margin:6px 0 2px; line-height:1;}
+  .d-artist{color:var(--acid); font-size:12px; margin-bottom:14px;}
+  .d-notes{font-size:13.5px; line-height:1.65; color:var(--chalk); white-space:pre-line;}
+  .d-notes.notes-empty{color:var(--chalk-dim); font-style:italic;}
+  .d-tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:16px;}
+  .d-related{margin-top:18px; padding-top:16px; border-top:1px dashed var(--line);}
+  .d-related h4{
+    font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--chalk-dim);
+    margin:0 0 10px; font-weight:400;
+  }
+  .rel-row{display:flex; gap:10px; overflow-x:auto;}
+  .rel-item{flex:0 0 auto; width:72px; cursor:pointer;}
+  .rel-item .thumb{aspect-ratio:1/1; border:1px solid var(--line);}
+  .rel-item .rl{font-size:9px; color:var(--chalk-dim); margin-top:4px; text-transform:uppercase; line-height:1.2;}
+
+  footer{
+    text-align:center; padding:30px 16px 60px; color:var(--chalk-dim); font-size:10.5px;
+    letter-spacing:0.06em; text-transform:uppercase;
+  }
+  footer a{color:var(--acid); text-decoration:none;}
+
+  .empty{
+    text-align:center; padding:60px 20px; color:var(--chalk-dim); font-size:12px;
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="header-top">
+    <button class="mode-icon-btn is-fun" id="modeIconBtn" title="Toggle fun / simple mode" aria-label="Toggle fun or simple layout">✦</button>
+    <span class="header-mark">VA</span>
+  </div>
+  <div class="header-inner">
+    <div class="title-block">
+      <div class="eyebrow"><a href="../">← wander ~ field notes</a> / exit through the gift shop</div>
+      <h1>EXIT THROUGH<br><span>THE GIFT SHOP</span></h1>
+    </div>
+    <div class="sub">Specific pieces, singled out — the story behind particular murals, stickers and sculptures instead of the whole wall. Flip the switch for the full compendium, city by city.</div>
+  </div>
+
+  <div class="view-toggle" id="viewToggle">
+    <button class="vt-btn active" data-view="curated" id="vtCurated">Curated</button>
+    <button class="vt-btn" data-view="all" id="vtAll">All street art</button>
+  </div>
+  <div class="filters" id="filters"></div>
+  <select class="artist-select" id="artistFilter"></select>
+  <div class="count" id="count"></div>
+</header>
+
+<main>
+  <div class="wall" id="wall"></div>
+  <div class="empty" id="empty" style="display:none;">Nothing matches that combo yet. Clear a filter.</div>
+</main>
+
+<footer>
+  Exit through the gift shop — a curated tour, or the full compendium, your call
+  <a class="gift-cta" href="https://contact.varunagarwal.com" target="_blank" rel="noopener">Identify an artist? Contact me!</a>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-handle"></div>
+  <button class="drawer-close" id="drawerClose">✕</button>
+  <div class="thumb" id="dThumb"><span class="glyph" id="dGlyph"></span></div>
+  <div class="d-loc" id="dLoc"></div>
+  <div class="d-title" id="dTitle"></div>
+  <div class="d-artist" id="dArtist"></div>
+  <div class="d-notes" id="dNotes"></div>
+  <div class="d-tags" id="dTags"></div>
+  <div class="d-related" id="dRelatedWrap" style="display:none;">
+    <h4 id="dRelatedLabel">More from this artist</h4>
+    <div class="rel-row" id="dRelated"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   This page aggregates street art photos across every city walk on
+   the site — one entry per photo, sourced from each place's own
+   DATA array (img paths adjusted to point back at that place's img/
+   folder, e.g. '../london/img/...'). It's a curated view, not a live
+   pull: when a new place page's photos should count as street art,
+   copy the relevant items in here by hand, same as everywhere else
+   on this site (no build step, no shared data source).
+
+   Fields match each source page's own DATA format, plus three added
+   here for this page's own filtering:
+   city      — display string, e.g. 'Shoreditch, London'
+   citySlug  — must match an id in CITIES below, drives the filter chips
+   curated   — true for the ~20-piece hand-picked set shown by default
+               (the "Curated" / "All street art" switch in the header).
+               This is an editorial pick, not a rule (e.g. "has notes") —
+               add/remove the flag by eye as the collection grows.
+
+   id        — offset per source so ids stay unique once merged:
+               Shoreditch keeps its original 1-76, Camden is +200,
+               Glasgow is +300, Manchester is +400, Amsterdam (STRAAT)
+               is +500. Next city added, pick the next hundred
+               (Edinburgh -> +600, etc).
+   category  — each source's own vocabulary (Shoreditch uses
+               street-art/political/fun/random; Camden and Glasgow
+               use mural/paste-up; Manchester adds 'bee' for the 2018
+               Bee in the City sculpture trail; Amsterdam/STRAAT adds
+               typography/sculpture/portrait/context) — shown as a
+               tag, not filtered on, since the source pages don't
+               share one taxonomy.
+
+   Curation note: Shoreditch's own page splits its photos into
+   street-art/political/fun/random. Everything here is included
+   EXCEPT the two the original page itself flagged as not real street
+   art — the "Bad Dog" shop-window cushions ("Not street art, just
+   funny") and the weathered face relief ("not sure this counts...
+   architectural salvage"). Political stencils/posters (e.g. Banksy's
+   Guard Dog) are included since they're street art in form. Camden
+   and Glasgow don't split by tone/subject the way Shoreditch does —
+   every mural/paste-up photo from those pages is included. Manchester
+   is different again: only the Bee in the City sculptures were
+   cross-filed here (the murals/paste-ups/shutter art on the same walk
+   stay in manchester/index.html only, not duplicated here) — sculptural
+   pieces on the street count as street art the same as a mural or a
+   paste-up would. Amsterdam is a single-venue cross-file rather than a
+   street walk: STRAAT, the street-art museum at NDSM-werf in
+   Amsterdam-Noord, visited 2026-08-31 as part of the urotrip2026 trip
+   ([[project_europe2026_full_dump]]) — 55 of ~209 distinct shots were
+   picked for variety and quality, source images live in
+   urotrip2026/img/ (46-100) alongside that trip's own AMSTERDAM set.
+   Same no-fabrication rule as everywhere else: artist/title only where
+   a signature or the museum's own lettering was actually legible in
+   frame (PichiAvo, George Rose, HALFSTUDIO and Shepard Fairey/OBEY
+   confirmed this way) — the rest stay generic on purpose, not because
+   nobody looked.
+   ============================================================ */
+const CITIES = [
+  {id:'london', label:'Shoreditch'},
+  {id:'camden', label:'Camden'},
+  {id:'glasgow', label:'Glasgow'},
+  {id:'manchester', label:'Manchester'},
+  {id:'amsterdam', label:'Amsterdam'},
+];
+
+const CATEGORIES = [
+  {id:'street-art', label:'Street Art'},
+  {id:'political',  label:'Political'},
+  {id:'fun',         label:'Fun'},
+  {id:'random',      label:'Random'},
+  {id:'mural',       label:'Mural'},
+  {id:'paste-up',    label:'Paste-up'},
+  {id:'bee',         label:'Bee in the City'},
+  {id:'typography',  label:'Typography'},
+  {id:'sculpture',   label:'Sculpture'},
+  {id:'portrait',    label:'Portrait'},
+  {id:'context',     label:'Context'},
+];
+
+const GLYPHS = {'street-art':'🎨','political':'✊','fun':'🌀','random':'🚶','mural':'🎨','paste-up':'📌','bee':'🐝','typography':'🔤','sculpture':'🗿','portrait':'🖼️','context':'📜'};
+
+const MONOGRAM_TEXT = 'VA';
+
+const DATA = [
+  {id:1, img:'../london/img/01-bird-collage.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', curated:true, artist:null, title:'Birdy on a book', location:'Shoreditch, London', notes:"Birdy.", altText:"Layered paste-up wall — an inked bird drawn directly onto a torn book page, sitting over other collaged posters. Couldn't identify an artist tag.", tags:['paste-up','collage','ink'], ratio:'1050/1400', date:'2018-06-14T14:03:55', order:1},
+  {id:5, img:'../london/img/07-elephant-shutter.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:"Pink/yellow/teal elephant across a roller shutter — one of the ones that only exists when the shop's closed. No visible signature.", tags:['shutter art','colour'], ratio:'1050/1400', date:'2018-06-14T13:58:44', order:2, colorFrame:'29,121,140'},
+  {id:69, img:'../london/img/69-designated-graffiti-area-stencil.jpg', type:'photo', category:'political', city:'Shoreditch, London', citySlug:'london', curated:true, artist:'Banksy', title:'The Guard Dog', location:'The former Cargo nightclub, Shoreditch, London', notes:"", altText:'The Guard Dog, by Banksy, at the former Cargo nightclub in Shoreditch.', tags:['stencil', 'black & white', 'satire'], ratio:'1280/960', date:'2018-06-14T17:31:57', order:3},
+  {id:47, img:'../london/img/47-obey-hifi-stereo-poster-close.jpg', type:'photo', category:'political', city:'Shoreditch, London', citySlug:'london', curated:true, artist:'Shepard Fairey (OBEY) + Ronzo', title:'Shepard Fairey with “Crunchy” — The Credit Crunch Monster', location:'Shoreditch, London', notes:"The Credit Crunch Monster, by artist Ronzo, the official mascot of the 2008 global recession.", altText:'Shepard Fairey with Crunchy — The Credit Crunch Monster by Ronzo, the official mascot of the 2008 global recession.', tags:['poster', 'propaganda', 'branded'], ratio:'960/1280', date:'2018-06-14T16:21:19', order:4},
+  {id:48, img:'../london/img/48-obey-hifi-stereo-poster-wide.jpg', type:'photo', category:'political', city:'Shoreditch, London', citySlug:'london', artist:'Shepard Fairey (OBEY)', title:'', location:'Shoreditch, London', notes:"", altText:'Wide shot of the same OBEY "Hi-Fi Stereo" mural showing the full building — same artist tag as the close-up so the two link as one sighting rather than reading as unrelated pieces.', tags:['poster', 'propaganda', 'building'], ratio:'1280/960', date:'2018-06-14T16:27:06', order:5},
+  {id:4, img:'../london/img/03-nope-buddha.jpg', type:'photo', category:'political', city:'Shoreditch, London', citySlug:'london', curated:true, artist:'RIP', title:'', location:'Shoreditch, London', notes:"PEACE!", altText:'Stencil on a blue-painted post — peace-sign Buddha, "NOPE" above, "PEACE COMES FROM WITHIN" stencilled along the arm, signed RIP.', tags:['stencil','peace sign'], ratio:'1050/1400', date:'2018-06-14T12:33:27', order:6, colorFrame:'0,120,174'},
+  {id:38, img:'../london/img/38-buddha-baby-peace-within.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:'RIP', title:'Peace comes from within!', location:'Shoreditch, London', notes:"", altText:'Pink Buddha-baby stencil, "peace comes from within" and a RIP tag — same artist and same line as the NOPE Buddha already in the gallery, a genuine second sighting rather than a duplicate photo.', tags:['stencil', 'buddha'], ratio:'960/1280', date:'2018-06-14T15:30:02', order:7},
+  {id:23, img:'../london/img/23-avoid-contact-skeleton-house.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', curated:true, artist:'Skeleton Cardboard', title:'', location:'Shoreditch, London', notes:"Hackney-based anonymous artist.", altText:'"A Home For Our Bones / Avoid Contact" red-house paste-up with two skeleton figures — attributed to Skeleton Cardboard, a Hackney-based anonymous artist.', tags:['paste-up', 'skeletons'], ratio:'960/1280', date:'2018-06-14T14:46:41', order:8},
+  {id:32, img:'../london/img/32-heron-mural-gable.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', curated:true, artist:'ROA', title:'Crane', location:'Hanbury Street, Brick Lane, London', notes:"", altText:'ROA\'s Hanbury Street work, Crane.', tags:['mural', 'animals', 'black & white'], ratio:'960/1280', date:'2018-06-14T15:18:34', order:9},
+  {id:34, img:'../london/img/34-owl-woman-valentines-poster.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Owl-woman illustration under a "Happy Valentine\'s Day" poster — still up in June, which says something about how long paste-ups actually survive.', tags:['poster', 'portrait', 'seasonal'], ratio:'1280/960', date:'2018-06-14T15:24:30', order:10},
+  {id:35, img:'../london/img/35-donnie-darko-rabbit-figure.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Rabbit-eared figure paste-up set inside a recessed doorway alcove — the framing feels deliberate, like the artist chose the alcove on purpose rather than just finding empty wall.', tags:['paste-up', 'alcove', 'dark'], ratio:'960/1280', date:'2018-06-14T15:25:12', order:11},
+  {id:43, img:'../london/img/43-xray-ribcage-mural.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', curated:true, artist:'SHOK-1', title:'Stolen Heart', location:'Hanbury Street, Brick Lane, London', notes:"", altText:'Stolen Heart by SHOK-1, Hanbury Street, Brick Lane.', tags:['mural', 'large scale', 'anatomy'], ratio:'1280/960', date:'2018-06-14T16:00:51', order:12},
+  {id:2, img:'../london/img/05-dank-cyberpunk-wide.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', curated:true, artist:'Dan Kitchener (DANK)', title:"Dan Kitchner's Mural", location:'Shoreditch, London', notes:"", altText:"Wide black-and-white cyberpunk mural — geisha figure, robot samurai, neon Japanese signage. Signed dankitchener.com, so this one's confirmed as Dan Kitchener's work.", tags:['mural','black & white','cyberpunk'], ratio:'1400/583', date:'2018-06-14T12:39:55', order:13},
+  {id:6, img:'../london/img/09-split-face.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:"Painted face dissolving into exposed brick, with a blue robotic hand and a pink tongue-out creature crowding in from the side. No signature spotted.", tags:['mural','surreal'], ratio:'1400/1050', date:'2018-06-14T12:41:35', order:14, colorFrame:'201,179,23'},
+  {id:7, img:'../london/img/10-hnrx-snail.jpg', type:'photo', category:'random', city:'Shoreditch, London', citySlug:'london', artist:'HNRX', title:'', location:'Shoreditch, London', notes:"", altText:"Small red snail relief tile on rusted metal, with a blue HNRX tag plate above — easy to miss unless you're looking down.", tags:['tag','found object','small scale'], ratio:'1050/1400', date:'2018-06-14T13:45:32', order:15},
+  {id:8, img:'../london/img/02-iron-finial.jpg', type:'photo', category:'random', city:'Shoreditch, London', citySlug:'london', artist:'Jonesy', title:'', location:'Shoreditch, London', notes:"Jonesy's brass artifact, tucked away in a hard-to-catch spot high up a pole.", altText:"Jonesy's brass artifact in a difficult-to-catch spot high up a pole.", tags:['architecture','detail'], ratio:'1050/1400', date:'2018-06-14T13:40:31', order:16},
+  {id:10, img:'../london/img/04-shades-mural.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:"Wide mural — a face in oversized yellow sunglasses reflecting the photographer, curly hair, red hibiscus flowers, bold graffiti lettering. No signature spotted.", tags:['mural','portrait','lettering'], ratio:'1400/483', date:'2018-06-14T12:41:01', order:17, colorFrame:'172,144,25'},
+  {id:11, img:'../london/img/11-beauty-and-the-beast-collage.jpg', type:'photo', category:'political', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Trump/Clinton tabloid cover repurposed as a monster\'s takeout order — a paste-up that only lands if you already recognise the headline it\'s mocking.', tags:['paste-up', 'political-satire', 'collage'], ratio:'960/1280', date:'2018-06-14T14:16:58', order:18},
+  {id:12, img:'../london/img/12-cosmic-profile-mural.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:'Mr Cenz', title:'', location:'Shoreditch, London', notes:"", altText:'Mr Cenz\'s cosmic profile mural.', tags:['mural', 'portrait', 'colour'], ratio:'1280/960', date:'2018-06-14T14:21:11', order:19, colorFrame:'96,86,92'},
+  {id:14, img:'../london/img/14-blue-skull-shutter.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Blue skull painted across a shopfront shutter outside Harper Smith — only visible when the shop\'s closed, same idea as the elephant shutter already in the set.', tags:['shutter art', 'colour'], ratio:'1280/960', date:'2018-06-14T14:30:49', order:20},
+  {id:15, img:'../london/img/15-grandfather-child-mural.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:'Jimmy Cochran', title:"Joe's Kid", location:'Brick Lane, London', notes:"Pointillism / drip painting.", altText:'Joe\'s Kid by Jimmy Cochran, Brick Lane — pointillism/drip painting.', tags:['mural', 'portrait', 'pointillism'], ratio:'960/1280', date:'2018-06-14T14:31:56', order:21, colorFrame:'98,91,92'},
+  {id:16, img:'../london/img/16-cutlery-stencil-no-entry.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Stencilled figure eating with knife and fork on a no-entry sign, restaurant signage in the background — first of a running gag on street signs this walk.', tags:['stencil', 'sign hack', 'found object'], ratio:'960/1280', date:'2018-06-14T14:37:10', order:22},
+  {id:17, img:'../london/img/17-heart-stencil-one-way.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Heart stencil swapped into the arrow of a one-way sign, shot six seconds after the cutlery sign a block over — looks like a burst but it\'s actually two different pieces.', tags:['stencil', 'sign hack'], ratio:'960/1280', date:'2018-06-14T14:37:16', order:23},
+  {id:18, img:'../london/img/18-wolf-and-birds-panel.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Painted wolf-and-birds panel, someone\'s hand visible holding it up in frame — looks like a loose board rather than something fixed to a wall.', tags:['panel', 'animals', 'ink'], ratio:'1280/960', date:'2018-06-14T14:44:23', order:24},
+  {id:19, img:'../london/img/19-orange-yoga-figure-pasteup.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Orange yoga figure with an eyeball headdress, pasted straight on top of older posters — classic Shoreditch wall archaeology.', tags:['paste-up', 'colour'], ratio:'960/1280', date:'2018-06-14T14:45:40', order:25},
+  {id:20, img:'../london/img/20-geometric-face-portrait.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:'Manyoly', title:'', location:'Shoreditch, London', notes:"", altText:'Manyoly\'s geometric portrait.', tags:['mural', 'portrait', 'geometric'], ratio:'960/1280', date:'2018-06-14T14:45:46', order:26, colorFrame:'135,114,112'},
+  {id:21, img:'../london/img/21-red-hummingbird-rip-tag.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:'RIP', title:'', location:'Shoreditch, London', notes:"", altText:'Red hummingbird stencil next to a RIP tag — same signature as the NOPE Buddha and the second Buddha sighting later in this batch, so artist-tagged to link all three.', tags:['stencil', 'tag'], ratio:'960/1280', date:'2018-06-14T14:45:54', order:27},
+  {id:22, img:'../london/img/22-henna-hand-pasteup.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Fine-line henna hand paste-up — pairs naturally with the hamsa-hand piece spotted later the same walk, hands were clearly a running motif that day.', tags:['paste-up', 'ink', 'hand'], ratio:'960/1280', date:'2018-06-14T14:46:26', order:28},
+  {id:24, img:'../london/img/24-alien-world-is-fucked.jpg', type:'photo', category:'political', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Grey alien figure under a "THE WORLD IS FUCKED" poster — blunt enough it barely needs a caption.', tags:['poster', 'protest', 'text'], ratio:'960/1280', date:'2018-06-14T14:46:48', order:29},
+  {id:25, img:'../london/img/25-third-eye-woman-collage.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Painted third-eye woman with hand-lettered text wrapping around the figure — text is hard to read at thumbnail size, worth a closer crop.', tags:['mural', 'collage', 'eyes'], ratio:'960/1280', date:'2018-06-14T14:48:35', order:30, colorFrame:'100,108,117'},
+  {id:26, img:'../london/img/26-sculptural-arm-wall.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Grey sculptural arm reaching out of the brick — picked this tight framing over the wider shot from the same stop because the wide version buries it in the wall.', tags:['sculpture', '3d', 'found object'], ratio:'960/1280', date:'2018-06-14T14:52:54', order:31},
+  {id:27, img:'../london/img/27-vintage-couple-poster-eyes.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Vintage-style poster of a couple reading a newspaper, with small hand-and-eye "-ISM" stickers below it — two unrelated pieces sharing one frame by accident of geography.', tags:['poster', 'sticker', 'collage'], ratio:'960/1280', date:'2018-06-14T15:04:50', order:32},
+  {id:28, img:'../london/img/28-hamsa-hand-pasteup.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Hamsa hand with an eye in the palm, pasted low on a post — companion to the henna hand from earlier, placed where you\'d only spot it looking down.', tags:['paste-up', 'hand', 'eye'], ratio:'960/1280', date:'2018-06-14T15:09:27', order:33},
+  {id:29, img:'../london/img/29-rusted-eye-sticker.jpg', type:'photo', category:'random', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Small rusted eye sticker on a pole corner — barely street art, kept for the same "easy to miss" reason as the HNRX snail already in the gallery.', tags:['sticker', 'small scale', 'found object'], ratio:'960/1280', date:'2018-06-14T15:09:34', order:34},
+  {id:30, img:'../london/img/30-cutlery-stencil-sky.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Same cutlery-eating stencil style as the no-entry sign from earlier, this time shot low against the sky on a different post — looks like one artist working the neighbourhood\'s road signs.', tags:['stencil', 'sign hack'], ratio:'960/1280', date:'2018-06-14T15:12:08', order:35},
+  {id:31, img:'../london/img/31-chrome-unicorn-mural.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Chrome/glass-effect unicorn-like animal mural across a shopfront — the metallic airbrush style stands out against all the flat wheatpaste elsewhere in this set.', tags:['mural', 'shopfront', 'animals'], ratio:'1280/960', date:'2018-06-14T15:16:11', order:36},
+  {id:33, img:'../london/img/33-chalk-life-is-short-doorway.jpg', type:'photo', category:'fun', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Chalk lettering "life is short, let\'s make it sweet" plus a rabbit drawing across a doorway — temporary work, probably gone after the next rain.', tags:['chalk', 'text', 'doorway'], ratio:'1280/960', date:'2018-06-14T15:19:02', order:37},
+  {id:36, img:'../london/img/36-cat-creature-cool-pasteup.jpg', type:'photo', category:'fun', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Grinning cat creature paste-up saying "Cool!", stuck on the same door as the rabbit-figure alcove — two very different tones about three feet apart.', tags:['paste-up', 'character'], ratio:'960/1280', date:'2018-06-14T15:25:20', order:38},
+  {id:37, img:'../london/img/37-inhaler-pasteup.jpg', type:'photo', category:'random', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'A red asthma inhaler, cut out and pasted to the wall on its own with no other context — odd enough to keep just for the choice of subject.', tags:['paste-up', 'object'], ratio:'960/1280', date:'2018-06-14T15:27:17', order:39},
+  {id:39, img:'../london/img/39-yarnbomb-colonel-mustard.jpg', type:'photo', category:'fun', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Knitted yarn-bomb of "Colonel Mustard" (the board-game character) wrapped around a post — the only yarn-bombing in the whole set, a different medium from everything else here.', tags:['yarn bomb', 'craft', 'character'], ratio:'960/1280', date:'2018-06-14T15:30:35', order:40},
+  {id:40, img:'../london/img/40-wrestler-mask-brick-lane-sign.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Brick Lane, London', notes:"", altText:'Small lucha-style wrestler mask sculpture mounted low on brick, directly under the Brick Lane street sign — picked this wide framing over the tight close-up because the sign doubles as free location documentation.', tags:['sculpture', 'found object', 'landmark'], ratio:'960/1280', date:'2018-06-14T15:31:20', order:41},
+  {id:41, img:'../london/img/41-cutlery-eating-stencil-signpost.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'A third instance of the eating-off-a-sign stencil gag from this walk, on yet another no-entry sign — clearly one artist\'s running bit across several bits of street furniture.', tags:['stencil', 'sign hack'], ratio:'960/1280', date:'2018-06-14T15:56:36', order:42},
+  {id:42, img:'../london/img/42-pixel-mosaic-invader-style.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:'Invader', title:'', location:'Shoreditch, London', notes:"", altText:'8-bit tile mosaic on brick, next to a spray tag — the style is a dead ringer for the French artist Invader\'s work, though there\'s no visible signature tile to confirm it.', tags:['mosaic', 'tile', 'pixel art'], ratio:'960/1280', date:'2018-06-14T15:59:41', order:43},
+  {id:44, img:'../london/img/44-split-skull-mural.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Half-skull, half-flesh face mural mid-smoke — a similar decay/duality motif to the split-face piece already in the gallery, on a different wall entirely.', tags:['mural', 'skull', 'large scale'], ratio:'960/1280', date:'2018-06-14T16:09:37', order:44},
+  {id:45, img:'../london/img/45-anarchist-smiley-drain.jpg', type:'photo', category:'political', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Tiny yellow smiley with an anarchy symbol for one eye, stencilled onto a drain cover — ground level and easy to step right over.', tags:['stencil', 'small scale', 'symbol'], ratio:'960/1280', date:'2018-06-14T16:14:50', order:45},
+  {id:46, img:'../london/img/46-cartoon-rat-mural.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Colourful cartoon rat/dog mural with bold lettering, cropped tight enough here that the lettering runs off both edges — would be worth a wider re-shoot.', tags:['mural', 'character', 'colour'], ratio:'1280/960', date:'2018-06-14T16:16:05', order:46},
+  {id:49, img:'../london/img/49-wanted-pig-ben-robbery-poster.jpg', type:'photo', category:'fun', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'"WANTED for the crime of Pig Ben Robbery" poster with paint splatter — pure pun-based street humour, no real message beyond the joke.', tags:['poster', 'pun', 'text'], ratio:'1280/960', date:'2018-06-14T16:35:00', order:47},
+  {id:50, img:'../london/img/50-mushroom-lsd-tag.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Simple one-colour yellow mushroom graffiti with an "L.S.D." tag on a lamp post — good contrast against all the dense multi-layer paste-up walls elsewhere in the set.', tags:['tag', 'spray paint'], ratio:'960/1280', date:'2018-06-14T16:38:03', order:48},
+  {id:51, img:'../london/img/51-avoid-contact-skeleton-house-2.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:'Skeleton Cardboard', title:'', location:'Shoreditch, London', notes:"Hackney-based anonymous artist.", altText:'The same Skeleton Cardboard skeleton-house paste-up as earlier in the walk, spotted again on a different wall.', tags:['paste-up', 'skeletons'], ratio:'960/1280', date:'2018-06-14T16:39:10', order:49},
+  {id:52, img:'../london/img/52-print-isnt-dead-winged-figure.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Winged figure paste-up captioned "Print Isn\'t Dead," ACE/NYLON tag visible in the corner — worth digging into as a recurring signature if more of their work shows up in future batches.', tags:['paste-up', 'character', 'text'], ratio:'960/1280', date:'2018-06-14T16:39:55', order:50},
+  {id:53, img:'../london/img/53-shaken-not-stirred-portrait.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:'Manyoly', title:'', location:'Shoreditch, London', notes:"", altText:'Manyoly\'s art.', tags:['mural', 'portrait', 'colour'], ratio:'960/1280', date:'2018-06-14T16:41:06', order:51, colorFrame:'135,111,100'},
+  {id:54, img:'../london/img/54-pink-rabbit-natural-poster.jpg', type:'photo', category:'fun', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Pink rabbit/cat character poster captioned "Natural," tagged "ACE" — same busy wall as the portrait shot above, these dense-wall photos might read better merged into one multi-piece entry.', tags:['poster', 'character'], ratio:'960/1280', date:'2018-06-14T16:41:23', order:52},
+  {id:55, img:'../london/img/55-long-beard-poster.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Illustrated poster of an extremely long beard, no obvious punchline or slogan attached — just a striking image, one of the more "pure art" entries in this batch.', tags:['poster', 'illustration'], ratio:'960/1280', date:'2018-06-14T16:41:34', order:53},
+  {id:56, img:'../london/img/56-no-app-for-this-poster.jpg', type:'photo', category:'fun', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'"There\'s No App For This" speech-bubble poster with a sad little figure underneath — reads as a distinctly 2018 joke about smartphone fatigue.', tags:['poster', 'text', 'character'], ratio:'960/1280', date:'2018-06-14T16:41:39', order:54},
+  {id:57, img:'../london/img/57-no-regrets-cat-groom-poster.jpg', type:'photo', category:'fun', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'"No Regrets" wedding poster with a cat groom and mouse bride — same wall as the wide establishing shot below, kept both since this close crop shows detail the wide version loses.', tags:['poster', 'character', 'wedding'], ratio:'960/1280', date:'2018-06-14T16:41:41', order:55},
+  {id:58, img:'../london/img/58-wheatpaste-wall-wide.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Wide establishing shot of the same wheatpaste wall as the "No Regrets" and "Computer Virus" close-ups either side of it — useful for location context, a little redundant as its own card.', tags:['wall', 'establishing shot'], ratio:'960/1280', date:'2018-06-14T16:41:42', order:56},
+  {id:59, img:'../london/img/59-sticker-collage-goodchild.jpg', type:'photo', category:'random', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Dense sticker-bomb corner tagged repeatedly "Goodchild" — more about the accumulation than any single sticker, hard to caption individually.', tags:['sticker', 'collage', 'tag'], ratio:'1280/960', date:'2018-06-14T16:41:53', order:57},
+  {id:60, img:'../london/img/60-possessions-poster-collage.jpg', type:'photo', category:'random', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Continuation of the same sticker-bomb corner — "Possessions... Prisoner of..." posters layered in with the Goodchild stickers, might be worth merging with the previous shot as one wall entry.', tags:['poster', 'collage', 'text'], ratio:'960/1280', date:'2018-06-14T16:41:57', order:58},
+  {id:61, img:'../london/img/61-speak-the-truth-portrait.jpg', type:'photo', category:'political', city:'Shoreditch, London', citySlug:'london', curated:true, artist:'Alo', title:'SPEAKTHETRUTH', location:'Shoreditch, London', notes:"Italian artist.", altText:'SPEAKTHETRUTH by Alo, Italian artist.', tags:['poster', 'portrait', 'text'], ratio:'960/1280', date:'2018-06-14T16:43:17', order:59},
+  {id:62, img:'../london/img/62-sticker-bomb-avocado-batman.jpg', type:'photo', category:'fun', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Sticker bomb with an avocado, a Batman logo and a handful of others — no coherent theme, just a great pile of stickers.', tags:['sticker', 'collage'], ratio:'960/1280', date:'2018-06-14T16:43:40', order:60},
+  {id:63, img:'../london/img/63-blue-tiger-mural.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', curated:true, artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Snarling blue tiger mural with "START/CHILD" lettered underneath — the sharpest, most technically confident single mural in this whole batch, a strong candidate for a featured slot.', tags:['mural', 'animals', 'colour'], ratio:'960/1280', date:'2018-06-14T16:49:17', order:61, colorFrame:'85,86,114'},
+  {id:64, img:'../london/img/64-angel-stop-the-hate-pasteup.jpg', type:'photo', category:'political', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Classical angel-statue paste-up captioned "Stop The Hate" against a dark blue background — a familiar street-art move (repurposed classical imagery) but well executed, the dark background makes it pop.', tags:['paste-up', 'statue', 'text'], ratio:'960/1280', date:'2018-06-14T16:56:16', order:62, colorFrame:'93,94,95'},
+  {id:65, img:'../london/img/65-when-in-rome-arcturians-poster.jpg', type:'photo', category:'fun', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'"When In Rome... Do As The Arcturians" poster with a top-hatted bird illustration — genuinely strange joke, had to read it twice.', tags:['poster', 'text', 'illustration'], ratio:'960/1280', date:'2018-06-14T16:56:41', order:63},
+  {id:66, img:'../london/img/66-peace-lettering-mural-pano.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'"PEACE" spelled out in big bubble lettering wrapping around a street corner — the only panorama in the set, shot wide because the piece genuinely needs the width.', tags:['mural', 'lettering', 'panorama'], ratio:'1280/488', date:'2018-06-14T17:13:55', order:64},
+  {id:67, img:'../london/img/67-cycle-of-futility-mural.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Large mural titled "The Cycle of Futility" right in the paint itself — sun, mountains and figures in a circular motif; the visible title makes this one worth searching for a credited artist.', tags:['mural', 'large scale', 'symbolism'], ratio:'1280/960', date:'2018-06-14T17:17:28', order:65},
+  {id:68, img:'../london/img/68-three-cartoon-heads-mural.jpg', type:'photo', category:'fun', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Three flat-colour cartoon heads in pink, blue and green on a red wall, with a 2018 World Cup poster visible in the same frame — incidental time-stamping for the date.', tags:['mural', 'character', 'colour'], ratio:'1280/960', date:'2018-06-14T17:29:28', order:66, colorFrame:'109,82,79'},
+  {id:70, img:'../london/img/70-courtyard-mural-pink-creature.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Colourful courtyard mural with a large pink creature, shot in a semi-private courtyard rather than street-facing — different setting from everything else in this batch, and the last stop of the walk.', tags:['mural', 'courtyard', 'colour'], ratio:'1280/960', date:'2018-06-14T17:34:05', order:67, colorFrame:'89,90,87'},
+  {id:71, img:'../london/img/71-zabou-gas-mask-madonna.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', curated:true, artist:'Zabou', title:'', location:'Shoreditch, London', notes:"", altText:'A Madonna-and-child pose reworked with a gas mask instead of a halo\'s usual serenity — hands clasped in prayer, gold radiating halo behind her, signed ZABOU in the corner.', tags:['mural', 'stencil', 'religious imagery'], ratio:'960/1280', date:'2018-06-14T12:37:31', order:68, colorFrame:'200,156,0'},
+  {id:72, img:'../london/img/72-skeleton-cardboard-skull-poster.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:'Skeleton Cardboard', title:'', location:'Shoreditch, London', notes:"", altText:'A halftone skull print labelled like an anatomy diagram ("CRANIUM", "MANDIBLE"), surrounded by hand-drawn symbols and "NOT IN USE" lettered at the bottom, tagged DONK.', tags:['poster', 'skull', 'diagram'], ratio:'1280/960', date:'2018-06-14T13:59:16', order:69},
+  {id:73, img:'../london/img/73-caliph-of-hate-eyeball-wide.jpg', type:'photo', category:'political', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Wide shot of a wall layering a "Caliph of Hate" Al-Baghdadi poster against a cartoon eyeball-headed figure holding a "Fundamentalists get things fundamentally wrong" sign — kept both this and the tighter crop since the wide version shows more of the surrounding wall.', tags:['poster', 'collage', 'satire'], ratio:'1280/960', date:'2018-06-14T14:09:50', order:70},
+  {id:74, img:'../london/img/74-caliph-of-hate-eyeball-close.jpg', type:'photo', category:'political', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'Tighter crop on the same "Caliph of Hate" / eyeball-figure wall, shot two minutes after the wide version — the "Doom Kebab" stickers at the bottom are clearer here.', tags:['poster', 'collage', 'satire'], ratio:'1280/960', date:'2018-06-14T14:11:33', order:71},
+  {id:75, img:'../london/img/75-jonesy-nuclear-waste-plaque.jpg', type:'photo', category:'political', city:'Shoreditch, London', citySlug:'london', curated:true, artist:'Jonesy', title:'', location:'Shoreditch, London', notes:"", altText:'Cast-metal plaque wrapped in a serpent, reading "NUCLEAR WASTE — 28,500 BARRELS — 1950/1960 — DUMPED AT SEA — ROCKALL HURD DEEP", signed JONESY 2013 — protest art disguised as a heritage marker.', tags:['sculpture', 'plaque', 'protest'], ratio:'960/1280', date:'2018-06-14T16:10:28', order:72, colorFrame:'140,109,46'},
+  {id:76, img:'../london/img/76-ufo-tiled-wall-oris.jpg', type:'photo', category:'street-art', city:'Shoreditch, London', citySlug:'london', artist:null, title:'', location:'Shoreditch, London', notes:"", altText:'A whole shopfront tiled wall covered in small chalk-drawn UFOs, with "ORIS" tagged in the middle of the swarm — the kind of piece that only reveals its full scale from across the street.', tags:['chalk', 'tiled wall', 'repeated motif'], ratio:'1280/960', date:'2018-06-14T16:48:07', order:73},
+  {id:201, img:'../camden/img/01-owl-roof-garden-mural.jpg', type:'photo', category:'mural', city:'Camden, London', citySlug:'camden', artist:null, title:'', location:'Camden, London', notes:"", altText:"Blue owl mural above the \"Buck's Head Roof Garden\" lettering, mushrooms and foliage painted in below it.", tags:['owl','lettering','colour'], ratio:'960/1280', date:'2018-05-07T12:12:55', order:74, colorFrame:'36,85,157'},
+  {id:202, img:'../camden/img/02-strange-burger-robot-pasteup.jpg', type:'photo', category:'paste-up', city:'Camden, London', citySlug:'camden', artist:null, title:'', location:'Camden, London', notes:"", altText:'Small robot/pig character paste-up next to a burger poster reading "...ICE THE STRANGE" — much smaller scale than everything else in this batch.', tags:['paste-up','character','small scale'], ratio:'960/1280', date:'2018-05-07T12:13:46', order:75},
+  {id:203, img:'../camden/img/03-zebra-striped-rhino-mural.jpg', type:'photo', category:'mural', city:'Camden, London', citySlug:'camden', curated:true, artist:null, title:'', location:'Camden, London', notes:"", altText:'Rhino painted in bold zebra-style black-and-white stripes with orange accents, tagged "CWOTY" in the corner.', tags:['rhino','black & white','animals'], ratio:'1280/960', date:'2018-05-07T18:28:13', order:76},
+  {id:204, img:'../camden/img/04-bat-wolf-creature-mural.jpg', type:'photo', category:'mural', city:'Camden, London', citySlug:'camden', artist:null, title:'', location:'Camden, London', notes:"", altText:'Angular, fanged bat-or-wolf creature mural on a wooden gate, a small "Some Kids" gallery sign mounted beside it.', tags:['creature','geometric','fangs'], ratio:'1280/960', date:'2018-05-07T18:28:21', order:77},
+  {id:205, img:'../camden/img/05-geometric-hawley-street.jpg', type:'photo', category:'mural', city:'Camden, London', citySlug:'camden', artist:null, title:'', location:'Camden, London', notes:"", altText:'Purely abstract geometric mural in reds, greens and blues, painted right under the "Hawley Street NW1" sign.', tags:['geometric','abstract','colour'], ratio:'960/1280', date:'2018-05-07T18:28:36', order:78},
+  {id:206, img:'../camden/img/06-melting-heads-mural.jpg', type:'photo', category:'mural', city:'Camden, London', citySlug:'camden', curated:true, artist:null, title:'', location:'Camden, London', notes:"", altText:'Row of drippy, melting ice-cream-like character heads in candy colours — one of the most maximalist pieces in the set.', tags:['character','psychedelic','colour'], ratio:'960/1280', date:'2018-05-07T18:29:00', order:79, colorFrame:'17,106,161'},
+  {id:207, img:'../camden/img/07-woman-portrait-mural.jpg', type:'photo', category:'mural', city:'Camden, London', citySlug:'camden', artist:null, title:'', location:'Camden, London', notes:"", altText:'Moody portrait of a woman in a leather jacket, pink and purple lighting across her face.', tags:['portrait','mural','moody'], ratio:'960/1280', date:'2018-05-07T18:29:18', order:80},
+  {id:208, img:'../camden/img/08-angel-devil-boat-mural.jpg', type:'photo', category:'mural', city:'Camden, London', citySlug:'camden', curated:true, artist:null, title:'', location:'Camden, London', notes:"", altText:'An angel and a devil seated together rowing a boat, painted in warm gold light against a dark wall — surreal, storybook quality.', tags:['surreal','narrative','gold tones'], ratio:'1280/960', date:'2018-05-07T18:34:40', order:81, colorFrame:'182,134,72'},
+  {id:209, img:'../camden/img/09-tophat-character-hawley-mews.jpg', type:'photo', category:'mural', city:'Camden, London', citySlug:'camden', artist:null, title:'', location:'Hawley Mews, Camden, London', notes:"", altText:'Green-toned mural of a top-hatted character among foliage, shot on Hawley Mews — busy wall with several layered elements.', tags:['character','top hat','green tones'], ratio:'960/1280', date:'2018-05-07T18:31:19', order:82},
+  {id:210, img:'../camden/img/10-blue-bird-hearts-mural.jpg', type:'photo', category:'mural', city:'Camden, London', citySlug:'camden', artist:null, title:'', location:'Camden, London', notes:"", altText:'Fine-line blue bird (crow or magpie) on brick, a small stencilled figure reaching for a heart-shaped balloon beside it, tagged "Peixe Buenos Aires".', tags:['bird','line art','stencil'], ratio:'1280/960', date:'2018-05-07T18:33:21', order:83},
+  {id:211, img:'../camden/img/11-owl-butterfly-buck-street.jpg', type:'photo', category:'mural', city:'Camden, London', citySlug:'camden', curated:true, artist:null, title:'', location:'Buck Street, Camden, London', notes:"", altText:"Owl with a butterfly's wings and face patterning worked into the feathers, on the \"Buck Street NW1\" corner — bright, illustrative style, closing shot of the walk.", tags:['owl','butterfly','illustrative'], ratio:'960/1280', date:'2018-05-07T18:49:48', order:84, colorFrame:'147,103,37'},
+  {id:315, img:'../glasgow/img/15-beanie-man-robin-mural.jpg', type:'photo', artist:'Smug', category:'mural', city:'Glasgow, Scotland', citySlug:'glasgow', curated:true, title:'St Mungo', location:'Glasgow', notes:"", altText:"Gable-end portrait mural of a bearded man in a red beanie with a robin perched on his finger, on a tenement end wall typical of the mural trail.", tags:['portrait','mural','robin'], ratio:'964/1280', date:'2025-10-27T11:05:41', order:85},
+  {id:316, img:'../glasgow/img/16-boots-mushrooms-mural.jpg', type:'photo', artist:null, category:'mural', city:'Glasgow, Scotland', citySlug:'glasgow', title:'', location:'Glasgow', notes:"", altText:"A trompe-l'oeil gable-end mural — a torn 'brick wall' revealing a hand reaching down past walking boots, fallen leaves and mushrooms.", tags:["trompe l'oeil",'mural','autumn'], ratio:'964/1280', date:'2025-10-27T12:05:07', order:86, colorFrame:'54,89,140'},
+  {id:317, img:'../glasgow/img/17-red-haired-woman-mural.jpg', type:'photo', artist:'Smug', category:'mural', city:'Glasgow, Scotland', citySlug:'glasgow', curated:true, title:'Keeper of Light', location:'Hutcheson Street, Glasgow', notes:"", altText:"A large-scale gable-end portrait — a woman with pink-red hair holding a candlestick and a martini, in an ornately patterned robe.", tags:['portrait','mural','large scale'], ratio:'964/1280', date:'2025-10-27T12:17:54', order:87, colorFrame:'30,82,173'},
+  {id:319, img:'../glasgow/img/19-venomouse-cat-newspaper-pasteup.jpg', type:'photo', artist:null, category:'paste-up', city:'Glasgow, Scotland', citySlug:'glasgow', title:'', location:'Glasgow', notes:"", altText:"One of a run of stencilled cat paste-ups tagged 'Venomouse', pasted directly over old newspaper flyposting.", tags:['paste-up','cat','venomouse'], ratio:'964/1280', date:'2025-10-27T17:09:48', order:88, colorFrame:'140,94,28'},
+  {id:320, img:'../glasgow/img/20-venomouse-astronaut-cat-pasteup.jpg', type:'photo', artist:null, category:'paste-up', city:'Glasgow, Scotland', citySlug:'glasgow', title:'', location:'Glasgow', notes:"", altText:"A spray-painted astronaut stencil by the same 'Venomouse' hand, tucked into a doorway alcove.", tags:['paste-up','astronaut','venomouse'], ratio:'964/1280', date:'2025-10-27T17:21:30', order:89, colorFrame:'81,101,140'},
+  {id:321, img:'../glasgow/img/21-venomouse-cat-jacket-pasteup.jpg', type:'photo', artist:null, category:'paste-up', city:'Glasgow, Scotland', citySlug:'glasgow', curated:true, title:'', location:'Glasgow', notes:"", altText:"Another Venomouse cat stencil, this one in a bomber jacket, snarling.", tags:['paste-up','cat','venomouse'], ratio:'964/1280', date:'2025-10-27T18:25:05', order:90},
+  {id:322, img:'../glasgow/img/22-venomouse-cat-green-pasteup.jpg', type:'photo', artist:null, category:'paste-up', city:'Glasgow, Scotland', citySlug:'glasgow', title:'', location:'Glasgow', notes:"", altText:"The same cat character restencilled in green, on white tile.", tags:['paste-up','cat','green'], ratio:'964/1280', date:'2025-10-27T18:25:10', order:91, colorFrame:'101,140,49'},
+  {id:323, img:'../glasgow/img/23-venomouse-cat-pink-pasteup.jpg', type:'photo', artist:null, category:'paste-up', city:'Glasgow, Scotland', citySlug:'glasgow', title:'', location:'Glasgow', notes:"", altText:"A pink-toned variant of the same stencilled cat, right next to the green one.", tags:['paste-up','cat','pink'], ratio:'964/1280', date:'2025-10-27T18:25:36', order:92, colorFrame:'140,48,50'},
+  {id:318, img:'../glasgow/img/18-walking-figures-hearts-mural.jpg', type:'photo', artist:null, category:'mural', city:'Glasgow, Scotland', citySlug:'glasgow', curated:true, title:'', location:'Glasgow', notes:"", altText:"Two silhouetted figures with heart motifs, painted on tile in the same stretch as the Venomouse stencils.", tags:['mural','silhouette','hearts'], ratio:'964/1280', date:'2025-10-27T18:25:49', order:93, colorFrame:'156,37,44'},
+
+  {id:401, img:'../manchester/img/01-aubee-piccadilly.jpg', type:'photo', artist:null, category:'bee', city:'Manchester, England', citySlug:'manchester', curated:true, title:'AuBee', location:'Manchester Piccadilly, Manchester', notes:"", altText:"AuBee — one of over a hundred Bee in the City sculptures scattered around Manchester in 2018, this bronze/gunmetal casting stands outside Piccadilly station, the first stop of the trail.", tags:['sculpture','bronze','piccadilly'], ratio:'960/1280', date:'2018-08-21T17:13:20', order:94, colorFrame:'140,91,55'},
+  {id:402, img:'../manchester/img/02-harlequin-bee.jpg', type:'photo', artist:null, category:'bee', city:'Manchester, England', citySlug:'manchester', curated:true, title:'', location:'Manchester city centre', notes:"", altText:"A Bee in the City sculpture painted in a rainbow harlequin triangle pattern, planted on a shopping street outside an Adidas store.", tags:['sculpture','harlequin','geometric'], ratio:'960/1280', date:'2018-08-21T18:22:11', order:95, colorFrame:'175,145,12'},
+  {id:403, img:'../manchester/img/03-gold-spot-bee-king-street.jpg', type:'photo', artist:null, category:'bee', city:'Manchester, England', citySlug:'manchester', title:'', location:'King Street, Manchester', notes:"", altText:"A floral polka-dot bee with gold-spotted wings, standing outside Pall Mall Medical on King Street.", tags:['sculpture','floral','king street'], ratio:'960/1280', date:'2018-08-21T18:27:53', order:96, colorFrame:'164,112,11'},
+  {id:404, img:'../manchester/img/04-polka-dot-bee-phone-box.jpg', type:'photo', artist:null, category:'bee', city:'Manchester, England', citySlug:'manchester', title:'', location:'Manchester city centre', notes:"", altText:"A blue polka-dot bee with a swarm of tiny bees painted across its wings, resting on a brick-pattern base with a ball of wool at its feet — a red phone box just visible behind it.", tags:['sculpture','polka dot','phone box'], ratio:'960/1280', date:'2018-08-21T18:28:09', order:97},
+  {id:405, img:'../manchester/img/05-skyline-bee-rainbow-wings.jpg', type:'photo', artist:null, category:'bee', city:'Manchester, England', citySlug:'manchester', title:'', location:'Manchester city centre', notes:"", altText:"Rainbow-striped wings and a red head, with the Manchester skyline silhouetted in black across its abdomen against a sunset gradient.", tags:['sculpture','skyline','rainbow'], ratio:'960/1280', date:'2018-08-21T18:34:05', order:98},
+  {id:406, img:'../manchester/img/06-rocket-steampunk-bee.jpg', type:'photo', artist:null, category:'bee', city:'Manchester, England', citySlug:'manchester', curated:true, title:'Rocket, the Steampunk Bee', location:'Manchester city centre', notes:"", altText:"Rocket, the Steampunk (Bee) — brass gear-and-rivet paintwork with 'BEE INVENTIVE' lettered around the base, created by an artist surnamed Sinclair and sponsored by law firm Browne Jacobson.", tags:['sculpture','steampunk','gears'], ratio:'960/1280', date:'2018-08-21T18:51:44', order:99, colorFrame:'169,119,18'},
+  {id:407, img:'../manchester/img/07-striped-wing-polka-bee.jpg', type:'photo', artist:null, category:'bee', city:'Manchester, England', citySlug:'manchester', title:'', location:'Manchester city centre', notes:"", altText:"A polka-dot yellow abdomen under teal-and-blue striped wings, one wide blue eye looking straight down the lens.", tags:['sculpture','polka dot','stripes'], ratio:'960/1280', date:'2018-08-21T18:52:16', order:100, colorFrame:'202,137,0'},
+  {id:408, img:'../manchester/img/08-binary-code-bee.jpg', type:'photo', artist:null, category:'bee', city:'Manchester, England', citySlug:'manchester', title:'', location:'Manchester city centre', notes:"", altText:"A bee painted entirely in green binary code on black, standing outside a Foot Locker — a nod to Manchester's tech and digital scene.", tags:['sculpture','binary','tech'], ratio:'960/1280', date:'2018-08-21T19:21:42', order:101},
+  {id:409, img:'../manchester/img/09-fabric-pattern-bee-boutique.jpg', type:'photo', artist:null, category:'bee', city:'Manchester, England', citySlug:'manchester', title:'', location:'Manchester city centre', notes:"", altText:"An ornate rust-and-cream fabric-print bee with a string of pearls draped over its abdomen, standing inside a boutique shopfront rather than out on the pavement.", tags:['sculpture','fabric pattern','boutique'], ratio:'960/1280', date:'2018-08-22T12:59:25', order:102, colorFrame:'140,64,0'},
+  {id:410, img:'../manchester/img/10-patchwork-skyline-bee.jpg', type:'photo', artist:null, category:'bee', city:'Manchester, England', citySlug:'manchester', title:'', location:'Manchester city centre', notes:"", altText:"A patchwork of tiny painted terraced houses and rooftops covering the bee's abdomen, wings in bold primary colours.", tags:['sculpture','patchwork','skyline'], ratio:'960/1280', date:'2018-08-22T13:00:59', order:103},
+  {id:411, img:'../manchester/img/11-tartan-skyline-bee.jpg', type:'photo', artist:null, category:'bee', city:'Manchester, England', citySlug:'manchester', curated:true, title:'', location:'Manchester city centre', notes:"", altText:"Deep red head and tartan-block wings over a night-blue abdomen with the skyline silhouetted across it, chained off outside a row of shops.", tags:['sculpture','tartan','skyline'], ratio:'960/1280', date:'2018-08-22T13:15:01', order:104, colorFrame:'32,129,198'},
+  {id:412, img:'../manchester/img/18-leopard-print-bee.jpg', type:'photo', artist:null, category:'bee', city:'Manchester, England', citySlug:'manchester', curated:true, title:'', location:'Northern Quarter, Manchester', notes:"", altText:"Leopard-print wings and gold filigree swirls over a near-black abdomen — one of the more subdued, jewel-toned bees on the trail.", tags:['sculpture','leopard print','gold'], ratio:'960/1280', date:'2018-08-22T14:25:59', order:105},
+  {id:413, img:'../manchester/img/26-blue-pattern-bee.jpg', type:'photo', artist:null, category:'bee', city:'Manchester, England', citySlug:'manchester', title:'', location:'Manchester city centre', notes:"", altText:"A blue polka-dot bee with small painted icons scattered across its wings, orange legs planted on a ringed-pattern base.", tags:['sculpture','pattern','blue'], ratio:'960/1280', date:'2018-08-22T14:32:12', order:106},
+  {id:414, img:'../manchester/img/27-polka-dot-yellow-bee.jpg', type:'photo', artist:null, category:'bee', city:'Manchester, England', citySlug:'manchester', title:'', location:'Manchester city centre', notes:"", altText:"A bright yellow bee with black polka-dot wings and pink-ringed eyes, tucked into a scaffolded loading bay away from the main shopping streets.", tags:['sculpture','polka dot','yellow'], ratio:'960/1280', date:'2018-08-22T14:50:09', order:107},
+  {id:501, img:'../urotrip2026/img/46-from-the-streets-to-straat.jpg', type:'photo', category:'context', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'From the Streets to STRAAT', location:'STRAAT Museum, Amsterdam-Noord', notes:"Part of the museum's own history wall, not a single artwork — included for context.", altText:"A bilingual Dutch/English wall timeline inside STRAAT tracing graffiti history decade by decade, from Taki 183's early New York tags through the 1980s spread to Europe.", tags:['timeline', 'history', 'panel'], ratio:'1400/787', date:'2026-08-31T17:15:15', order:108, colorFrame:'118,120,117'},
+  {id:502, img:'../urotrip2026/img/47-rainbow-classical-figure.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', curated:true, artist:'PichiAvo', title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"Signed @PichiAvo top-right of the piece — the Valencia duo known for classical marble figures repainted in rainbow gradient.", altText:"A huge reclining classical marble-god figure repainted in a full rainbow gradient from red fingertips to a violet-toned head, tags and old-school graffiti crowding the black background around it.", tags:['large scale', 'classical', 'rainbow'], ratio:'787/1400', date:'2026-08-31T17:09:05', order:109, colorFrame:'125,125,112'},
+  {id:503, img:'../urotrip2026/img/48-purple-dog-character.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"An oversized cartoon dog-like character in purple and blue, blocky and rubbery, painted large enough that a visitor standing beside it barely reaches its shoulder.", tags:['character', 'large scale'], ratio:'1400/787', date:'2026-08-31T17:13:45', order:110, colorFrame:'85,92,129'},
+  {id:504, img:'../urotrip2026/img/49-tiger-koi-portrait.jpg', type:'photo', category:'portrait', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A woman's portrait rendered in bold pink and blue, a koi fish and tiger motifs worked into her hair.", tags:['koi', 'colour'], ratio:'1400/787', date:'2026-08-31T17:20:40', order:111, colorFrame:'96,99,101'},
+  {id:505, img:'../urotrip2026/img/50-screaming-yellow-face.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A yellow cartoon face with its tongue lolling out and eyes bulging, painted in a loose, exaggerated cartoon style.", tags:['character', 'tongue out'], ratio:'787/1400', date:'2026-08-31T17:25:37', order:112, colorFrame:'135,120,86'},
+  {id:507, img:'../urotrip2026/img/52-pink-haired-portrait.jpg', type:'photo', category:'portrait', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A stylised portrait of a pink-haired woman with oversized eyes, painted in a clean airbrushed style.", tags:['colour'], ratio:'787/1400', date:'2026-08-31T17:26:03', order:114, colorFrame:'117,91,110'},
+  {id:508, img:'../urotrip2026/img/53-cowboy-portrait.jpg', type:'photo', category:'portrait', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A realistic portrait of an older man in a cowboy hat and denim shirt, warm evening light across his face.", tags:['cowboy', 'realism'], ratio:'787/1400', date:'2026-08-31T17:27:17', order:115, colorFrame:'79,105,119'},
+  {id:509, img:'../urotrip2026/img/54-cubist-face-mural.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A cubist-style face broken into angular colour planes, fractured the way a shattered mirror might reassemble a portrait.", tags:['cubist', 'portrait'], ratio:'1400/787', date:'2026-08-31T17:28:07', order:116, colorFrame:'101,105,97'},
+  {id:510, img:'../urotrip2026/img/55-baby-portrait.jpg', type:'photo', category:'portrait', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', curated:true, artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A hyperrealistic portrait of a young child's face, rendered at a scale several times life-size.", tags:['hyperrealism', 'child'], ratio:'787/1400', date:'2026-08-31T17:29:56', order:117, colorFrame:'131,110,94'},
+  {id:511, img:'../urotrip2026/img/56-blue-eyed-woman-portrait.jpg', type:'photo', category:'portrait', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A pale-skinned woman's portrait with a single oversized blue eye set in the centre of her forehead, surreal and quiet.", tags:['surreal'], ratio:'1400/787', date:'2026-08-31T17:30:03', order:118, colorFrame:'85,83,99'},
+  {id:512, img:'../urotrip2026/img/57-mirror-twins-portrait.jpg', type:'photo', category:'portrait', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', curated:true, artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"Two identical red-haired women's faces mirrored around a central axis, framed in ornate gold patterning like a playing card.", tags:['symmetry', 'ornate'], ratio:'1400/787', date:'2026-08-31T17:33:16', order:119, colorFrame:'137,114,95'},
+  {id:513, img:'../urotrip2026/img/58-colour-block-skull.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', curated:true, artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A skull broken into flat colour-block facets — blue, yellow, red, green — silhouetted against a bare brick wall.", tags:['skull', 'geometric', 'colour'], ratio:'787/1400', date:'2026-08-31T17:39:05', order:120, colorFrame:'128,117,101'},
+  {id:514, img:'../urotrip2026/img/59-red-devil-face.jpg', type:'photo', category:'portrait', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A face split between a woman's profile and a red devil-toned mask, sharp planes of red and teal.", tags:['surreal', 'red'], ratio:'1400/787', date:'2026-08-31T17:40:55', order:121, colorFrame:'120,98,101'},
+  {id:515, img:'../urotrip2026/img/60-chill-pill-figure.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', curated:true, artist:null, title:'CHILL PILL', location:'STRAAT Museum, Amsterdam-Noord', notes:"Title lettered directly into the piece.", altText:"A muscular yellow cartoon figure labelled \"CHILL PILL\" in bold black lettering, warning-sign yellow background.", tags:['typography', 'character'], ratio:'1400/787', date:'2026-08-31T17:42:41', order:122, colorFrame:'138,112,21'},
+  {id:516, img:'../urotrip2026/img/61-intense-eyes-portrait.jpg', type:'photo', category:'portrait', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A black-and-white portrait, cropped tight on a face with pale, intense eyes staring straight down the lens.", tags:['black & white', 'realism'], ratio:'1400/787', date:'2026-08-31T17:47:12', order:123, colorFrame:'81,71,52'},
+  {id:517, img:'../urotrip2026/img/62-mobil-indigenous-figure.jpg', type:'photo', category:'political', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', curated:true, artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"Small red tags scrawled over the piece look like later graffiti additions rather than the original artist's signature, so left unattributed.", altText:"A Mobil oil-company sign repainted with an Indigenous American profile in place of the usual Pegasus — corporate branding turned into a pointed piece of appropriation critique.", tags:['pop art', 'branding'], ratio:'787/1400', date:'2026-08-31T17:47:45', order:124, colorFrame:'118,89,82'},
+  {id:518, img:'../urotrip2026/img/63-king-with-fish-bowl.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A crowned figure holding a bowl with a fish inside, gold leaf detailing against a jungle-green background.", tags:['portrait', 'gold'], ratio:'787/1400', date:'2026-08-31T17:50:14', order:125, colorFrame:'93,102,94'},
+  {id:519, img:'../urotrip2026/img/64-frida-style-portrait.jpg', type:'photo', category:'portrait', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A woman's portrait wrapped in a blue floral shawl, an afro haloed with leaves and small botanical detail.", tags:['botanical'], ratio:'1400/787', date:'2026-08-31T17:59:31', order:126, colorFrame:'120,119,108'},
+  {id:520, img:'../urotrip2026/img/65-gold-serpent-figure.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A gold-toned reptilian or mermaid-like figure rendered in fine linework against a pale ground.", tags:['gold', 'figure'], ratio:'1400/787', date:'2026-08-31T17:59:44', order:127, colorFrame:'124,112,82'},
+  {id:521, img:'../urotrip2026/img/66-starburst-geometric.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A radiating geometric starburst mural in rainbow triangular facets, exploding outward from a bright centre point.", tags:['geometric', 'abstract'], ratio:'1400/787', date:'2026-08-31T17:13:02', order:128, colorFrame:'124,103,79'},
+  {id:522, img:'../urotrip2026/img/67-folded-blue-geometric.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"An abstract mural of folded, ribbon-like geometric shapes in blues, whites and rust-orange, like painted origami.", tags:['geometric', 'abstract'], ratio:'1400/787', date:'2026-08-31T17:13:59', order:129, colorFrame:'112,106,95'},
+  {id:523, img:'../urotrip2026/img/68-mandala-geometric.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A large circular mandala-style geometric mural in warm reds, oranges and golds.", tags:['mandala', 'geometric'], ratio:'1400/787', date:'2026-08-31T17:19:00', order:130, colorFrame:'132,125,112'},
+  {id:524, img:'../urotrip2026/img/69-embracing-stone-figures.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"Two stone-grey figures embracing, rendered almost sculpturally in muted teal and grey tones.", tags:['figures', 'monochrome'], ratio:'1400/787', date:'2026-08-31T17:19:15', order:131, colorFrame:'135,135,122'},
+  {id:525, img:'../urotrip2026/img/70-pink-abstract-panel.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A faceted abstract panel in pinks and magentas, geometric shards catching the warehouse light.", tags:['abstract', 'pink'], ratio:'787/1400', date:'2026-08-31T17:30:51', order:132, colorFrame:'134,111,135'},
+  {id:526, img:'../urotrip2026/img/71-glowing-flower-black.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A single white flower glowing against a flat black background, rendered almost photographically.", tags:['botanical', 'monochrome'], ratio:'787/1400', date:'2026-08-31T17:32:22', order:133, colorFrame:'156,155,153'},
+  {id:527, img:'../urotrip2026/img/72-surreal-face-abstract.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A fragmented, surrealist face dissolving into abstract linework and colour.", tags:['surreal', 'abstract'], ratio:'1400/787', date:'2026-08-31T17:42:31', order:134, colorFrame:'137,122,110'},
+  {id:528, img:'../urotrip2026/img/73-chevron-mural-figure.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', curated:true, artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A towering chevron mural in red, blue and gold stripes radiating from a central point, a lone figure standing at its base for scale.", tags:['geometric', 'large scale'], ratio:'1400/787', date:'2026-08-31T17:48:29', order:135, colorFrame:'125,103,100'},
+  {id:529, img:'../urotrip2026/img/74-purple-pixel-mandala.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A pixelated purple and gold mandala pattern, geometric detail built from thousands of small painted tiles.", tags:['pixel', 'geometric'], ratio:'1400/787', date:'2026-08-31T17:59:55', order:136, colorFrame:'75,86,123'},
+  {id:530, img:'../urotrip2026/img/75-surreal-dinner-scene.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A surreal domestic scene — a girl at a table set with an odd spread of food, painted in warm, slightly unsettling tones.", tags:['surreal', 'narrative'], ratio:'1400/787', date:'2026-08-31T17:22:37', order:137, colorFrame:'113,92,83'},
+  {id:531, img:'../urotrip2026/img/76-green-dragon-cartoon.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A bright green cartoon dinosaur or dragon character, bold outlines and flat colour in a children's-book style.", tags:['character', 'cartoon'], ratio:'1400/787', date:'2026-08-31T17:22:46', order:138, colorFrame:'110,101,67'},
+  {id:532, img:'../urotrip2026/img/77-lion-still-life-diptych.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A diptych mural — a reclining lion on one panel, a glass and drink on the other, tiled floor pattern running beneath both.", tags:['still life', 'diptych'], ratio:'1400/787', date:'2026-08-31T17:25:00', order:139, colorFrame:'107,115,117'},
+  {id:533, img:'../urotrip2026/img/78-colourful-robot-characters.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A row of blocky, colourful robot characters, cartoonish and stacked shoulder to shoulder across the panel.", tags:['character', 'robot'], ratio:'1400/787', date:'2026-08-31T17:25:09', order:140, colorFrame:'118,119,130'},
+  {id:534, img:'../urotrip2026/img/79-teal-hands-creature.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A surreal composition of teal-toned hands and a creature's face emerging from abstract shapes.", tags:['surreal', 'hands'], ratio:'1400/787', date:'2026-08-31T17:29:13', order:141, colorFrame:'117,116,99'},
+  {id:535, img:'../urotrip2026/img/80-blue-robot-soldiers.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A row of identical blue-suited robot or soldier figures, painted in flat cool tones against a pale background.", tags:['character', 'blue'], ratio:'1400/787', date:'2026-08-31T17:33:39', order:142, colorFrame:'53,104,158'},
+  {id:536, img:'../urotrip2026/img/81-cracked-earth-aerial.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', curated:true, artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"An aerial-view landscape of cracked, drought-dry earth, painted in muted browns and greys.", tags:['landscape', 'drought'], ratio:'1400/787', date:'2026-08-31T17:34:18', order:143, colorFrame:'109,100,78'},
+  {id:537, img:'../urotrip2026/img/82-helicopter-silhouette-sunset.jpg', type:'photo', category:'political', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A military helicopter and a line of silhouetted figures against a burnt-orange sunset gradient — spare, poster-like political imagery.", tags:['mural', 'silhouette'], ratio:'787/1400', date:'2026-08-31T17:36:43', order:144, colorFrame:'95,110,92'},
+  {id:538, img:'../urotrip2026/img/83-family-dinner-mural.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A warm, golden-toned mural of a family gathered at a dinner table, painted in a folk-narrative style.", tags:['narrative', 'family'], ratio:'1400/787', date:'2026-08-31T17:44:51', order:145, colorFrame:'145,103,88'},
+  {id:539, img:'../urotrip2026/img/84-desert-today-ocean-tomorrow.jpg', type:'photo', category:'political', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', curated:true, artist:null, title:'Desert Today, Ocean Tomorrow', location:'STRAAT Museum, Amsterdam-Noord', notes:"Title lettered directly into the piece; artist not confirmed by a legible signature.", altText:"A screen-print-style poster mural reading \"DESERT TODAY, OCEAN TOMORROW\" over a warning-triangle graphic — climate messaging in a Fairey-adjacent propaganda-poster style.", tags:['poster', 'climate'], ratio:'787/1400', date:'2026-08-31T17:45:13', order:146, colorFrame:'114,114,120'},
+  {id:540, img:'../urotrip2026/img/85-neon-cyberpunk-city.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A neon-lit cyberpunk city street packed with traffic and signage, rendered in glowing pinks and blues.", tags:['neon', 'cityscape'], ratio:'1400/787', date:'2026-08-31T17:45:29', order:147, colorFrame:'116,119,128'},
+  {id:541, img:'../urotrip2026/img/86-geometric-mountain-landscape.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A geometric, faceted mountain landscape in warm ochres and blues, more abstract pattern than realistic view.", tags:['landscape', 'geometric'], ratio:'1400/787', date:'2026-08-31T17:45:39', order:148, colorFrame:'110,102,82'},
+  {id:542, img:'../urotrip2026/img/87-black-panther-gold.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A black panther's silhouette against a gold and orange ground, sleek and minimal.", tags:['animal', 'gold'], ratio:'1400/787', date:'2026-08-31T17:46:08', order:149, colorFrame:'164,120,84'},
+  {id:543, img:'../urotrip2026/img/88-isometric-lettering-halfstudio.jpg', type:'photo', category:'typography', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', curated:true, artist:'HALFSTUDIO', title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"Studio name/logo legible in the piece itself.", altText:"Chunky isometric 3D block lettering in purple, teal, red and gold, signed HALFSTUDIO in the corner.", tags:['3d lettering', 'geometric'], ratio:'787/1400', date:'2026-08-31T17:46:22', order:150, colorFrame:'116,92,90'},
+  {id:544, img:'../urotrip2026/img/89-nothing-lasts-forever.jpg', type:'photo', category:'typography', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', curated:true, artist:'George Rose', title:'Nothing Lasts Forever', location:'STRAAT Museum, Amsterdam-Noord', notes:"Signature legible bottom-right of the piece.", altText:"\"Nothing Lasts Forever\" in loose brush lettering across a slashed, multicolour backdrop, signed George Rose in the corner — STRAAT's red dragon mascot sculpture parked in front of it.", tags:['lettering', 'colour'], ratio:'1400/787', date:'2026-08-31T17:19:08', order:151, colorFrame:'108,91,89'},
+  {id:545, img:'../urotrip2026/img/90-obey-not-war-make-art.jpg', type:'photo', category:'political', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', curated:true, artist:'Shepard Fairey (OBEY)', title:'Not War, Make Art', location:'STRAAT Museum, Amsterdam-Noord', notes:"OBEY branding and style are Fairey's own signature imagery — same attribution basis as the Shoreditch OBEY piece already in this set.", altText:"Shepard Fairey's OBEY rose-portrait tiled wall-to-wall, each tile reading \"NOT WAR / MAKE ART\" beneath the printmaker's-hands emblem.", tags:['poster', 'propaganda', 'obey'], ratio:'1400/787', date:'2026-08-31T18:01:29', order:152, colorFrame:'150,76,71'},
+  {id:546, img:'../urotrip2026/img/91-straat-dragon-mascot.jpg', type:'photo', category:'sculpture', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', curated:true, artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"STRAAT's oversized red dragon mascot sculpture, claws and all, propped in front of the \"Nothing Lasts Forever\" mural — a nearby sign invites visitors to wish an 8-year-old regular happy birthday.", tags:['mascot', 'red'], ratio:'787/1400', date:'2026-08-31T17:18:46', order:153, colorFrame:'131,85,77'},
+  {id:547, img:'../urotrip2026/img/92-flamingo-sculpture-full.jpg', type:'photo', category:'sculpture', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', curated:true, artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A towering pink flamingo sculpture on stilt legs, small fish ornaments dangling around it, straw scattered at its feet.", tags:['flamingo', 'installation'], ratio:'787/1400', date:'2026-08-31T17:34:23', order:154, colorFrame:'125,114,105'},
+  {id:548, img:'../urotrip2026/img/93-flamingo-sculpture-beak.jpg', type:'photo', category:'sculpture', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', curated:true, artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A close macro view of the flamingo sculpture's striped beak and glass eye.", tags:['flamingo', 'detail'], ratio:'787/1400', date:'2026-08-31T17:35:42', order:155, colorFrame:'132,97,88'},
+  {id:549, img:'../urotrip2026/img/94-red-white-blue-geometric-sculpture.jpg', type:'photo', category:'sculpture', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A blocky red, white and blue geometric sculpture jutting out from the wall like a folded arm, a purple abstract mural hanging behind it.", tags:['geometric', 'installation'], ratio:'787/1400', date:'2026-08-31T17:19:28', order:156, colorFrame:'132,117,115'},
+  {id:550, img:'../urotrip2026/img/95-colourful-dragon-jaguar.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A colourful, patterned dragon or jaguar creature mural, ornate and densely decorated.", tags:['creature', 'colour'], ratio:'1400/787', date:'2026-08-31T17:50:30', order:157, colorFrame:'102,93,86'},
+  {id:551, img:'../urotrip2026/img/96-desert-cloaked-figures.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', curated:true, artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"Two cloaked figures walking toward distant mountains under a dusk sky — a spare, painterly desert scene.", tags:['desert', 'narrative'], ratio:'1400/787', date:'2026-08-31T17:50:44', order:158, colorFrame:'121,113,93'},
+  {id:552, img:'../urotrip2026/img/97-surreal-cat-bowl-still-life.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A surreal still life of ghostly cat figures and a bowl of fruit, muted greys against a soft background.", tags:['still life', 'surreal'], ratio:'1400/787', date:'2026-08-31T17:53:00', order:159, colorFrame:'119,101,89'},
+  {id:553, img:'../urotrip2026/img/98-alien-robot-creatures.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A cluster of wide-eyed alien or robot creature heads, painted in saturated primary colours.", tags:['creature', 'colour'], ratio:'1400/787', date:'2026-08-31T17:53:42', order:160, colorFrame:'144,121,105'},
+  {id:554, img:'../urotrip2026/img/99-rama-deck-pelican.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', curated:true, artist:null, title:'RAMA DECK', location:'STRAAT Museum, Amsterdam-Noord', notes:"Title lettered directly into the piece.", altText:"A pelican or stork portrait labelled \"RAMA DECK,\" painted on reclaimed board.", tags:['bird', 'typography'], ratio:'787/1400', date:'2026-08-31T17:58:11', order:161, colorFrame:'114,94,74'},
+  {id:555, img:'../urotrip2026/img/100-framed-orange-figure.jpg', type:'photo', category:'mural', city:'STRAAT Museum, Amsterdam-Noord', citySlug:'amsterdam', artist:null, title:'', location:'STRAAT Museum, Amsterdam-Noord', notes:"", altText:"A bold orange graphic figure in a thick black outline, framed like a print among a wall of smaller framed works.", tags:['framed', 'graphic'], ratio:'787/1400', date:'2026-08-31T18:04:03', order:162, colorFrame:'125,69,46'},
+];
+
+/* ============================================================
+   Rendering
+   ============================================================ */
+let activeCity = 'all';
+let activeArtist = 'all';
+let curatedView = true;
+
+function renderArtistFilter(){
+  const sel = document.getElementById('artistFilter');
+  const artists = [...new Set(DATA.map(d => d.artist).filter(Boolean))].sort();
+  sel.innerHTML = [
+    `<option value="all">All artists</option>`,
+    `<option value="__unidentified">Unidentified</option>`,
+    ...artists.map(a => `<option value="${a}">${a}</option>`)
+  ].join('');
+  sel.onchange = () => { activeArtist = sel.value; renderWall(); };
+}
+
+function setView(view){
+  curatedView = view === 'curated';
+  document.getElementById('vtCurated').classList.toggle('active', curatedView);
+  document.getElementById('vtAll').classList.toggle('active', !curatedView);
+  try{ localStorage.setItem('giftShopView', view); }catch(e){}
+  renderWall();
+}
+document.getElementById('vtCurated').onclick = () => setView('curated');
+document.getElementById('vtAll').onclick = () => setView('all');
+
+function relatedFor(item){
+  if(!item.artist) return [];
+  return DATA.filter(d => d.artist === item.artist && d.id !== item.id);
+}
+
+function formatDate(iso){
+  if(!iso) return '';
+  const d = new Date(iso);
+  if(isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+}
+
+function renderFilters(){
+  const wrap = document.getElementById('filters');
+  const chips = [{id:'all', label:'All'}, ...CITIES];
+  wrap.innerHTML = chips.map(c => `
+    <button class="chip ${c.id!=='all'?'city-'+c.id:''} ${activeCity===c.id?'active':''}" data-city="${c.id}">${c.label}</button>
+  `).join('');
+  wrap.querySelectorAll('.chip').forEach(el=>{
+    el.onclick = () => { activeCity = el.dataset.city; renderFilters(); renderWall(); };
+  });
+}
+
+function thumbHTML(item, opts){
+  opts = opts || {};
+  const g = GLYPHS[item.category] || '📍';
+  if(item.img){
+    const cropClass = opts.crop ? ' crop' : '';
+    const ratioStyle = item.ratio ? `aspect-ratio:${item.ratio};` : '';
+    return `
+      <div class="thumb has-photo${cropClass}" style="${ratioStyle}background-image:url('${item.img}');" role="img" aria-label="${(item.altText || item.title || item.category || 'photo').replace(/"/g,'&quot;')}">
+        ${item.type==='video' ? '<div class="video-badge">▶ VIDEO</div>' : ''}
+        <span class="wm-mark">${MONOGRAM_TEXT}</span>
+      </div>
+    `;
+  }
+  return `
+    <div class="thumb">
+      ${item.type==='video' ? '<div class="video-badge">▶ VIDEO</div>' : ''}
+      <span class="glyph" style="font-size:${opts.size||38}px">${g}</span>
+    </div>
+  `;
+}
+
+function renderWall(){
+  const wall = document.getElementById('wall');
+  const empty = document.getElementById('empty');
+  const count = document.getElementById('count');
+  const items = DATA
+    .filter(d => !curatedView || d.curated)
+    .filter(d => activeCity==='all' || d.citySlug===activeCity)
+    .filter(d => activeArtist==='all' || (activeArtist==='__unidentified' ? !d.artist : d.artist===activeArtist))
+    .sort((a,b) => (a.order ?? 0) - (b.order ?? 0));
+
+  count.innerHTML = `<b>${items.length}</b> piece${items.length===1?'':'s'}${activeCity!=='all' ? ' · ' + CITIES.find(c=>c.id===activeCity).label : ''}${activeArtist!=='all' ? ' · ' + (activeArtist==='__unidentified'?'Unidentified':activeArtist) : ''}${curatedView ? ' · curated' : ''}`;
+
+  if(items.length===0){
+    wall.innerHTML='';
+    empty.textContent = curatedView ? "Nothing curated for that city yet — flip to \"All street art\" to see everything." : 'Nothing matches that combo yet. Clear a filter.';
+    empty.style.display='block'; return;
+  }
+  empty.style.display='none';
+
+  wall.innerHTML = items.map(item => {
+    const isRepeat = relatedFor(item).length > 0;
+    const frameClass = item.colorFrame ? ' color-framed' : '';
+    const frameStyle = item.colorFrame ? ` style="--frame-color:rgb(${item.colorFrame})"` : '';
+    const catInfo = CATEGORIES.find(c=>c.id===item.category);
+    return `
+    <div class="card" data-id="${item.id}">
+      <div class="frame${frameClass}"${frameStyle} ${item.colorFrame ? `data-color-frame="1" data-img="${item.img}"` : ''}>
+        <div class="tape"></div>
+        <div style="position:relative;">
+          ${isRepeat ? `<div class="repeat-badge">${relatedFor(item).length+1} SIGHTINGS</div>` : ''}
+          ${thumbHTML(item)}
+        </div>
+        <div class="meta">
+          <div class="loc"><span>📍 ${item.location}</span>${item.date ? `<span class="date">${formatDate(item.date)}</span>` : ''}</div>
+          ${item.title ? `<div class="title">${item.title}</div>` : ''}
+          <div class="tags">
+            <span class="tag city-${item.citySlug}">${CITIES.find(c=>c.id===item.citySlug).label}</span>
+            ${item.artist ? `<span class="tag t-artist">${item.artist}</span>` : ''}
+            ${catInfo ? `<span class="tag t-${item.category}">${catInfo.label}</span>` : ''}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  wall.querySelectorAll('.card').forEach(el=>{
+    el.onclick = () => openDrawer(parseInt(el.dataset.id));
+  });
+
+  applyColorFrames();
+  layoutMasonry();
+
+  requestAnimationFrame(()=>{
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target);} });
+    }, {threshold:0.15});
+    wall.querySelectorAll('.card').forEach(c=>obs.observe(c));
+  });
+}
+
+/* ============================================================
+   Masonry layout — plain JS instead of CSS column-count. Native
+   multi-column balances columns by total content height, which looks
+   fine when cards are roughly the same height but leaves large dead
+   gaps once heights vary a lot (this collection mixes landscape and
+   much-taller portrait photos). Cards are measured in normal flow at
+   their target column width, then placed into whichever column is
+   currently shortest — classic "shortest column next" masonry — and
+   .wall gets an explicit height so the page doesn't leave blank space
+   below the shortest column either.
+   ============================================================ */
+function layoutMasonry(){
+  const wall = document.getElementById('wall');
+  const cards = [...wall.querySelectorAll('.card')];
+  if(!cards.length){ wall.style.height = '0px'; return; }
+
+  const isSimple = document.body.classList.contains('mode-simple');
+  const width = wall.clientWidth;
+  let columns, gap;
+  if(width >= 980){ columns = 3; gap = isSimple ? 24 : 30; }
+  else if(width >= 640){ columns = 2; gap = isSimple ? 24 : 30; }
+  else { columns = 1; gap = isSimple ? 26 : 26; }
+  const colWidth = (width - gap * (columns - 1)) / columns;
+
+  // measure natural height at the target width, normal flow, no reads/writes interleaved
+  cards.forEach(card => {
+    card.style.position = 'static';
+    card.style.width = colWidth + 'px';
+  });
+  const heights = cards.map(card => card.offsetHeight);
+
+  const colHeights = new Array(columns).fill(0);
+  cards.forEach((card, i) => {
+    let col = 0;
+    for(let c = 1; c < columns; c++){ if(colHeights[c] < colHeights[col]) col = c; }
+    card.style.position = 'absolute';
+    card.style.left = (col * (colWidth + gap)) + 'px';
+    card.style.top = colHeights[col] + 'px';
+    colHeights[col] += heights[i] + gap;
+  });
+
+  wall.style.height = (Math.max(...colHeights) - gap) + 'px';
+}
+
+let masonryResizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(masonryResizeTimer);
+  masonryResizeTimer = setTimeout(layoutMasonry, 150);
+});
+
+/* ============================================================
+   Colour-sampled frames — refines each flagged card's frame colour by
+   re-reading the actual photo pixels in the browser (never uploads
+   anywhere). The DATA colorFrame value is already a real colour picked
+   from the image, so this only improves on it when it can.
+   ============================================================ */
+function rgbToHsv(r, g, b){
+  r/=255; g/=255; b/=255;
+  const mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn;
+  let h=0;
+  if(d!==0){
+    if(mx===r) h = ((g-b)/d) % 6;
+    else if(mx===g) h = (b-r)/d + 2;
+    else h = (r-g)/d + 4;
+    h *= 60; if(h<0) h+=360;
+  }
+  return [h/360, mx===0?0:d/mx, mx];
+}
+function hsvToRgb(h,s,v){
+  const i = Math.floor(h*6), f = h*6-i;
+  const p=v*(1-s), q=v*(1-f*s), t=v*(1-(1-f)*s);
+  let r,g,b;
+  switch(i%6){
+    case 0: r=v;g=t;b=p; break; case 1: r=q;g=v;b=p; break;
+    case 2: r=p;g=v;b=t; break; case 3: r=p;g=q;b=v; break;
+    case 4: r=t;g=p;b=v; break; default: r=v;g=p;b=q;
+  }
+  return [Math.round(r*255), Math.round(g*255), Math.round(b*255)];
+}
+function extractVividColor(url, callback){
+  const img = new Image();
+  img.onload = () => {
+    try{
+      const size = 48;
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0, size, size);
+      const data = ctx.getImageData(0, 0, size, size).data;
+      let cutoff = 0.45;
+      let best = null;
+      while(!best && cutoff > 0.1){
+        const bins = {};
+        for(let i=0; i<data.length; i+=4){
+          const [h,s,v] = rgbToHsv(data[i], data[i+1], data[i+2]);
+          if(s < cutoff || v < 0.2) continue;
+          const bi = Math.floor(h*24) % 24;
+          const w = s*v;
+          if(!bins[bi]) bins[bi] = {w:0, r:0, g:0, b:0};
+          bins[bi].w += w; bins[bi].r += data[i]*w; bins[bi].g += data[i+1]*w; bins[bi].b += data[i+2]*w;
+        }
+        const keys = Object.keys(bins);
+        if(keys.length){
+          best = keys.reduce((a,b)=> bins[a].w > bins[b].w ? a : b);
+          best = bins[best];
+        } else {
+          cutoff -= 0.1;
+        }
+      }
+      if(!best) return;
+      let r = best.r/best.w, g = best.g/best.w, b = best.b/best.w;
+      let [h,s,v] = rgbToHsv(r,g,b);
+      s = Math.min(1, s*1.2); v = Math.min(1, Math.max(v, 0.55));
+      const [fr,fg,fb] = hsvToRgb(h,s,v);
+      callback(`rgb(${fr},${fg},${fb})`);
+    } catch(e){ /* canvas blocked (e.g. local file testing) — baked-in colour stays */ }
+  };
+  img.src = url;
+}
+
+function applyColorFrames(){
+  document.querySelectorAll('[data-color-frame="1"]').forEach(frameEl => {
+    const url = frameEl.dataset.img;
+    if(!url || frameEl.dataset.colorApplied) return;
+    frameEl.dataset.colorApplied = '1';
+    extractVividColor(url, (color) => {
+      frameEl.style.setProperty('--frame-color', color);
+    });
+  });
+}
+
+function openDrawer(id){
+  const item = DATA.find(d=>d.id===id);
+  if(!item) return;
+  document.getElementById('dThumb').innerHTML = thumbHTML(item, {size:46});
+  document.getElementById('dLoc').innerHTML = `<span>📍 ${item.location}</span>${item.date ? `<span class="date">${formatDate(item.date)}</span>` : ''}`;
+  document.getElementById('dTitle').textContent = item.title || '';
+  document.getElementById('dTitle').style.display = item.title ? 'block' : 'none';
+  document.getElementById('dArtist').textContent = item.artist ? '— ' + item.artist : '';
+  document.getElementById('dArtist').style.display = item.artist ? 'block':'none';
+
+  const notesEl = document.getElementById('dNotes');
+  if(item.notes && item.notes.trim()){
+    notesEl.textContent = item.notes;
+    notesEl.classList.remove('notes-empty');
+  } else {
+    notesEl.textContent = '— add your notes —';
+    notesEl.classList.add('notes-empty');
+  }
+
+
+  const catInfo = CATEGORIES.find(c=>c.id===item.category);
+  document.getElementById('dTags').innerHTML = [
+    `<span class="tag city-${item.citySlug}">${CITIES.find(c=>c.id===item.citySlug).label}</span>`,
+    catInfo ? `<span class="tag t-${item.category}">${catInfo.label}</span>` : '',
+    ...item.tags.map(t=>`<span class="tag">${t}</span>`)
+  ].join('');
+
+  const rel = relatedFor(item);
+  const relWrap = document.getElementById('dRelatedWrap');
+  if(rel.length){
+    relWrap.style.display='block';
+    document.getElementById('dRelatedLabel').textContent = `More from ${item.artist} (${rel.length})`;
+    document.getElementById('dRelated').innerHTML = rel.map(r=>`
+      <div class="rel-item" data-id="${r.id}">
+        ${thumbHTML(r, {size:20, crop:true})}
+        <div class="rl">${r.location}</div>
+      </div>
+    `).join('');
+    document.getElementById('dRelated').querySelectorAll('.rel-item').forEach(el=>{
+      el.onclick = (e) => { e.stopPropagation(); openDrawer(parseInt(el.dataset.id)); };
+    });
+  } else {
+    relWrap.style.display='none';
+  }
+
+  document.getElementById('scrim').classList.add('open');
+  document.getElementById('drawer').classList.add('open');
+}
+
+function closeDrawer(){
+  document.getElementById('scrim').classList.remove('open');
+  document.getElementById('drawer').classList.remove('open');
+}
+
+document.getElementById('scrim').onclick = closeDrawer;
+document.getElementById('drawerClose').onclick = closeDrawer;
+
+/* ============================================================
+   Fun / Simple mode — single icon button, cycles between the two.
+   ============================================================ */
+const MODE_ICONS = {fun:'✦', simple:'▦'};
+function setMode(mode){
+  document.body.classList.toggle('mode-simple', mode === 'simple');
+  const btn = document.getElementById('modeIconBtn');
+  btn.textContent = MODE_ICONS[mode];
+  btn.classList.toggle('is-fun', mode === 'fun');
+  btn.title = mode === 'fun' ? 'Fun layout — tap for simple' : 'Simple layout — tap for fun';
+  try{ localStorage.setItem('wanderMode', mode); }catch(e){}
+  layoutMasonry();
+}
+document.getElementById('modeIconBtn').onclick = () => {
+  const next = document.body.classList.contains('mode-simple') ? 'fun' : 'simple';
+  setMode(next);
+};
+let savedMode = 'fun';
+try{ savedMode = localStorage.getItem('wanderMode') || 'fun'; }catch(e){}
+setMode(savedMode);
+
+const siteHeader = document.getElementById('siteHeader');
+let collapseTicking = false;
+window.addEventListener('scroll', () => {
+  if(collapseTicking) return;
+  collapseTicking = true;
+  requestAnimationFrame(() => {
+    siteHeader.classList.toggle('collapsed', window.scrollY > 44);
+    collapseTicking = false;
+  });
+}, {passive:true});
+
+let savedView = 'curated';
+try{ savedView = localStorage.getItem('giftShopView') || 'curated'; }catch(e){}
+curatedView = savedView === 'curated';
+
+// Deep link from the hub's gift-shop city cards (?city=amsterdam) — jump
+// straight to that city's full compendium rather than whatever curated/
+// city filter was left over from a previous visit.
+const linkedCity = new URLSearchParams(location.search).get('city');
+if(linkedCity && CITIES.some(c => c.id === linkedCity)){
+  activeCity = linkedCity;
+  curatedView = false;
+}
+
+document.getElementById('vtCurated').classList.toggle('active', curatedView);
+document.getElementById('vtAll').classList.toggle('active', !curatedView);
+
+renderFilters();
+renderArtistFilter();
+renderWall();
+
+document.addEventListener('contextmenu', (e) => {
+  if(e.target.closest('.thumb')) e.preventDefault();
+});
+document.addEventListener('dragstart', (e) => {
+  if(e.target.closest('.thumb')) e.preventDefault();
+});
+
+</script>
+
+</body>
+</html>

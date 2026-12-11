@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Wander</title>
+<meta name="description" content="Stories and photos of long walks, wrong turns, and everyday discoveries.">
+<meta name="theme-color" content="#B9CBF3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wander">
+<meta property="og:url" content="https://wander.varunagarwal.com/">
+<meta property="og:title" content="Wander">
+<meta property="og:description" content="Stories and photos of long walks, wrong turns, and everyday discoveries.">
+<meta property="og:image" content="https://wander.varunagarwal.com/skye/img/d3-08-quiraing.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wander">
+<meta name="twitter:description" content="Stories and photos of long walks, wrong turns, and everyday discoveries.">
+<meta name="twitter:image" content="https://wander.varunagarwal.com/skye/img/d3-08-quiraing.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&family=Fraunces:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky: #B9CBF3;
+    --blue: #2A46E0;
+    --coral: #FF6B4A;
+    --cream: #F3ECDE;
+    --card: #FFFFFF;
+    --olive: #454F30;
+    --ink: #17140C;
+    --ink-soft: rgba(23,20,12,0.62);
+    --sidebar-w: 300px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Inter", sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+  }
+  a{ color:inherit; }
+
+  .layout{ display:flex; flex-direction:column; min-height:100vh; }
+  @media(min-width:1024px){ .layout{ flex-direction:row; } }
+
+  /* ---------- sidebar ---------- */
+  .sidebar{
+    background:var(--sky);
+    padding:1.6rem 1.5rem 1.4rem;
+    display:flex; flex-direction:column; gap:1.4rem;
+  }
+  @media(min-width:1024px){
+    .sidebar{
+      width:var(--sidebar-w); flex:none;
+      position:sticky; top:0; height:100vh;
+      overflow-y:auto;
+      padding:1.1rem 1.5rem 1rem; gap:0.9rem;
+    }
+    .sidebar-top{ gap:0.7rem; }
+  }
+  .sidebar-head{ display:flex; align-items:center; justify-content:space-between; gap:0.6rem; position:relative; }
+  .sidebar-head-actions{ display:flex; align-items:center; gap:0.5rem; flex:none; }
+  .nav-pill{
+    background:rgba(255,255,255,0.7); color:var(--ink); text-decoration:none; border:none;
+    font-family:inherit; cursor:pointer;
+    font-size:0.72rem; font-weight:600; padding:0.35rem 0.8rem; border-radius:100px;
+  }
+  .nav-pill:hover{ background:#fff; }
+  .va-mark{
+    width:34px; height:34px; border-radius:50%; flex:none;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--blue); color:#fff; text-decoration:none;
+    font-family:"Fredoka", sans-serif; font-weight:700; font-size:0.7rem; letter-spacing:0.02em;
+    transition:opacity .15s ease;
+  }
+  .va-mark:hover{ opacity:0.82; }
+  .nav-menu{
+    display:none; flex-direction:column; gap:0.2rem;
+    position:absolute; top:100%; right:0; margin-top:0.5rem; z-index:20;
+    background:#fff; border-radius:10px; padding:0.4rem;
+    box-shadow:0 12px 26px -10px rgba(23,20,12,0.4);
+  }
+  .nav-menu.open{ display:flex; }
+  .nav-menu a{
+    color:var(--ink); text-decoration:none; font-size:0.8rem; font-weight:600;
+    padding:0.45rem 0.7rem; border-radius:6px; white-space:nowrap;
+  }
+  .nav-menu a:hover{ background:var(--cream); }
+  .home-link{
+    font-family:"Fraunces", serif; font-style:italic; font-size:0.85rem;
+    color:var(--blue); text-decoration:none; opacity:0.75;
+  }
+  .home-link:hover{ opacity:1; }
+
+  .sidebar-top{ display:flex; flex-direction:column; gap:1rem; min-width:0; }
+  .sidebar-stories{
+    border-top:1px solid rgba(23,20,12,0.15); padding-top:0.9rem;
+    margin-top:0.2rem;
+  }
+  .sidebar-stories .label{
+    font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; font-weight:700;
+    color:var(--blue); opacity:0.85; margin:0 0 0.5rem;
+  }
+  .sidebar-stories .stories-feed{
+    padding:0.2rem 0.1rem 0.3rem; gap:0.9rem;
+  }
+  .sidebar-stories .story-ring{ padding:4px; }
+  .sidebar-stories .story-avatar{ width:72px; height:72px; border-width:3px; }
+  .sidebar-stories .story-username{ font-size:0.66rem; max-width:76px; color:var(--blue); }
+  .sidebar-stories .story-username.viewed{ color:var(--blue); opacity:0.5; }
+  @media(min-width:1024px){
+    .sidebar-stories .stories-feed{ gap:0.7rem; }
+    .sidebar-stories .story-ring{ padding:3px; }
+    .sidebar-stories .story-avatar{ width:56px; height:56px; border-width:2px; }
+    .sidebar-stories .story-username{ font-size:0.6rem; max-width:60px; }
+  }
+  .sidebar-wordmark{
+    font-family:"Fraunces", serif; font-style:italic; font-weight:600;
+    font-size:1.4rem; color:var(--blue); text-decoration:none;
+    display:block; margin:0;
+  }
+  .sidebar-wordmark:hover{ opacity:0.75; }
+  .doodle-tagline-row{ display:flex; align-items:center; gap:0.8rem; }
+  .doodle{ width:72px; height:auto; opacity:0.85; flex:none; }
+  .tagline{
+    flex:1; min-width:0;
+    font-size:0.78rem; line-height:1.45; color:var(--blue); opacity:0.85;
+    margin:0;
+  }
+
+  .ticker-wrap{
+    overflow:hidden; min-width:0; border-top:1px solid rgba(23,20,12,0.15);
+    padding-top:0.6rem; margin-top:0.1rem;
+  }
+  .ticker-wrap--top{
+    padding:1rem 1.5rem;
+  }
+  @media(min-width:1024px){
+    .ticker-wrap--top{ order:-1; border-top:none; }
+  }
+  .ticker{
+    display:flex; gap:0.5rem; white-space:nowrap;
+    font-size:0.66rem; font-weight:600; color:var(--blue);
+    animation:ticker 18s linear infinite;
+    width:max-content;
+  }
+  .ticker span{ display:flex; align-items:center; gap:0.5rem; }
+  .ticker .dot{ opacity:0.5; }
+  @keyframes ticker{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  @media (prefers-reduced-motion: reduce){ .ticker{ animation:none; } }
+
+  /* ---------- main ---------- */
+  .main{ flex:1; min-width:0; display:flex; flex-direction:column; }
+
+  /* ---------- page header — full-bleed rotating photo ---------- */
+  .page-header{
+    position:relative; overflow:visible;
+    background:var(--cream); isolation:isolate;
+  }
+  .header-collage{
+    position:relative; height:320px; overflow:hidden;
+    background:#111; cursor:pointer;
+  }
+  .header-collage::after{
+    content:""; position:absolute; inset:0; z-index:5; pointer-events:none;
+    background:linear-gradient(180deg, rgba(17,22,38,0.02) 35%, rgba(17,22,38,0.38) 100%);
+  }
+  .header-photo{
+    position:absolute; display:block; object-fit:cover;
+    width:100%; height:100%; left:0; top:0;
+    z-index:1; object-position:center 52%;
+    transition:opacity 0.45s ease;
+  }
+  @media(max-width:639px){
+    .header-collage{ height:285px; }
+  }
+  .page-header-inner{
+    position:absolute; z-index:6; top:0; left:0; right:0; bottom:0;
+    display:flex; flex-direction:column;
+    justify-content:flex-end; padding:0.9rem 1rem; color:#fff;
+    pointer-events:none;
+  }
+  .header-wordmark{
+    font-family:"Fredoka", sans-serif; font-weight:700;
+    font-size:clamp(1.6rem, 4vw, 2.2rem); line-height:1;
+    color:#fff; text-shadow:0 3px 14px rgba(0,0,0,0.45);
+    margin:0 0 0.25rem;
+  }
+  .header-coords{
+    font-family:"Courier New", monospace; font-size:0.76rem;
+    letter-spacing:0.04em; color:rgba(255,255,255,0.88); margin:0;
+    text-shadow:0 2px 10px rgba(0,0,0,0.55);
+  }
+
+  /* ---------- featured (random) card — sidebar editorial card ---------- */
+  .featured-card{
+    position:relative; left:auto; bottom:auto; z-index:10;
+    display:block; width:100%; max-width:280px;
+    align-self:center;
+    background:var(--card); padding:0.6rem 0.6rem 0.8rem;
+    border-radius:14px; text-decoration:none; color:inherit;
+    box-shadow:0 14px 28px -14px rgba(23,20,12,0.45);
+    margin-top:0.1rem;
+    transition:opacity 0.35s ease;
+  }
+  @media(max-width:639px){
+    .featured-card{ max-width:320px; }
+  }
+  .featured-tag{
+    position:absolute; top:-11px; right:16px;
+    background:var(--blue); color:#fff;
+    font-family:"Fredoka", sans-serif; font-size:0.68rem; font-weight:600; letter-spacing:0.03em;
+    padding:5px 12px; border-radius:100px;
+    box-shadow:0 3px 8px -2px rgba(23,20,12,0.4);
+  }
+  .featured-card img{
+    width:100%; aspect-ratio:4/3; object-fit:cover; display:block;
+    border-radius:10px 10px 0 0;
+    -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0,0 H100 V85 C93.75,85 93.75,97 87.5,97 C81.25,97 81.25,85 75,85 C68.75,85 68.75,97 62.5,97 C56.25,97 56.25,85 50,85 C43.75,85 43.75,97 37.5,97 C31.25,97 31.25,85 25,85 C18.75,85 18.75,97 12.5,97 C6.25,97 6.25,85 0,85 Z' fill='white'/%3E%3C/svg%3E");
+    -webkit-mask-size:100% 100%; -webkit-mask-repeat:no-repeat;
+    mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0,0 H100 V85 C93.75,85 93.75,97 87.5,97 C81.25,97 81.25,85 75,85 C68.75,85 68.75,97 62.5,97 C56.25,97 56.25,85 50,85 C43.75,85 43.75,97 37.5,97 C31.25,97 31.25,85 25,85 C18.75,85 18.75,97 12.5,97 C6.25,97 6.25,85 0,85 Z' fill='white'/%3E%3C/svg%3E");
+    mask-size:100% 100%; mask-repeat:no-repeat;
+  }
+  .featured-card .place-label{
+    font-size:0.62rem; letter-spacing:0.06em; text-transform:uppercase; font-weight:700;
+    color:var(--ink-soft); margin:0.6rem 0 0.2rem;
+  }
+  .featured-card .caption{
+    font-family:"Fraunces", serif; font-style:italic; font-size:0.82rem; line-height:1.4;
+    color:var(--ink); margin:0;
+  }
+
+  .section{ width:100%; padding:1.5rem 1.5rem 3rem; max-width:900px; margin:0 auto; }
+  .section h2{
+    font-family:"Fredoka", sans-serif; font-weight:600;
+    font-size:clamp(1.5rem, 4vw, 1.9rem); margin:0 0 1.5rem;
+  }
+  .section p.lede{ color:var(--ink-soft); font-size:0.85rem; margin:-1rem 0 1.6rem; max-width:52ch; }
+
+  .grid{ display:grid; grid-template-columns:1fr; gap:1.8rem; }
+  @media(min-width:640px){ .grid{ grid-template-columns:1fr 1fr; } }
+
+  /* each card is tinted with --accent: its cover photo's own dominant vivid
+     colour (the site's extractVividColor, run offline, then clamped darker so
+     text stays readable) — set per place in PLACES.accent, never invented */
+  .place-card{
+    text-decoration:none; color:inherit; display:block;
+    background:#fff;
+    background:color-mix(in srgb, var(--accent, #8a8478) 22%, #fffdf8);
+    border-radius:18px; padding:0.55rem 0.55rem 1rem;
+    box-shadow:inset 0 6px 0 var(--accent, #8a8478), 0 10px 24px -18px rgba(23,20,12,0.55);
+    transition:transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  a.place-card:hover{ transform:translateY(-3px); box-shadow:inset 0 6px 0 var(--accent, #8a8478), 0 16px 30px -18px rgba(23,20,12,0.6); }
+  @media (prefers-reduced-motion: reduce){ .place-card, a.place-card:hover{ transition:none; transform:none; } }
+  .place-card .cover{ position:relative; }
+  .place-card .thumb{
+    width:100%; aspect-ratio:4/3; object-fit:cover; display:block;
+    background:var(--card); border-radius:14px;
+  }
+  .place-card .thumb.no-cover{
+    display:flex; align-items:center; justify-content:center;
+    color:var(--ink-soft); font-family:"Fraunces", serif; font-style:italic; font-size:0.85rem;
+  }
+  .place-card .cover::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:52%; z-index:1;
+    border-radius:0 0 14px 14px; pointer-events:none;
+    background:linear-gradient(180deg, transparent, rgba(23,20,12,0.55) 92%);
+  }
+  .place-card .kind-pill{
+    position:absolute; top:0.7rem; left:0.7rem; z-index:2;
+    background:var(--coral); color:#fff;
+    font-family:"Fredoka", sans-serif; font-size:0.62rem; font-weight:600; letter-spacing:0.05em; text-transform:uppercase;
+    padding:0.3rem 0.65rem; border-radius:100px;
+    box-shadow:0 3px 8px -2px rgba(23,20,12,0.35);
+  }
+  .place-card .cover-label{
+    position:absolute; left:0.75rem; bottom:0.6rem; z-index:2; max-width:calc(100% - 1.5rem);
+    color:#fff; font-family:"Fredoka", sans-serif; font-weight:600; font-size:0.9rem;
+    text-shadow:0 1px 4px rgba(0,0,0,0.4);
+  }
+  .place-card .cover-region{
+    position:absolute; right:0.75rem; bottom:0.65rem; z-index:2;
+    color:rgba(255,255,255,0.92); font-size:0.72rem; letter-spacing:0.02em;
+    text-shadow:0 1px 4px rgba(0,0,0,0.4);
+    display:flex; align-items:center; gap:0.3rem;
+  }
+  .place-card .meta-line{
+    font-size:0.72rem; font-weight:600; letter-spacing:0.02em; color:var(--accent, var(--ink-soft)); margin:0.7rem 0.35rem 0.2rem;
+  }
+  .place-card .name{
+    font-family:"Fredoka", sans-serif; font-weight:600; font-size:1.15rem; margin:0 0.35rem;
+  }
+  .place-card:hover .name{ color:var(--accent, var(--blue)); }
+  .place-card .blurb{
+    font-size:0.82rem; color:var(--ink-soft); line-height:1.55; margin:0.35rem 0.35rem 0;
+  }
+
+  /* ---------- expandable place card (eUrope) — expands in place instead
+     of linking away, revealing its own sections as a small grid below.
+     `.postcards .grid` stays one column (not the usual 2-col `.grid`)
+     since this section holds a single expandable entry — a 2-col grid
+     around one item just left the other half blank. ---------- */
+  .postcards .grid{ grid-template-columns:1fr; }
+  /* in the 2-col Albums grid (London), the expandable card takes a full row */
+  #grid .place-card--expandable{ grid-column:1 / -1; }
+  .place-card-toggle{
+    all:unset; display:block; width:100%; cursor:pointer; color:inherit;
+  }
+  .place-card-toggle .name{ display:flex; align-items:center; gap:0.4rem; }
+  .expand-arrow{
+    font-size:0.75rem; color:var(--ink-soft); transition:transform 0.2s ease;
+    display:inline-block; transform:translateY(1px);
+  }
+  .place-card--expandable.expanded .expand-arrow{ transform:rotate(180deg) translateY(-1px); }
+
+  .euro-sections{
+    display:grid; grid-template-columns:1fr; gap:1rem;
+    max-height:0; overflow:hidden; opacity:0; margin-top:0;
+    transition:max-height 0.4s ease, opacity 0.3s ease, margin-top 0.4s ease;
+  }
+  @media(min-width:480px){ .euro-sections{ grid-template-columns:1fr 1fr; } }
+  .place-card--expandable.expanded .euro-sections{
+    max-height:2000px; opacity:1; margin-top:1.4rem;
+  }
+  /* desktop (sidebar's own breakpoint): sections sit beside the card,
+     always open — no click needed, and no leftover blank column. */
+  @media(min-width:1024px){
+    .place-card--expandable{ display:flex; align-items:flex-start; gap:1.75rem; }
+    .place-card-toggle{ flex:0 0 260px; width:260px; cursor:default; }
+    .place-card--expandable .expand-arrow{ display:none; }
+    .place-card--expandable .euro-sections{
+      flex:1; min-width:0; grid-template-columns:1fr 1fr;
+      max-height:none !important; opacity:1 !important; margin-top:0 !important;
+    }
+  }
+
+  .euro-section-card{
+    display:block; text-decoration:none; color:inherit;
+    background:var(--card); border-radius:14px; overflow:hidden;
+    box-shadow:0 8px 20px -12px rgba(23,20,12,0.35);
+    transition:transform 0.15s ease;
+  }
+  .euro-section-card:hover{ transform:translateY(-3px); }
+  .euro-section-cover{ position:relative; aspect-ratio:4/3; }
+  .euro-section-cover img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .euro-section-cover::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg, transparent 45%, rgba(0,0,0,0.6) 100%);
+  }
+  .euro-section-tag{
+    position:absolute; top:0.6rem; left:0.6rem; z-index:2; color:#fff;
+    font-family:"Fredoka", sans-serif; font-size:0.6rem; font-weight:600;
+    letter-spacing:0.04em; text-transform:uppercase; white-space:nowrap;
+    padding:0.25rem 0.55rem; border-radius:100px;
+  }
+  .euro-section-card.coral .euro-section-tag{ background:#c9634f; }
+  .euro-section-card.amber .euro-section-tag{ background:#e2a13a; color:#241a0f; }
+  .euro-section-card.crimson .euro-section-tag{ background:#c0392b; }
+  .euro-section-card.slate .euro-section-tag{ background:#d6336c; }
+  .euro-section-card.teal .euro-section-tag{ background:#1f9e8f; }
+  .euro-section-card.midnight .euro-section-tag{ background:#2d5a8c; }
+  .euro-section-label{
+    position:absolute; left:0.7rem; bottom:0.6rem; z-index:2;
+    color:#fff; font-weight:600; font-size:0.85rem; text-shadow:0 1px 4px rgba(0,0,0,0.4);
+  }
+  .euro-section-body{ padding:0.8rem 0.9rem 1rem; }
+  .euro-section-body p{ font-size:0.76rem; line-height:1.5; color:var(--ink-soft); margin:0 0 0.5rem; }
+  .euro-section-count{ font-size:0.66rem; letter-spacing:0.03em; text-transform:uppercase; color:var(--ink-soft); opacity:0.8; }
+
+  /* ---------- albums / walks / postcards — tinted like every other
+     section on this page (sidebar sky, gift-shop white, itinerary olive),
+     so the three photo-format sections read as distinct at a glance ---------- */
+  .albums{ background:rgba(185,203,243,0.28); }
+  .walks{ background:rgba(255,107,74,0.10); }
+  .postcards{ background:rgba(224,168,71,0.14); }
+
+  /* ---------- gift shop ---------- */
+  .gift-shop{ background:var(--card); }
+  .gift-shop .eyebrow{
+    font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--blue); margin:0 0 0.5rem; font-weight:700;
+  }
+  .gift-shop p{ color:var(--ink-soft); font-size:0.88rem; line-height:1.7; max-width:56ch; margin:0 0 1.4rem; }
+  .tour-btn{
+    display:inline-flex; align-items:center; gap:0.6rem;
+    font-family:"Fredoka", sans-serif; font-weight:600; font-size:0.9rem;
+    color:var(--ink); background:var(--cream); border:1.5px solid var(--blue);
+    padding:0.7rem 1.1rem; border-radius:100px; text-decoration:none;
+    transition:background .15s ease, color .15s ease;
+  }
+  .tour-btn:hover{ background:var(--blue); color:#fff; }
+
+  .gift-cities{
+    display:flex; gap:0.9rem;
+    overflow-x:auto; overscroll-behavior-x:contain;
+    padding:0.2rem 0.1rem 1.5rem;
+    scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch;
+  }
+  .gift-cities::-webkit-scrollbar{ display:none; }
+  .gift-cities{ scrollbar-width:none; }
+  .gift-city-card{
+    /* width grows with the name so every city's lettering stays one size,
+       one line; height fixed so the row stays even */
+    flex:0 0 auto; min-width:172px; height:229px; scroll-snap-align:start;
+    position:relative; border-radius:20px; overflow:hidden;
+    background:var(--ink);
+    display:flex; align-items:flex-end;
+    padding:1.1rem 1rem;
+    text-decoration:none;
+    transition:transform 0.2s ease;
+  }
+  .gift-city-card:hover{ transform:translateY(-5px); }
+  /* just the letters — solid, in each city's own colour from the street-art
+     page's city chips, with a stacked block shadow like painted lettering.
+     No photo behind or through them (changed 2026-09-30 at the user's ask). */
+  .gift-city-card .name{
+    position:relative; z-index:1;
+    font-family:"Fredoka", sans-serif; font-weight:700; text-transform:uppercase;
+    font-size:1.7rem; line-height:0.95; letter-spacing:0.01em;
+    color:var(--city, var(--cream));
+    -webkit-text-stroke:1px rgba(0,0,0,0.35);
+    text-shadow:1px 1px 0 #000, 2px 2px 0 #000, 3px 3px 0 #000, 4px 4px 0 rgba(0,0,0,0.55);
+    white-space:nowrap; padding-right:4px; /* room for the block shadow */
+  }
+  .gift-city-card .count{
+    position:absolute; top:0.8rem; right:0.9rem; z-index:1;
+    color:var(--city, rgba(243,236,222,0.75)); opacity:0.8; font-size:0.68rem; letter-spacing:0.03em;
+  }
+
+  /* ---------- itinerary ---------- */
+  .itinerary{ background:var(--olive); color:var(--cream); }
+  .itinerary h2{ color:var(--cream); }
+  .itinerary p.lede{ color:rgba(243,236,222,0.7); font-size:0.85rem; margin:-1rem 0 1.6rem; max-width:52ch; }
+  .itin-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1rem; }
+  .itin-list li{
+    display:flex; align-items:baseline; gap:1rem;
+    border-top:1px solid rgba(243,236,222,0.18); padding-top:1rem;
+  }
+  .itin-list li:first-child{ border-top:none; padding-top:0; }
+  .itin-num{
+    font-family:"Fredoka", sans-serif; font-weight:600; font-size:0.85rem;
+    color:rgba(243,236,222,0.5); flex:none; width:1.6rem;
+  }
+  .itin-name{ font-family:"Fredoka", sans-serif; font-weight:600; font-size:1.05rem; }
+  .itin-note{ font-size:0.78rem; color:rgba(243,236,222,0.6); margin-top:0.2rem; }
+
+  /* ---------- signoff + footer ---------- */
+  .signoff{
+    text-align:center; padding:3.5rem 1.5rem 2.5rem;
+  }
+  .signoff h3{
+    font-family:"Fredoka", sans-serif; font-weight:700;
+    font-size:clamp(1.8rem, 6vw, 2.6rem); margin:0; line-height:1.05;
+  }
+
+  footer{
+    text-align:center; padding:1.5rem 1.5rem 3rem;
+    color:var(--ink-soft); font-size:0.72rem;
+  }
+  footer .foot-nav{ display:flex; justify-content:center; gap:1rem; margin-bottom:0.8rem; }
+  footer .foot-nav a{ text-decoration:none; color:var(--ink); font-weight:600; font-size:0.78rem; }
+  footer .foot-nav a:hover{ color:var(--blue); }
+
+  /* ============================================================
+     STORIES — Instagram-style ring feed + full-screen viewer.
+     Real photos only; captions shown only where a piece has real,
+     hand-written notes (same rule as the featured card above).
+     ============================================================ */
+  .stories-feed{
+    display:flex; gap:1.1rem; overflow-x:auto; padding:0.3rem 0.2rem 1rem;
+    -ms-overflow-style:none; scrollbar-width:none;
+  }
+  .stories-feed::-webkit-scrollbar{ display:none; }
+  .story-item{ display:flex; flex-direction:column; align-items:center; gap:0.4rem; flex-shrink:0; }
+  .story-ring{
+    position:relative; padding:3px; border-radius:50%; display:inline-block; cursor:pointer;
+    transition:transform 0.2s ease; border:0 solid transparent; background:none;
+  }
+  .story-ring:hover{ transform:scale(1.05); }
+  /* the ring colour lives on ::before (not the button's own background) so
+     the avatar photo sitting on top of it is never affected. */
+  .story-ring::before{
+    content:''; position:absolute; inset:0; border-radius:50%;
+  }
+  .story-ring.color-0::before{ background:linear-gradient(135deg,#6C3CE9 0%,#A78BFA 100%); }
+  .story-ring.color-1::before{ background:linear-gradient(135deg,#FF2E93 0%,#FF8FC7 100%); }
+  .story-ring.color-2::before{ background:linear-gradient(135deg,#FF7A00 0%,#FFC145 100%); }
+  .story-ring.color-3::before{ background:linear-gradient(135deg,#00BFA6 0%,#7CF2D9 100%); }
+  /* viewed: swap the filled ring for a dotted one in the same colour —
+     a clear "seen" signal without muting the hue into mud. Border
+     replaces padding (both 3px total, border-box) so the button's
+     overall size never shifts between the two states. */
+  .story-ring.viewed{ padding:0; border-width:3px; border-style:dotted; }
+  .story-ring.viewed::before{ content:none; }
+  .story-ring.color-0.viewed{ border-color:#6C3CE9; }
+  .story-ring.color-1.viewed{ border-color:#FF2E93; }
+  .story-ring.color-2.viewed{ border-color:#FF7A00; }
+  .story-ring.color-3.viewed{ border-color:#00BFA6; }
+  .story-avatar{
+    position:relative; z-index:1;
+    width:64px; height:64px; border:3px solid var(--cream);
+    border-radius:50%; background:#fff; object-fit:cover; display:block;
+  }
+  .story-username{
+    font-size:0.68rem; max-width:72px; white-space:nowrap; overflow:hidden;
+    text-overflow:ellipsis; text-align:center; font-weight:600; color:var(--ink);
+  }
+  .story-username.viewed{ color:var(--ink-soft); font-weight:500; }
+
+  .story-modal{
+    display:none; position:fixed; inset:0; z-index:100; background:#000;
+    align-items:center; justify-content:center; touch-action:none;
+  }
+  .story-modal.open{ display:flex; }
+  .viewer-container{
+    position:relative; width:100%; height:100%; background:#000;
+    overflow:hidden; perspective:1200px; display:flex; flex-direction:column;
+  }
+  @media(min-width:640px){
+    .viewer-container{ width:400px; height:800px; max-height:90vh; border-radius:24px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.6); }
+  }
+  .cube-wrapper{
+    transform-style:preserve-3d; width:100%; flex:1; position:relative;
+    display:flex; flex-direction:column; transform-origin:center center -200px;
+  }
+  .rotate-cube-left-out{ animation:cubeLeftOut 0.5s forwards cubic-bezier(0.4,0,0.2,1); }
+  .rotate-cube-left-in{ animation:cubeLeftIn 0.5s forwards cubic-bezier(0.4,0,0.2,1); }
+  .rotate-cube-right-out{ animation:cubeRightOut 0.5s forwards cubic-bezier(0.4,0,0.2,1); }
+  .rotate-cube-right-in{ animation:cubeRightIn 0.5s forwards cubic-bezier(0.4,0,0.2,1); }
+  @keyframes cubeLeftOut{ 0%{transform:translateZ(0) rotateY(0deg); opacity:1;} 100%{transform:translateZ(-200px) rotateY(-90deg); opacity:0;} }
+  @keyframes cubeLeftIn{ 0%{transform:translateZ(-200px) rotateY(90deg); opacity:0;} 100%{transform:translateZ(0) rotateY(0deg); opacity:1;} }
+  @keyframes cubeRightOut{ 0%{transform:translateZ(0) rotateY(0deg); opacity:1;} 100%{transform:translateZ(-200px) rotateY(90deg); opacity:0;} }
+  @keyframes cubeRightIn{ 0%{transform:translateZ(-200px) rotateY(-90deg); opacity:0;} 100%{transform:translateZ(0) rotateY(0deg); opacity:1;} }
+
+  .progress-container{ position:absolute; top:0; left:0; right:0; z-index:40; display:flex; gap:4px; padding:12px 8px 0; pointer-events:none; }
+  .prog-bar{ flex:1; height:3px; background:rgba(255,255,255,0.3); border-radius:100px; overflow:hidden; }
+  .prog-fill{ height:100%; background:#fff; width:0%; border-radius:100px; }
+
+  .viewer-header{
+    position:absolute; top:0; left:0; right:0; z-index:40;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:32px 16px 16px; background:linear-gradient(to bottom, rgba(0,0,0,0.6), transparent);
+    pointer-events:none;
+  }
+  .viewer-header-left{ display:flex; align-items:center; gap:12px; pointer-events:auto; }
+  .viewer-avatar{ width:32px; height:32px; border-radius:50%; border:1px solid #9ca3af; object-fit:cover; }
+  .viewer-username{ color:#fff; font-weight:600; font-size:0.875rem; text-shadow:0 1px 2px rgba(0,0,0,0.5); }
+  .story-close-btn{
+    color:#fff; padding:8px; border-radius:50%; background:transparent; border:none;
+    cursor:pointer; pointer-events:auto; position:relative; z-index:50; transition:background .15s;
+  }
+  .story-close-btn:hover{ background:rgba(255,255,255,0.2); }
+  .story-close-btn svg{ width:24px; height:24px; }
+
+  .media-area{ position:relative; flex:1; background:#111827; width:100%; height:100%; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .story-loading{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:10; }
+  .dot-matrix-loader{ display:grid; grid-template-columns:repeat(3,1fr); gap:4px; width:36px; height:36px; }
+  .dot-matrix-loader .dot{ background:#fff; border-radius:2px; width:100%; height:100%; opacity:0.2; animation:dotMatrixPulse 1.2s infinite ease-in-out; }
+  .dot-matrix-loader .dot:nth-child(1){ animation-delay:0.0s; }
+  .dot-matrix-loader .dot:nth-child(2){ animation-delay:0.1s; }
+  .dot-matrix-loader .dot:nth-child(3){ animation-delay:0.2s; }
+  .dot-matrix-loader .dot:nth-child(6){ animation-delay:0.3s; }
+  .dot-matrix-loader .dot:nth-child(9){ animation-delay:0.4s; }
+  .dot-matrix-loader .dot:nth-child(8){ animation-delay:0.5s; }
+  .dot-matrix-loader .dot:nth-child(7){ animation-delay:0.6s; }
+  .dot-matrix-loader .dot:nth-child(4){ animation-delay:0.7s; }
+  .dot-matrix-loader .dot:nth-child(5){ animation-delay:0.8s; }
+  @keyframes dotMatrixPulse{ 0%,100%{opacity:0.2; transform:scale(0.8);} 40%{opacity:1; transform:scale(1.1); box-shadow:0 0 8px rgba(255,255,255,0.8);} }
+
+  .story-image{ width:100%; height:100%; object-fit:cover; user-select:none; z-index:0; display:block; -webkit-user-drag:none; -khtml-user-drag:none; -moz-user-drag:none; -o-user-drag:none; user-drag:none; -webkit-touch-callout:none; pointer-events:none; }
+  .story-avatar, .viewer-avatar{ -webkit-user-drag:none; user-drag:none; -webkit-touch-callout:none; user-select:none; pointer-events:none; }
+  .hidden{ display:none !important; }
+  .tap-left{ position:absolute; left:0; top:0; bottom:0; width:33.333%; z-index:20; cursor:pointer; }
+  .tap-right{ position:absolute; right:0; top:0; bottom:0; width:66.666%; z-index:20; cursor:pointer; }
+
+  .story-info{
+    position:absolute; left:16px; right:16px; bottom:70px; z-index:30;
+    pointer-events:none;
+    /* column-reverse + gap (not per-child margins) so the location line
+       always sits flush against `bottom`, at the same screen position on
+       every slide — instead of drifting upward whenever a caption/note
+       happens to be present below it. */
+    display:flex; flex-direction:column-reverse; gap:0.4rem;
+  }
+  .story-location{
+    display:flex; align-items:center; flex-wrap:wrap; gap:5px;
+    font-size:0.72rem; font-weight:600; color:#fff;
+    text-shadow:0 1px 4px rgba(0,0,0,0.6); margin:0;
+  }
+  .story-location svg{ width:12px; height:12px; flex:none; }
+  .story-date{ opacity:0.75; font-weight:500; white-space:nowrap; }
+  .story-date:not(:empty)::before{ content:'\00b7'; margin:0 4px; opacity:0.6; }
+  .story-caption{
+    font-family:"Fraunces", serif; font-style:italic; color:#fff; font-size:0.92rem;
+    line-height:1.5; text-shadow:0 1px 4px rgba(0,0,0,0.6); margin:0;
+  }
+  .story-caption:empty{ display:none; }
+  /* small AI-assessment note field (kept in the data, not surfaced as
+     visible UI here — same treatment as `altText` on the album pages),
+     never mixed into the caption above (which is always your own words). */
+  .story-note{
+    font-size:0.68rem; line-height:1.45; color:rgba(255,255,255,0.6);
+    text-shadow:0 1px 4px rgba(0,0,0,0.6); margin:0; max-width:88%;
+  }
+  .story-note .lbl{
+    text-transform:uppercase; letter-spacing:0.08em; font-size:0.6rem;
+    font-weight:700; opacity:0.75; margin-right:0.3rem;
+  }
+  .story-note:empty{ display:none; }
+
+  /* corner signature mark on every story slide — pure CSS/text overlay,
+     never touches the image file itself. Mirrors the .wm-mark badge used
+     across the album pages. */
+  .story-wm{
+    position:absolute; z-index:15; pointer-events:none;
+    bottom:18px; right:16px;
+    width:32px; height:32px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(0,0,0,0.45); backdrop-filter:blur(2px);
+    border:1px solid rgba(255,255,255,0.25);
+    font-family:"Fredoka", sans-serif; font-weight:600; font-size:11px; letter-spacing:0.03em;
+    color:rgba(255,255,255,0.85);
+  }
+
+  .viewer-footer{
+    position:absolute; bottom:0; left:0; right:0; padding:16px; z-index:30;
+    background:linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    display:flex; flex-direction:column; align-items:center; pointer-events:none;
+  }
+  .viewer-handle{ width:48px; height:4px; background:rgba(255,255,255,0.3); border-radius:100px; }
+</style>
+<style>
+/* page transitions: a soft cross-fade between pages on the same family of sites (ignored by browsers without support) */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-head">
+        <a class="home-link" href="https://blog.varunagarwal.com">lucidité</a>
+        <div class="sidebar-head-actions">
+          <button class="nav-pill" id="navigate-btn" type="button" aria-haspopup="true" aria-expanded="false">Navigate</button>
+          <a class="va-mark" href="https://contact.varunagarwal.com" aria-label="Contact">VA</a>
+        </div>
+        <nav class="nav-menu" id="nav-menu">
+          <a href="https://books.varunagarwal.com">Books</a>
+          <a href="https://notes.varunagarwal.com">Notes</a>
+        </nav>
+      </div>
+
+      <a class="sidebar-wordmark" href="#top">wander.</a>
+
+      <div class="doodle-tagline-row">
+        <svg class="doodle" viewBox="0 0 140 90" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#2A46E0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 66c10-14 22-14 30 0s20 14 28-2 20-16 28-2 18 12 26 0"/>
+          <circle cx="112" cy="20" r="11"/>
+          <path d="M112 9v5M112 26v5M101 20h5M118 20h5M104 12l3.5 3.5M116.5 24.5l3.5 3.5M104 28l3.5-3.5M116.5 15.5l3.5-3.5"/>
+          <path d="M20 46l6-10h8l6 10z"/>
+          <circle cx="30" cy="41" r="2.4"/>
+        </svg>
+        <p class="tagline">Been clicking a long while now I guess? Lots of places and things looked at. street art. nature. architecture. browse and find what you find interesting.</p>
+      </div>
+
+      <a class="featured-card" id="featured"></a>
+    </div>
+
+    <div class="sidebar-stories">
+      <p class="label">Stories</p>
+      <div class="stories-feed" id="stories-feed"></div>
+    </div>
+  </aside>
+
+  <main class="main" id="top">
+
+    <header class="page-header">
+      <div class="header-collage" id="header-collage" aria-hidden="true">
+        <img class="header-photo" id="header-photo" src="skye/img/d3-08-quiraing.jpg" alt="">
+      </div>
+      <div class="page-header-inner">
+        <span class="header-wordmark">Wander</span>
+        <p class="header-coords" id="header-coords"></p>
+      </div>
+    </header>
+
+    <section class="section postcards" style="padding-top:2.5rem;">
+      <h2>On the Road</h2>
+      <p class="lede">Trip pages filled in as they actually happen, sorted into whatever sections fit — not a finished album.</p>
+      <div class="grid" id="postcards-grid"></div>
+    </section>
+
+    <section class="section albums">
+      <h2>Albums</h2>
+      <p class="lede">Grid galleries — browse a place piece by piece.</p>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="section walks">
+      <h2>Photo Walks</h2>
+      <p class="lede">Day-by-day journals with a real route map — fewer photos, more story.</p>
+      <div class="grid" id="walks-grid"></div>
+    </section>
+
+    <section class="section gift-shop">
+      <p class="eyebrow">wander / a closer look</p>
+      <h2>Exit through the gift shop</h2>
+      <p>Specific pieces, singled out — the story behind particular murals, stickers and sculptures instead of the whole wall. Five cities in so far, sorted by where you were standing.</p>
+      <div class="gift-cities" id="gift-cities"></div>
+      <a class="tour-btn" href="street-art/">Begin the tour →</a>
+    </section>
+
+    <section class="section itinerary">
+      <h2>Upcoming itinerary</h2>
+      <p class="lede">Not filed yet, but on the map.</p>
+      <ul class="itin-list" id="itin-list"></ul>
+    </section>
+
+    <div class="ticker-wrap ticker-wrap--top">
+      <div class="ticker" id="ticker"></div>
+    </div>
+
+    <div class="signoff">
+      <h3>Fewer plans.<br>More detours.</h3>
+    </div>
+
+    <footer>
+      <nav class="foot-nav">
+        <a href="https://books.varunagarwal.com">Books</a>
+        <a href="https://notes.varunagarwal.com">Notes</a>
+        <a href="https://contact.varunagarwal.com">Contact</a>
+      </nav>
+      lucidité — wander, catalogued as I go
+    </footer>
+
+  </main>
+</div>
+
+<div id="story-modal" class="story-modal">
+  <div class="viewer-container">
+    <div id="cube-wrapper" class="cube-wrapper">
+
+      <div id="progress-container" class="progress-container"></div>
+
+      <div class="viewer-header">
+        <div class="viewer-header-left">
+          <img id="modal-avatar" class="viewer-avatar" src="" alt="" draggable="false" oncontextmenu="return false">
+          <span id="modal-username" class="viewer-username"></span>
+        </div>
+        <button id="close-btn" class="story-close-btn" aria-label="Close">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div id="media-area" class="media-area">
+        <div id="loading-spinner" class="story-loading">
+          <div class="dot-matrix-loader">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+        <img id="story-image" class="story-image hidden" src="" alt="" draggable="false" oncontextmenu="return false">
+        <span class="story-wm" aria-hidden="true">VA</span>
+        <div id="story-info" class="story-info">
+          <p id="story-location" class="story-location">
+            <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9.69 18.933l.003.001C9.89 19.02 10 19 10 19s.11.02.308-.066l.002-.001.006-.003.018-.008a5.741 5.741 0 00.281-.14c.186-.096.446-.24.757-.433.62-.384 1.445-.966 2.274-1.765C15.302 14.988 17 12.493 17 9A7 7 0 103 9c0 3.493 1.698 5.988 3.354 7.584a13.731 13.731 0 002.274 1.765 11.842 11.842 0 00.976.544l.062.029.018.008.006.003zM10 11.25a2.25 2.25 0 100-4.5 2.25 2.25 0 000 4.5z" clip-rule="evenodd"></path></svg>
+            <span id="story-location-text"></span>
+            <span id="story-date-text" class="story-date"></span>
+          </p>
+          <p id="story-caption" class="story-caption"></p>
+          <p id="story-note" class="story-note"></p>
+        </div>
+        <div id="tap-left" class="tap-left"></div>
+        <div id="tap-right" class="tap-right"></div>
+      </div>
+
+      <div class="viewer-footer">
+        <div class="viewer-handle"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   PLACES — one card per city/location page.
+   status: "live" (clickable, its own city page) or "draft" (upcoming,
+   shown in the itinerary section instead of the grid). A third value,
+   "story", is for a place that's represented in the Stories ring feed
+   but doesn't have (or isn't getting yet) a full city page — it's
+   excluded from both the grid and the itinerary, since it's no longer
+   "upcoming", but still counted in the ticker below: the ticker
+   represents every place that's been captured in some form, not just
+   the ones with a full album.
+   ============================================================ */
+const PLACES = [
+  {name:'London', slug:'london', status:'live', kind:'album', accent:'#2d7584', cover:'london/img/07-elephant-shutter.jpg', blurb:'Two walks through the city’s walls — Shoreditch on foot, and an evening round Camden Market.', count:'86 pieces · 2 sections', region:'🇬🇧', tickerNames:['Shoreditch','Camden'],
+    sections:[
+      {tag:'Shoreditch', label:'Brick Lane and around.', href:'london/', cover:'london/img/07-elephant-shutter.jpg', desc:'Street art, stencils, wheatpaste and whatever else caught my eye on foot.', count:'75 pieces', color:'teal'},
+      {tag:'Camden', label:'One evening.', href:'camden/', cover:'camden/img/03-zebra-striped-rhino-mural.jpg', desc:'One evening around Camden Market and the backstreets off Hawley Street.', count:'11 pieces', color:'coral'},
+    ]},
+  {name:'Khajuraho', slug:'khajuraho', status:'live', kind:'album', accent:'#9b683b', cover:'khajuraho/img/11-dusk-two-temples-pink-sky.jpg', blurb:'Sandstone temple towers, carved friezes and dusk skies over two days in Madhya Pradesh.', count:'26 pieces', region:'MP 🇮🇳'},
+  {name:'Concerts', slug:'concerts', status:'live', kind:'album', accent:'#2a516f', cover:'concerts/img/green-day.jpg', blurb:'Every gig I\'ve stood in a crowd for — artist by artist.', count:'16 shows', region:''},
+  {name:'Udupi', slug:'udupi', status:'live', kind:'album', accent:'#6f422a', cover:'udupi/img/05-sunset-lake.jpg', blurb:'Quiet lakes and backroads around Udupi, Karnataka — plus a night of Bhoota Kola in Manipal.', count:'15 pieces', region:'Karnataka 🇮🇳'},
+  {name:'Glasgow', slug:'glasgow', status:'live', kind:'album', accent:'#335ca3', cover:'glasgow/img/17-red-haired-woman-mural.jpg', blurb:'The Necropolis at golden hour, Kelvingrove\'s taxidermy halls and pipe organ, the mural trail and a West End market.', count:'27 pieces', region:'🏴󠁧󠁢󠁳󠁣󠁴󠁿'},
+  {name:'Manchester', slug:'manchester', status:'live', kind:'album', accent:'#af9627', cover:'manchester/img/02-harlequin-bee.jpg', blurb:'A hundred-strong Bee in the City sculpture trail through the centre, then Northern Quarter murals, shutter art and Outhouse MCR\'s painted utility boxes.', count:'29 pieces', region:'England 🇬🇧'},
+  {name:'Kanatal', slug:'kanatal', status:'live', kind:'album', accent:'#9b553b', cover:'kanatal/img/17-golden-hour-ridge.jpg', blurb:'A day climbing into the Garhwal Himalaya — ridgeline viewpoints, a terraced valley village, smoke haze from a hillside fire, and an evening into dawn at a homestay above the treeline.', count:'19 pieces', region:'Uttarakhand 🇮🇳'},
+  {name:'Isle of Skye', slug:'skye', status:'live', kind:'walk', accent:'#656f2a', cover:'skye/img/d3-08-quiraing.jpg', blurb:'The train up from Inverness, then four days round the island — Eilean Donan, the Cuillins, Fairy Pools, Neist Point, the Quiraing — then home past Glenfinnan.', count:'4 days · 42 photos', region:'🏴󠁧󠁢󠁳󠁣󠁴󠁿'},
+  {name:'Glasgow & Edinburgh', slug:'glasgow-edinburgh', status:'live', kind:'walk', accent:'#847e32', cover:'glasgow-edinburgh/img/d2-05-holyrood-palace.jpg', blurb:'Camera-only — the Necropolis and Kelvingrove, then one long circuit round Calton Hill over all of Edinburgh.', count:'2 days · 12 photos', region:'🏴󠁧󠁢󠁳󠁣󠁴󠁿', tickerNames:['Glasgow', 'Edinburgh']},
+  {name:'eUrope', slug:'urotrip2026', status:'live', kind:'postcards', accent:'#536f2a', cover:'urotrip2026/amsterdam-film/img/03-canal-ring.jpg', blurb:'Six ways into the trip so far — postcards from the museum walls, a film strip of everywhere else, a contact sheet from Berlin, the East Side Gallery wall, Prague on a clock face, and a warehouse of street art at STRAAT.', count:'6 sections', region:'🇳🇱🇩🇪🇨🇿', tickerNames:['Amsterdam', 'Berlin', 'Prague'],
+    sections:[
+      {tag:'Postcards', label:'Museum walls.', href:'urotrip2026/amsterdam-postcards/', cover:'urotrip2026/img/28-sunflowers.jpg', desc:"A postcard-and-stamp drag canvas of the artwork itself — paintings from the Van Gogh Museum and the Rijksmuseum.", count:'40 pieces, Amsterdam', color:'coral'},
+      {tag:'On Film', label:'Everywhere else.', href:'urotrip2026/amsterdam-film/', cover:'urotrip2026/amsterdam-film/img/06-canal-at-dusk.jpg', desc:'A strip of negatives that develop into color on tap — the streets and corners between the museums, Amsterdam so far.', count:'Amsterdam roll, growing', color:'amber'},
+      {tag:'Contact Sheet', label:'Berlin, unedited.', href:'urotrip2026/berlin/', cover:'urotrip2026/berlin/img/12-skyline-fernsehturm.jpg', desc:'The whole roll, not just a curated highlight reel — every frame at full size, tap any one to open it.', count:'34 of ~200 frames, Sept 1', color:'crimson'},
+      {tag:'The Wall', label:'One long wall.', href:'urotrip2026/east-side-gallery/', cover:'urotrip2026/east-side-gallery/img/15-the-kiss.jpg', desc:"The East Side Gallery's murals, in walking order, with a scroll strip standing in for the wall itself — plus what's on either side of it.", count:'48 of 78 frames, Sept 2', color:'slate'},
+      {tag:'The Clock', label:'Prague, by the minute.', href:'urotrip2026/prague/', cover:'urotrip2026/prague/img/22-the-tower-clock.jpg', desc:'Three days set on one astronomical-clock dial at the minute each photo was taken, the real sky turning from day to night behind them.', count:'48 photos, Sept 3–6', color:'midnight'},
+      {tag:'STRAAT', label:'A whole warehouse.', href:'street-art/?city=amsterdam', cover:'urotrip2026/img/47-rainbow-classical-figure.jpg', desc:"Amsterdam's street-art museum — murals, portraits and characters under one roof in a former shipyard warehouse. An experience more than a gallery, so it sits apart from the trip's own on-the-street formats above.", count:'54 pieces, Amsterdam', color:'teal'},
+    ]},
+  {name:'Manipal', slug:'manipal', status:'story', count:''},
+  {name:'Pushkar', slug:'pushkar', status:'story', count:''},
+  {name:'Parvati Valley', slug:'manali', status:'story', count:''},
+  {name:'Mauritius', slug:'mauritius', status:'story', count:''},
+  {name:'Rishikesh', slug:'rishikesh', status:'draft', count:''},
+  {name:'Mussoorie', slug:'mussoorie', status:'draft', count:''},
+  {name:'Dehradun', slug:'dehradun', status:'draft', count:''},
+];
+
+const live = PLACES.filter(p => p.status === 'live');
+const liveAlbums = live.filter(p => p.kind !== 'walk' && p.kind !== 'postcards');
+const liveWalks = live.filter(p => p.kind === 'walk');
+const livePostcards = live.filter(p => p.kind === 'postcards');
+const draft = PLACES.filter(p => p.status === 'draft');
+
+/* ============================================================
+   HEADER_PHOTOS — curated pool for the full-bleed header photo.
+   These get the rare wide/full-bleed treatment most of these photos
+   don't otherwise get on their own city pages. One is picked at
+   random on load; clicking the header advances to the next photo in
+   the pool, and the coordinates caption updates with it.
+   ============================================================ */
+const HEADER_PHOTOS = [
+  // landscape only — portrait shots crop badly in a full-bleed header and
+  // live in FEATURED_PHOTOS instead. No photo appears in both pools.
+  {src:'skye/img/d2-02-eilean-donan-wide.jpg', coords:'57.2742°N, 5.5164°W'},
+  {src:'skye/img/d3-02-fairy-pools-turquoise.jpg', coords:'57.2503°N, 6.2728°W'},
+  {src:'khajuraho/img/11-dusk-two-temples-pink-sky.jpg', coords:'24.8318°N, 79.9199°E'},
+  {src:'khajuraho/img/26-white-temple-domes-wide.jpg', coords:'24.8318°N, 79.9199°E'},
+  {src:'london/img/05-dank-cyberpunk-wide.jpg', coords:'51.5229°N, 0.0777°W'},
+  {src:'london/img/69-designated-graffiti-area-stencil.jpg', coords:'51.5229°N, 0.0777°W'},
+  {src:'camden/img/08-angel-devil-boat-mural.jpg', coords:'51.5390°N, 0.1426°W'},
+  {src:'glasgow/img/12-necropolis-crosses-sunset.jpg', coords:'55.8625°N, 4.2316°W'},
+  {src:'glasgow-edinburgh/img/d2-01-calton-hill-skyline.jpg', coords:'55.9550°N, 3.1828°W'},
+  {src:'manchester/img/16-believe-in-you-moth-mural.jpg', coords:'53.4839°N, 2.2346°W'},
+  {src:'kanatal/img/17-golden-hour-ridge.jpg', coords:'30.4667°N, 78.3667°E'},
+  {src:'udupi/img/01-lake-boats-aerial.jpg', coords:'13.3409°N, 74.7421°E'},
+  {src:'urotrip2026/amsterdam-film/img/06-canal-at-dusk.jpg', coords:'52.3676°N, 4.9041°E'},
+  {src:'urotrip2026/berlin/img/12-skyline-fernsehturm.jpg', coords:'52.5200°N, 13.4050°E'},
+  {src:'urotrip2026/east-side-gallery/img/07-dawn-of-peace.jpg', coords:'52.5029°N, 13.4393°E'},
+  {src:'urotrip2026/prague/img/32-charles-bridge-view.jpg', coords:'50.0909°N, 14.4005°E'},
+  {src:'urotrip2026/prague/img/53-river-panorama.jpg', coords:'50.0960°N, 14.4180°E'},
+];
+// place key = first path segment (plus the eUrope sub-page), used to keep
+// the featured card from showing the same place as the header at once
+function placeKey(path){ const a = path.split('/'); return a[0] === 'urotrip2026' ? 'urotrip2026' : a[0]; }
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const headerPhotoEl = document.getElementById('header-photo');
+const headerCoordsEl = document.getElementById('header-coords');
+let headerPhotoIdx = Math.floor(Math.random() * HEADER_PHOTOS.length);
+function renderHeaderPhoto(){
+  const p = HEADER_PHOTOS[headerPhotoIdx];
+  headerPhotoEl.src = p.src;
+  headerCoordsEl.textContent = p.coords;
+}
+function advanceHeader(){
+  headerPhotoEl.style.opacity = 0;
+  setTimeout(() => {
+    headerPhotoIdx = (headerPhotoIdx + 1) % HEADER_PHOTOS.length;
+    renderHeaderPhoto();
+    headerPhotoEl.style.opacity = 1;
+  }, reduceMotion ? 0 : 450);
+}
+renderHeaderPhoto();
+// preload the next header photo so each change is a fade, not a blank frame
+function preloadNextHeader(){ const n = new Image(); n.src = HEADER_PHOTOS[(headerPhotoIdx + 1) % HEADER_PHOTOS.length].src; }
+preloadNextHeader();
+const HEADER_EVERY = 8000;
+let headerTimer = reduceMotion ? null : setInterval(() => { if (!document.hidden){ advanceHeader(); setTimeout(preloadNextHeader, 600); } }, HEADER_EVERY);
+document.getElementById('header-collage').addEventListener('click', () => {
+  advanceHeader(); setTimeout(preloadNextHeader, 600);
+  if (headerTimer){ clearInterval(headerTimer); headerTimer = setInterval(() => { if (!document.hidden){ advanceHeader(); setTimeout(preloadNextHeader, 600); } }, HEADER_EVERY); }
+});
+
+/* ---------- Navigate pill dropdown ---------- */
+const navigateBtn = document.getElementById('navigate-btn');
+const navMenu = document.getElementById('nav-menu');
+navigateBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const open = navMenu.classList.toggle('open');
+  navigateBtn.setAttribute('aria-expanded', open);
+});
+document.addEventListener('click', (e) => {
+  if (!navMenu.contains(e.target) && e.target !== navigateBtn) {
+    navMenu.classList.remove('open');
+    navigateBtn.setAttribute('aria-expanded', false);
+  }
+});
+
+/* ============================================================
+   FEATURED_PHOTOS — a small curated selection from the live albums.
+   Captions are optional: if a photograph has no editorial caption yet,
+   the card simply shows the image and its place. One is picked at random
+   on load; clicking it opens its album.
+   ============================================================ */
+const FEATURED_PHOTOS = [
+  {img:'skye/img/d3-08-quiraing.jpg', caption:'', place:'Isle of Skye', slug:'skye'},
+  {img:'khajuraho/img/18-nandi-bull-statue.jpg', caption:'', place:'Khajuraho', slug:'khajuraho'},
+  {img:'khajuraho/img/01-sunset-temple-silhouette.jpg', caption:'', place:'Khajuraho', slug:'khajuraho'},
+  {img:'london/img/32-heron-mural-gable.jpg', caption:'ROA — Crane, Hanbury Street.', place:'Shoreditch', slug:'london'},
+  {img:'london/img/43-xray-ribcage-mural.jpg', caption:'SHOK-1 — Stolen Heart, Hanbury Street.', place:'Shoreditch', slug:'london'},
+  {img:'london/img/61-speak-the-truth-portrait.jpg', caption:'Alo — SPEAKTHETRUTH.', place:'Shoreditch', slug:'london'},
+  {img:'london/img/01-bird-collage.jpg', caption:'"Birdy on a book" — Birdy.', place:'Shoreditch', slug:'london'},
+  {img:'london/img/03-nope-buddha.jpg', caption:'Peace-sign Buddha stencil — PEACE!', place:'Shoreditch', slug:'london'},
+  {img:'camden/img/03-zebra-striped-rhino-mural.jpg', caption:'', place:'Camden', slug:'camden'},
+  {img:'concerts/img/banshee-labyrinth.jpg', caption:'A Murder of Crows — Halloween show at The Banshee Labyrinth, self-billed as the most haunted nightclub in the world.', place:'Concerts', slug:'concerts'},
+  {img:'concerts/img/green-day.jpg', caption:'Green Day — Lollapalooza India, headline set.', place:'Concerts', slug:'concerts'},
+  {img:'concerts/img/hanumankind.jpg', caption:'Hanumankind — Lollapalooza India.', place:'Concerts', slug:'concerts'},
+  {img:'concerts/img/nothing-but-thieves.jpg', caption:'Nothing But Thieves — spotted their name on the big screen mid-set at Lollapalooza India.', place:'Concerts', slug:'concerts'},
+  {img:'concerts/img/glass-beams.jpg', caption:'Glass Beams — Bangalore show.', place:'Concerts', slug:'concerts'},
+  {img:'concerts/img/john-mayer.jpg', caption:'John Mayer — Mumbai show.', place:'Concerts', slug:'concerts'},
+  {img:'concerts/img/jonita-gandhi.jpg', caption:'Jonita Gandhi — Lollapalooza India, Corona Sunsets stage.', place:'Concerts', slug:'concerts'},
+  {img:'concerts/img/ben-howard.jpg', caption:'Ben Howard — Mumbai show.', place:'Concerts', slug:'concerts'},
+  {img:'concerts/img/isabel-larosa.jpg', caption:'Isabel LaRosa — Lollapalooza India, day one.', place:'Concerts', slug:'concerts'},
+  {img:'concerts/img/aurora.jpg', caption:'AURORA — Lollapalooza India, day two.', place:'Concerts', slug:'concerts'},
+  {img:'concerts/img/talwinder.jpg', caption:'Talwiinder — Lollapalooza India, day one.', place:'Concerts', slug:'concerts'},
+  {img:'udupi/img/07-kola-arms-raised.jpg', caption:'', place:'Udupi', slug:'udupi'},
+  {img:'glasgow/img/17-red-haired-woman-mural.jpg', caption:'', place:'Glasgow', slug:'glasgow'},
+  {img:'glasgow/img/14-goma-wellington-statue.jpg', caption:'The Duke of Wellington, cone intact, outside the Gallery of Modern Art.', place:'Glasgow', slug:'glasgow'},
+  {img:'glasgow-edinburgh/img/d2-05-holyrood-palace.jpg', caption:'The Palace of Holyroodhouse and the ruin of Holyrood Abbey, shot long from Calton Hill.', place:'Glasgow & Edinburgh', slug:'glasgow-edinburgh'},
+  {img:'glasgow-edinburgh/img/d1-04-necropolis-city-view.jpg', caption:'', place:'Glasgow & Edinburgh', slug:'glasgow-edinburgh'},
+  {img:'manchester/img/01-aubee-piccadilly.jpg', caption:'AuBee, outside Piccadilly station — one of over a hundred Bee in the City sculptures across Manchester in 2018.', place:'Manchester', slug:'manchester'},
+  {img:'manchester/img/06-rocket-steampunk-bee.jpg', caption:'Rocket, the Steampunk Bee.', place:'Manchester', slug:'manchester'},
+  {img:'manchester/img/02-harlequin-bee.jpg', caption:'', place:'Manchester', slug:'manchester'},
+  {img:'manchester/img/15-dapper-fox-afflecks.jpg', caption:'', place:'Manchester', slug:'manchester'},
+  {img:'kanatal/img/13-goat-village-dog.jpg', caption:'', place:'Kanatal', slug:'kanatal'},
+  {img:'urotrip2026/img/28-sunflowers.jpg', caption:'Vincent van Gogh — Sunflowers, 1889.', place:'eUrope · Postcards', slug:'urotrip2026/amsterdam-postcards'},
+  {img:'urotrip2026/amsterdam-film/img/55-the-old-queen.jpg', caption:'', place:'eUrope · On Film', slug:'urotrip2026/amsterdam-film'},
+  {img:'urotrip2026/berlin/img/03-berliner-dom.jpg', caption:'The Berliner Dom, Museum Island.', place:'eUrope · Contact Sheet', slug:'urotrip2026/berlin'},
+  {img:'urotrip2026/east-side-gallery/img/12-doves-barbed-wire.jpg', caption:'Rosemarie Schinzler — Two doves, East Side Gallery.', place:'eUrope · The Wall', slug:'urotrip2026/east-side-gallery'},
+  {img:'urotrip2026/prague/img/22-the-tower-clock.jpg', caption:'The Old Town Hall tower, clock at ten past nine.', place:'eUrope · The Clock', slug:'urotrip2026/prague'},
+  {img:'urotrip2026/prague/img/41-peacock-on-cobbles.jpg', caption:'A peacock on the cobbles, Prague Castle grounds.', place:'eUrope · The Clock', slug:'urotrip2026/prague'},
+  {img:'urotrip2026/img/47-rainbow-classical-figure.jpg', caption:'PichiAvo, STRAAT Museum, Amsterdam-Noord.', place:'STRAAT', href:'street-art/?city=amsterdam'},
+];
+
+// one card, rotating on its own; never the same place as the header photo
+// showing at that moment, and pauses while hovered or the tab is hidden
+const featuredCard = document.getElementById('featured');
+let featuredIdx = -1, featuredHover = false;
+function pickFeatured(){
+  const avoid = placeKey(HEADER_PHOTOS[headerPhotoIdx].src);
+  for (let tries = 0; tries < 12; tries++){
+    const i = Math.floor(Math.random() * FEATURED_PHOTOS.length);
+    if (i !== featuredIdx && placeKey(FEATURED_PHOTOS[i].img) !== avoid) return i;
+  }
+  return (featuredIdx + 1) % FEATURED_PHOTOS.length;
+}
+function renderFeatured(){
+  const f = FEATURED_PHOTOS[featuredIdx];
+  featuredCard.href = f.href || `${f.slug}/`;
+  featuredCard.innerHTML = `
+    <span class="featured-tag">Featured</span>
+    <img src="${f.img}" alt="">
+    <p class="place-label">From ${f.place}</p>
+    ${f.caption ? `<p class="caption">${f.caption}</p>` : ''}
+  `;
+}
+if (featuredCard && FEATURED_PHOTOS.length){
+  featuredIdx = pickFeatured();
+  renderFeatured();
+  featuredCard.addEventListener('mouseenter', () => { featuredHover = true; });
+  featuredCard.addEventListener('mouseleave', () => { featuredHover = false; });
+  if (!reduceMotion) setInterval(() => {
+    if (document.hidden || featuredHover) return;
+    const next = pickFeatured();
+    const pre = new Image(); pre.src = FEATURED_PHOTOS[next].img;
+    pre.onload = pre.onerror = () => {
+      featuredCard.style.opacity = 0;
+      setTimeout(() => { featuredIdx = next; renderFeatured(); featuredCard.style.opacity = 1; }, 350);
+    };
+  }, 11000);
+}
+
+// cover badge — LHS place name, RHS region/flag (omitted where region is empty)
+function coverHTML(p, opts){
+  opts = opts || {};
+  return `
+    <div class="cover">
+      <img class="thumb" src="${p.cover}" alt="">
+      ${opts.pill ? `<span class="kind-pill">${opts.pill}</span>` : ''}
+      <span class="cover-label">${p.name}</span>
+      ${p.region ? `<span class="cover-region">${p.region}</span>` : ''}
+    </div>
+  `;
+}
+
+// A place carrying its own `sections` array (eUrope, London) expands in
+// place instead of navigating away — see the "on the road" note below.
+function expandableCardHTML(p){
+  return `
+    <div class="place-card place-card--expandable" style="--accent:${p.accent || '#8a8478'}">
+      <button class="place-card-toggle" type="button" aria-expanded="false">
+        ${coverHTML(p)}
+        <p class="meta-line">${p.count}</p>
+        <p class="name">${p.name} <span class="expand-arrow" aria-hidden="true">&#9662;</span></p>
+        <p class="blurb">${p.blurb}</p>
+      </button>
+      <div class="euro-sections">
+        ${p.sections.map(s => `
+          <a class="euro-section-card ${s.color}" href="${s.href}">
+            <div class="euro-section-cover">
+              <span class="euro-section-tag">${s.tag}</span>
+              <img src="${s.cover}" alt="">
+              <span class="euro-section-label">${s.label}</span>
+            </div>
+            <div class="euro-section-body">
+              <p>${s.desc}</p>
+              <span class="euro-section-count">${s.count}</span>
+            </div>
+          </a>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// albums grid — live places shown as grid galleries (skip the featured one, or show all incl. featured)
+document.getElementById('grid').innerHTML = liveAlbums.map(p => p.sections ? expandableCardHTML(p) : `
+  <a class="place-card" href="${p.href || p.slug + '/'}" style="--accent:${p.accent || '#8a8478'}">
+    ${coverHTML(p)}
+    <p class="meta-line">${p.count}</p>
+    <p class="name">${p.name}</p>
+    <p class="blurb">${p.blurb}</p>
+  </a>
+`).join('');
+
+// walks grid — live places built as day-journal/route-map photo walks
+document.getElementById('walks-grid').innerHTML = liveWalks.map(p => `
+  <a class="place-card" href="${p.href || p.slug + '/'}" style="--accent:${p.accent || '#8a8478'}">
+    ${coverHTML(p, {pill:'Walk'})}
+    <p class="meta-line">${p.count}</p>
+    <p class="name">${p.name}</p>
+    <p class="blurb">${p.blurb}</p>
+  </a>
+`).join('');
+
+// "on the road" grid — live trip pages with their own sections/formats,
+// not one consistent kind (no pill, same as a plain Albums card).
+// A place carrying its own `sections` array (eUrope here) expands
+// in place instead of navigating away, revealing those sections as its own
+// small grid right there — the trip's still filling in, so showing the
+// pieces up front reads better than hiding them behind one more click.
+document.getElementById('postcards-grid').innerHTML = livePostcards.map(p => {
+  if (!p.sections) return `
+    <a class="place-card" href="${p.href || p.slug + '/'}" style="--accent:${p.accent || '#8a8478'}">
+      ${coverHTML(p)}
+      <p class="meta-line">${p.count}</p>
+      <p class="name">${p.name}</p>
+      <p class="blurb">${p.blurb}</p>
+    </a>
+  `;
+  return expandableCardHTML(p);
+}).join('');
+document.querySelectorAll('.place-card--expandable .place-card-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.place-card--expandable');
+    const expanded = card.classList.toggle('expanded');
+    btn.setAttribute('aria-expanded', String(expanded));
+  });
+});
+
+// itinerary — draft places
+document.getElementById('itin-list').innerHTML = draft.map((p, i) => `
+  <li>
+    <span class="itin-num">${String(i + 1).padStart(2, '0')}</span>
+    <div>
+      <div class="itin-name">${p.name}</div>
+      <div class="itin-note">Not filed yet — notes coming soon.</div>
+    </div>
+  </li>
+`).join('');
+
+/* ============================================================
+   Gift-shop city cards — one per city on the street-art compendium
+   page, just the city name as solid lettering in that city's chip
+   colour (same values as street-art/index.html's --city-* vars).
+   Counts are hand-set here (no shared data
+   source with street-art/index.html's own DATA — same "no build
+   step" convention as everywhere else on this site).
+   ============================================================ */
+const GIFT_CITIES = [
+  {name:'Shoreditch', slug:'london', color:'#e7ff3c', count:'73 pieces'},
+  {name:'Camden', slug:'camden', color:'#ff2e63', count:'11 pieces'},
+  {name:'Glasgow', slug:'glasgow', color:'#a993c9', count:'9 pieces'},
+  {name:'Manchester', slug:'manchester', color:'#e0a030', count:'14 pieces'},
+  {name:'Amsterdam', slug:'amsterdam', color:'#29d3c7', count:'54 pieces'},
+];
+document.getElementById('gift-cities').innerHTML = GIFT_CITIES.map(c => `
+  <a class="gift-city-card" href="street-art/?city=${c.slug}" style="--city:${c.color}">
+    <span class="count">${c.count}</span>
+    <span class="name">${c.name}</span>
+  </a>
+`).join('');
+// ticker — every place, catalogued or upcoming, looped twice for seamless scroll.
+// A place can list `tickerNames` (e.g. a multi-city trip page) to show each
+// city separately instead of the umbrella page name.
+const tickerNames = PLACES.flatMap(p => p.tickerNames || [p.name]);
+const tickerItems = tickerNames.map(name => `<span>${name} <span class="dot">·</span></span>`).join('');
+document.getElementById('ticker').innerHTML = tickerItems + tickerItems;
+
+/* ============================================================
+   STORIES — one "user" per place, one "story" per photo.
+   `location` shows at the bottom of every slide, Instagram-pin style
+   — always real, pulled from that photo's own location/city field.
+   `caption` only appears where a piece has real, hand-written notes
+   (same rule as FEATURED_PHOTOS above) — leave it '' when there's
+   no real caption; the slide still shows its location either way.
+   To add more: copy a slide object, point img at a real file in
+   that place's img/ folder, fill in location, add a caption if
+   you've actually written one for that piece.
+   ============================================================ */
+/* Ordered newest-first by each story's most recent slide date — matches
+   the Instagram-style convention this feature already mirrors elsewhere
+   (most recently active account first). Re-sort whenever a slide is
+   added/removed if the ordering should reflect it. */
+const STORIES = [
+  { id:'mauritius', username:'Mauritius', avatar:'stories/mauritius/img/02-turquoise-lagoon-beach.jpg', slug:'mauritius', slides:[
+    {img:'stories/mauritius/img/01-beach-sunset-silhouette.jpg', location:'Mauritius', date:'2016-01-16T15:24:20', caption:'Sunset.', note:"A runner's silhouette on the beach as the sun goes down."},
+    {img:'stories/mauritius/img/02-turquoise-lagoon-beach.jpg', location:'Mauritius', date:'2016-06-11T06:18:14', caption:'', note:"Boats moored in a turquoise lagoon, one palm tree framing the whole scene."},
+    {img:'stories/mauritius/img/03-dolphins-catamaran.jpg', location:'Mauritius', date:'2016-01-17T16:52:36', caption:'Sailing with dolphins!', note:"A pod of dolphins alongside the catamaran, mountains behind."},
+    {img:'stories/mauritius/img/04-cocktail-on-boat.jpg', location:'Mauritius', date:'2017-10-06T18:48:00', caption:'', note:"A cocktail held up mid-sail, same green peak in the background."},
+    {img:'stories/mauritius/img/05-rocky-coastline.jpg', location:'Mauritius', date:'2016-01-14T18:16:07', caption:'', note:"Volcanic rock along the shoreline, waves breaking just past it."},
+    {img:'stories/mauritius/img/06-baby-tortoise.jpg', location:'Mauritius', date:'2017-10-07T13:14:16', caption:'Baby tortoise just out of the egg.', note:"A hatchling tortoise, still small enough to sit in one hand."},
+    {img:'stories/mauritius/img/07-crocodile-feeding.jpg', location:'Casela Nature Parks, Mauritius', date:'2016-01-13T08:05:47', caption:'Crocs being fed.', note:"Feeding time at the crocodile enclosure."},
+    {img:'stories/mauritius/img/08-casela-fisheye.jpg', location:'Casela Nature Parks, Mauritius', date:'2016-01-12T16:41:12', caption:'', note:"A fisheye shot of the park entrance, storm clouds building overhead."},
+    {img:'stories/mauritius/img/09-small-boat-calm-sea.jpg', location:'Mauritius', date:'2017-10-08T07:41:37', caption:'', note:"A single boat sitting still on flat, grey-green water."},
+  ]},
+
+  { id:'street-art', username:'Street Art', avatar:'stories/street-art/img/03-dank-door-mural.jpg', slug:'street-art', slides:[
+    {img:'london/img/69-designated-graffiti-area-stencil.jpg', location:'The former Cargo nightclub, Shoreditch, London', date:'2018-06-14T17:31:57', caption:'', note:"Banksy's Guard Dog, still keeping watch over the old Cargo site."},
+    {img:'london/img/43-xray-ribcage-mural.jpg', location:'Hanbury Street, Brick Lane, London', date:'2018-06-14T16:00:51', caption:'', note:"SHOK-1's spray-can X-ray style — Stolen Heart, mid-anatomy."},
+    {img:'camden/img/08-angel-devil-boat-mural.jpg', location:'Camden, London', date:'2018-05-07T18:34:40', caption:'', note:"An angel and a devil, rowing the same boat, painted in gold light."},
+    {img:'glasgow/img/15-beanie-man-robin-mural.jpg', location:'Glasgow', date:'2025-10-27T11:05:41', caption:'', note:"Smug's St Mungo — red beanie, robin on a finger, tenement gable end."},
+    {img:'stories/street-art/img/01-tra-crew-blue-alien-mural.jpg', location:'Shoreditch, London', date:'2018-06-14T12:37:54', caption:'', note:"Big blue-eyed alien, weightlifting a spray can — signed TRA Crew."},
+    {img:'stories/street-art/img/02-ceramic-tile-red-x.jpg', location:'Shoreditch, London', date:'2018-06-14T13:58:25', caption:'', note:"A carved ceramic tile bolted straight to the render — easy to walk past."},
+    {img:'stories/street-art/img/03-dank-door-mural.jpg', location:'Shoreditch, London', date:'2018-06-14T14:40:56', caption:'', note:"Dan Kitchener's rain-soaked cyberpunk street, painted onto a front door at No. 47."},
+    {img:'stories/street-art/img/04-astronaut-dubltrbl-building-mural.jpg', location:'Shoreditch, London', date:'2018-06-14T14:42:25', caption:'', note:"A spacewalking astronaut two storeys up, DUBL TRBL's characters holding down the ground floor."},
+    {img:'stories/street-art/img/05-melting-figure-drip-mural.jpg', location:'Shoreditch, London', date:'2018-06-14T15:21:58', caption:'', note:"A figure dissolving into a puddle of its own paint, twice over."},
+    {img:'stories/street-art/img/06-rabbit-hood-skeleton-alcove.jpg', location:'Shoreditch, London', date:'2018-06-14T15:25:12', caption:'', note:"A rabbit-eared figure standing watch over a glowing skeleton kid, in a doorway that fits it exactly."},
+  ]},
+
+  { id:'concerts', username:'Concerts', avatar:'concerts/img/green-day.jpg', slug:'concerts', slides:[
+    {img:'concerts/img/green-day.jpg', location:'Mumbai, India', date:'2025-03-09', caption:'Green Day — Lollapalooza India, headline set.'},
+    {img:'concerts/img/banshee-labyrinth.jpg', location:'Edinburgh, Scotland', date:'2025-10-31', caption:'A Murder of Crows — Halloween show at The Banshee Labyrinth, self-billed as the most haunted nightclub in the world.'},
+    {img:'concerts/img/hanumankind.jpg', location:'Mumbai, India', date:'2025-03-09', caption:'Hanumankind — Lollapalooza India.'},
+    {img:'concerts/img/glass-beams.jpg', location:'Bangalore, India', date:'2025-10-12', caption:'Glass Beams — Bangalore show.'},
+    {img:'concerts/img/john-mayer.jpg', location:'Mumbai, India', date:'2026-02-11', caption:'John Mayer — Mumbai show.'},
+    {img:'concerts/img/aurora.jpg', location:'Mumbai, India', date:'2025-03-09', caption:'AURORA — Lollapalooza India, day two.'},
+    {img:'concerts/img/isabel-larosa.jpg', location:'Mumbai, India', date:'2025-03-08', caption:'Isabel LaRosa — Lollapalooza India, day one.'},
+    {img:'concerts/img/talwinder.jpg', location:'Mumbai, India', date:'2025-03-08', caption:'Talwiinder — Lollapalooza India, day one.'},
+  ]},
+
+  { id:'pushkar', username:'Pushkar', avatar:'stories/pushkar/img/01-birds-lake-dusk.jpg', slug:'pushkar', slides:[
+    {img:'stories/pushkar/img/01-birds-lake-dusk.jpg', location:'Pushkar Lake, Rajasthan', date:'2018-01-02T14:45:17', caption:'', note:"Pigeons scattering over Pushkar Lake at dusk, one of the ghats just visible on the far bank."},
+    {img:'stories/pushkar/img/04-painted-building-facade.jpg', location:'Pushkar, Rajasthan', date:'2018-01-01T07:21:11', caption:'Day Dreamer.', note:"A weathered haveli facade, faded paintwork still visible above the door."},
+    {img:'stories/pushkar/img/07-desert-camp-bonfire.jpg', location:'Near Pushkar, Rajasthan', date:'2018-01-01T14:23:09', caption:'Curious cats.', note:"A cat investigating a ring of diyas and rose petals at a desert camp."},
+    {img:'stories/pushkar/img/03-sandstone-steps-building.jpg', location:'Pushkar, Rajasthan', date:'2018-01-02T08:02:13', caption:'', note:"The stepped ghats above Pushkar Lake, sandstone catching the morning light."},
+    {img:'stories/pushkar/img/06-chai-glass-table.jpg', location:'Pushkar, Rajasthan', date:'2018-01-03T05:32:45', caption:'Mellow mornings.', note:"Chai on a rooftop table, hills just visible over the railing."},
+    {img:'stories/pushkar/img/05-market-stall-bookmarks.jpg', location:'Pushkar, Rajasthan', date:'2018-01-03T14:36:08', caption:'', note:"A market stall wall of spiritual paperbacks — yoga, Osho, the Gita — stacked floor to ceiling."},
+    {img:'stories/pushkar/img/09-birds-bw-ghat-steps.jpg', location:'Pushkar Lake, Rajasthan', date:'2018-01-03T17:54:48', caption:'Learning to fly.', note:"Pigeons lifting off the ghat steps, shot in black and white."},
+    {img:'stories/pushkar/img/08-street-food-samosas.jpg', location:'Pushkar, Rajasthan', date:'2018-01-04T06:17:53', caption:'', note:"A street vendor's fresh batch of samosas and pakoras, straight off the pan."},
+    {img:'stories/pushkar/img/02-lake-wide-view.jpg', location:'Pushkar Lake, Rajasthan', date:'2018-01-07T12:37:42', caption:'A toast to beauty.', note:"The lake and its ghats, seen wide across the water."},
+  ]},
+
+  { id:'skye', username:'Skye', avatar:'skye/img/d3-08-quiraing.jpg', slug:'skye', slides:[
+    {img:'skye/img/d2-02-eilean-donan-wide.jpg', location:'Eilean Donan Castle, Dornie', date:'2018-06-08T10:56:16', caption:''},
+    {img:'skye/img/d2-10-sligachan-bridge-cuillins.jpg', location:'Sligachan Old Bridge', date:'2018-06-08T14:17:44', caption:''},
+    {img:'skye/img/d3-02-fairy-pools-turquoise.jpg', location:'Fairy Pools, Glenbrittle', date:'2018-06-09T10:49:29', caption:''},
+    {img:'skye/img/d3-08-quiraing.jpg', location:'The Quiraing, Trotternish', date:'2018-06-09T16:51:03', caption:''},
+    {img:'skye/img/d3-09-kilt-rock.jpg', location:'Kilt Rock, Trotternish', date:'2018-06-09T17:19:52', caption:''},
+    {img:'skye/img/coda-02-glenfinnan-viaduct.jpg', location:'Glenfinnan Viaduct, Lochaber', date:'2018-06-10T15:24:41', caption:''},
+  ]},
+
+  { id:'khajuraho', username:'Khajuraho', avatar:'khajuraho/img/11-dusk-two-temples-pink-sky.jpg', slug:'khajuraho', slides:[
+    {img:'khajuraho/img/01-sunset-temple-silhouette.jpg', location:'Khajuraho, Madhya Pradesh', date:'2022-12-08T16:35:24', caption:'', note:"Temple towers silhouetted against a hazy sunset behind the garden hedges — the classic first look at the Western Group complex."},
+    {img:'khajuraho/img/05-mithuna-carving-niche.jpg', location:'Khajuraho, Madhya Pradesh', date:'2022-12-08T16:43:34', caption:'', note:"One of the famous mithuna (couple) carvings in a wall niche — the erotic sculpture Khajuraho is best known for internationally."},
+    {img:'khajuraho/img/11-dusk-two-temples-pink-sky.jpg', location:'Khajuraho, Madhya Pradesh', date:'2022-12-08T17:03:40', caption:'', note:"Two temples in one frame at dusk, pink sky behind them — picked as the cleanest of a three-shot pan across this view."},
+    {img:'khajuraho/img/13-shikhara-tower-close.jpg', location:'Khajuraho, Madhya Pradesh', date:'2022-12-08T17:09:09', caption:'', note:"Looking straight up the face of a shikhara from ground level — the repeating fish-scale (urushringa) pattern climbing to the top."},
+    {img:'khajuraho/img/18-nandi-bull-statue.jpg', location:'Khajuraho, Madhya Pradesh', date:'2022-12-09T14:40:54', caption:'', note:"Close on a stone Nandi (bull) statue, weathered and pitted with age — Nandi is Shiva's mount, so this marks a Shiva shrine nearby."},
+    {img:'khajuraho/img/26-white-temple-domes-wide.jpg', location:'Khajuraho, Madhya Pradesh', date:'2022-12-09T15:51:42', caption:'', note:"Wider shot of the same white multi-domed temple, full structure visible with a tree alongside for scale — a good closing/establishing shot for this stretch."},
+  ]},
+
+  { id:'manali', username:'Parvati Valley', avatar:'stories/manali/img/06-camping-tents-cliffside.jpg', slug:'manali', slides:[
+    {img:'stories/manali/img/01-chai-mountain-view.jpg', location:'Parvati Valley, Himachal Pradesh', date:'2017-08-25T10:51:37', caption:'', note:"Chai and a plate of food on a cafe table, mountains behind."},
+    {img:'stories/manali/img/02-market-stall-bazaar.jpg', location:'Parvati Valley, Himachal Pradesh', date:'2017-08-25T15:02:10', caption:'', note:"A roadside stall hung with bags, belts and trinkets."},
+    {img:'stories/manali/img/03-forest-valley-snow-peak.jpg', location:'Himachal Pradesh', date:'2017-08-26T05:04:06', caption:'', note:"Pine forest dropping into a valley, a snow-capped peak behind."},
+    {img:'stories/manali/img/04-alpine-meadow-huts.jpg', location:'Kheerganga, Himachal Pradesh', date:'2017-08-27T04:08:17', caption:'', note:"A high alpine meadow with a couple of wooden huts, cloud rolling over the ridge."},
+    {img:'stories/manali/img/05-kheerganga-sign.jpg', location:'Kheerganga, Himachal Pradesh', date:'2017-08-27T17:10:53', caption:'', note:'A hand-lettered sign nailed to a tree: "In Kheerganga silence is such a luxury."'},
+    {img:'stories/manali/img/06-camping-tents-cliffside.jpg', location:'Kheerganga, Himachal Pradesh', date:'2017-09-28T09:58:51', caption:'', note:"Tents pitched on the mountainside, cloud moving in fast."},
+    {img:'stories/manali/img/07-waterfall-mountainside.jpg', location:'Kheerganga, Himachal Pradesh', date:'2017-09-28T13:35:54', caption:'', note:"A waterfall threading straight down the mountain face."},
+    {img:'stories/manali/img/08-glacial-river-peak.jpg', location:'Kheerganga, Himachal Pradesh', date:'2017-10-26T08:33:57', caption:'', note:"A glacial river cutting through the valley, peak still holding cloud."},
+  ]},
+
+  { id:'udupi-manipal', username:'Udupi-Manipal', avatar:'stories/udupi-manipal/img/01-manipal-aerial-tiltshift.jpg', slug:'udupi-manipal', slides:[
+    {img:'stories/udupi-manipal/img/09-kasturba-medical-college.jpg', location:'Kasturba Medical College, Manipal', date:'2023-12-28T14:42:51', caption:'', note:"KMC's campus front — one of Manipal's best-known landmarks."},
+    {img:'stories/udupi-manipal/img/03-kayak-paddle-golden-hour.jpg', location:'Udupi, Karnataka', date:'2024-04-07T13:33:41', caption:'', note:"A kayak paddle catching the light on the backwaters."},
+    {img:'stories/udupi-manipal/img/05-manipal-performer-motion.jpg', location:'Manipal, Karnataka', date:'2024-09-10T20:25:25', caption:'', note:"A costumed folk performer mid-movement on the street, long exposure blurring the arms."},
+    {img:'stories/udupi-manipal/img/04-kambala-buffalo-race.jpg', location:'Coastal Karnataka', date:'2025-02-22T19:06:56', caption:'Kambula.', note:"A pair of buffaloes and their racer at full sprint down a flooded Kambala track."},
+    {img:'stories/udupi-manipal/img/08-lake-sunset-silhouette.jpg', location:'Udupi, Karnataka', date:'2025-06-07T19:25:40', caption:'', note:"A lake going quiet at dusk, reeds silhouetted in the foreground."},
+    {img:'stories/udupi-manipal/img/06-mtr-udupi-food-spread.jpg', location:'MTR, Udupi', date:'2025-07-06T11:36:25', caption:'', note:"A proper Udupi breakfast spread — poori, idli, and a run of chutneys."},
+    {img:'udupi/img/02-lake-island-framed-trees.jpg', location:'Udupi, Karnataka', date:'2025-08-03T18:02:11', caption:'', note:"Overcast lake view framed through a tree trunk in the foreground — a small tree-covered island sitting in the middle of the water."},
+    {img:'udupi/img/01-lake-boats-aerial.jpg', location:'Udupi, Karnataka', date:'2025-08-24T11:09:27', caption:'', note:"Drone shot over a small backwater — a couple of narrow wooden boats pulled up on the bank, palms crowding right to the waterline."},
+    {img:'stories/udupi-manipal/img/07-seethanadi-nature-reserve.jpg', location:'Seethanadi Nature Reserve, Agumbe', date:'2025-08-27T10:21:52', caption:'', note:"Mist settling over the rainforest canopy at Seethanadi."},
+    {img:'stories/udupi-manipal/img/01-manipal-aerial-tiltshift.jpg', location:'Manipal, Karnataka', date:'2025-09-07T15:23:10', caption:'Tilt Shift with Manipal Aerials.', note:"The whole town from above, tilt-shifted into a miniature."},
+    {img:'stories/udupi-manipal/img/10-bike-ride-delta-beach.jpg', location:'Delta Beach, Kodibengre, Udupi', date:'2025-09-14T09:22:29', caption:'Bike ride to Delta Beach.', note:"A ride out through coconut groves to where the river meets the coast."},
+    {img:'stories/udupi-manipal/img/02-palm-trees-sunset.jpg', location:'Udupi, Karnataka', date:'2026-02-20T18:56:17', caption:'', note:"Palms cut black against a pink evening sky."},
+    {img:'udupi/img/03-lake-island-wide.jpg', location:'Udupi, Karnataka', date:'2026-02-21T17:34:00', caption:'', note:"Wider view of the same kind of lake and island, different visit — grey sky, water down a little, more of the bank exposed."},
+    {img:'udupi/img/04-walking-path-leaves.jpg', location:'Udupi, Karnataka', date:'2026-02-25T18:03:52', caption:'', note:"Paved walking path cutting through a stand of trees, yellow fallen leaves scattered across the tarmac — looks like a lakeside park path."},
+    {img:'udupi/img/05-sunset-lake.jpg', location:'Udupi, Karnataka', date:'2026-02-25T18:18:15', caption:'', note:"Sun going down over the same lake, shot through tree branches with a bit of a lens flare — same walk as the path shot, a few minutes later by the look of the light."},
+  ]},
+
+  { id:'edinburgh', username:'Edinburgh', avatar:'stories/edinburgh/img/03-greyfriars-bobby-statue.jpg', slug:'edinburgh', slides:[
+    {img:'stories/edinburgh/img/01-royal-mile-street-musician.jpg', location:'The Royal Mile, Edinburgh', date:'2025-10-28T17:21:51', caption:'', note:"A street musician playing on the cobblestones outside a Royal Mile shopfront, after dark."},
+    {img:'stories/edinburgh/img/02-surgeons-hall-statues.jpg', location:"Surgeons' Hall Museums, Edinburgh", date:'2025-10-31T14:39:25', caption:'', note:"A row of bronze figures outside Surgeons' Hall Museums."},
+    {img:'stories/edinburgh/img/03-greyfriars-bobby-statue.jpg', location:'Greyfriars Bobby, Edinburgh', date:'2025-10-31T17:51:06', caption:'', note:"The Greyfriars Bobby statue, right outside the pub named after him."},
+  ]},
+
+  { id:'glasgow', username:'Glasgow', avatar:'glasgow/img/17-red-haired-woman-mural.jpg', slug:'glasgow', slides:[
+    {img:'glasgow/img/12-necropolis-crosses-sunset.jpg', location:'Glasgow Necropolis', date:'2025-10-27T16:07:00', caption:'', note:'Celtic crosses and obelisks catching the last light in the Necropolis, golden hour.'},
+    {img:'glasgow/img/04-museum-tiger-taxidermy.jpg', location:'Kelvingrove Art Gallery and Museum, Glasgow', date:'2025-10-26T15:14:42', caption:'', note:'A taxidermy tiger in a glass case, its own skull displayed on a stand beside it.'},
+    {img:'glasgow/img/17-red-haired-woman-mural.jpg', location:'Glasgow', date:'2025-10-27T12:17:54', caption:'', note:'A large-scale gable-end portrait — a woman with pink-red hair holding a candlestick and a martini, in an ornately patterned robe.'},
+    {img:'glasgow/img/14-goma-wellington-statue.jpg', location:'Royal Exchange Square, Glasgow', date:'2025-10-27T14:45:01', caption:'', note:'The Duke of Wellington statue outside the Gallery of Modern Art, topped with a traffic cone — a running, decades-old Glasgow in-joke the council has given up fighting.'},
+    {img:'glasgow/img/26-west-end-market-blackberries.jpg', location:'Glasgow West End', date:'2025-10-28T11:09:29', caption:'', note:'A carton of blackberries picked up at a West End fruit stall.'},
+  ]},
+
+  { id:"cat", username:"Cat", avatar:"stories/cat/img/avatar.jpg", slides:[
+    {img:"stories/cat/img/log-20260818203238-1.jpg", location:"Manipal", date:'2026-08-18T20:32:38', caption:""},
+  ] },
+];
+const STORY_SLIDE_DURATION = 4500;
+
+let curUserIdx = 0, curSlideIdx = 0, storyRAF = null, storyStart = 0, storyElapsed = 0, storyPaused = false;
+let viewedStories = {};
+
+function loadViewed(){
+  try { const s = localStorage.getItem('wander_stories_viewed'); if (s) viewedStories = JSON.parse(s); }
+  catch(e) {}
+}
+function saveViewed(){
+  try { localStorage.setItem('wander_stories_viewed', JSON.stringify(viewedStories)); } catch(e) {}
+}
+function markViewed(id){ viewedStories[id] = true; saveViewed(); renderStoriesFeed(); }
+
+function renderStoriesFeed(){
+  const feed = document.getElementById('stories-feed');
+  feed.innerHTML = STORIES.map((user, i) => {
+    const isViewed = viewedStories[user.id];
+    const ringClass = `color-${i % 4}${isViewed ? ' viewed' : ''}`;
+    return `
+      <div class="story-item">
+        <button class="story-ring ${ringClass}" data-idx="${i}" aria-label="View ${user.username} story">
+          <img class="story-avatar" src="${user.avatar}" alt="" draggable="false" oncontextmenu="return false">
+        </button>
+        <span class="story-username ${isViewed ? 'viewed' : ''}">${user.username}</span>
+      </div>`;
+  }).join('');
+  feed.querySelectorAll('.story-ring').forEach(btn => {
+    btn.onclick = () => openStoryViewer(parseInt(btn.dataset.idx, 10));
+  });
+}
+
+const storyModal = document.getElementById('story-modal');
+const cubeWrapper = document.getElementById('cube-wrapper');
+const storyImg = document.getElementById('story-image');
+const storySpinner = document.getElementById('loading-spinner');
+const storyCaptionEl = document.getElementById('story-caption');
+const storyNoteEl = document.getElementById('story-note');
+const storyLocationText = document.getElementById('story-location-text');
+const storyDateText = document.getElementById('story-date-text');
+function formatStoryDate(iso){
+  if(!iso) return '';
+  const d = new Date(iso);
+  return d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+}
+const progContainer = document.getElementById('progress-container');
+const modalAvatar = document.getElementById('modal-avatar');
+const modalUsername = document.getElementById('modal-username');
+
+function openStoryViewer(userIdx){
+  curUserIdx = userIdx; curSlideIdx = 0;
+  storyModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  loadSlide();
+}
+function closeStoryViewer(){
+  storyModal.classList.remove('open');
+  document.body.style.overflow = '';
+  cancelAnimationFrame(storyRAF);
+  markViewed(STORIES[curUserIdx].id);
+}
+document.getElementById('close-btn').addEventListener('click', e => { e.stopPropagation(); closeStoryViewer(); });
+document.getElementById('close-btn').addEventListener('pointerdown', e => e.stopPropagation());
+
+function renderProgressBars(user){
+  progContainer.innerHTML = user.slides.map((_, idx) => `
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill-${idx}"></div></div>
+  `).join('');
+}
+
+function loadSlide(direction = 'none'){
+  cancelAnimationFrame(storyRAF);
+  const user = STORIES[curUserIdx];
+  const slide = user.slides[curSlideIdx];
+
+  modalAvatar.src = user.avatar;
+  modalUsername.textContent = user.username;
+  renderProgressBars(user);
+  for (let i = 0; i < curSlideIdx; i++) document.getElementById(`prog-fill-${i}`).style.width = '100%';
+
+  storyImg.classList.add('hidden');
+  storySpinner.classList.remove('hidden');
+  storyCaptionEl.textContent = '';
+  storyNoteEl.innerHTML = '';
+  storyLocationText.textContent = '';
+  storyDateText.textContent = '';
+  storyImg.src = '';
+
+  if (direction === 'nextUser') { cubeWrapper.classList.add('rotate-cube-left-out'); setTimeout(() => { cubeWrapper.classList.remove('rotate-cube-left-out'); cubeWrapper.classList.add('rotate-cube-left-in'); setTimeout(() => cubeWrapper.classList.remove('rotate-cube-left-in'), 500); }, 250); }
+  else if (direction === 'prevUser') { cubeWrapper.classList.add('rotate-cube-right-out'); setTimeout(() => { cubeWrapper.classList.remove('rotate-cube-right-out'); cubeWrapper.classList.add('rotate-cube-right-in'); setTimeout(() => cubeWrapper.classList.remove('rotate-cube-right-in'), 500); }, 250); }
+
+  const preload = new Image();
+  preload.onload = () => {
+    storyImg.src = slide.img;
+    storySpinner.classList.add('hidden');
+    storyImg.classList.remove('hidden');
+    storyCaptionEl.textContent = slide.caption || '';
+    // Deliberately never rendered in the Story viewer — slide.note stays as
+    // authored context in the data, but shouldn't surface as visible UI here.
+    storyNoteEl.innerHTML = '';
+    storyLocationText.textContent = slide.location || '';
+    storyDateText.textContent = formatStoryDate(slide.date);
+    storyElapsed = 0; storyStart = performance.now(); storyPaused = false;
+    storyRAF = requestAnimationFrame(animateStoryProgress);
+  };
+  preload.src = slide.img;
+}
+
+function animateStoryProgress(ts){
+  if (storyPaused) { storyStart = ts - storyElapsed; storyRAF = requestAnimationFrame(animateStoryProgress); return; }
+  if (!ts) ts = performance.now();
+  storyElapsed = ts - storyStart;
+  const pct = Math.min((storyElapsed / STORY_SLIDE_DURATION) * 100, 100);
+  const bar = document.getElementById(`prog-fill-${curSlideIdx}`);
+  if (bar) bar.style.width = `${pct}%`;
+  if (storyElapsed < STORY_SLIDE_DURATION) storyRAF = requestAnimationFrame(animateStoryProgress);
+  else storyGoNext();
+}
+
+function storyGoNext(){
+  const user = STORIES[curUserIdx];
+  if (curSlideIdx < user.slides.length - 1) { curSlideIdx++; loadSlide(); }
+  else {
+    markViewed(user.id);
+    if (curUserIdx < STORIES.length - 1) { curUserIdx++; curSlideIdx = 0; loadSlide('nextUser'); }
+    else closeStoryViewer();
+  }
+}
+function storyGoPrev(){
+  if (curSlideIdx > 0) { curSlideIdx--; loadSlide(); }
+  else if (curUserIdx > 0) { curUserIdx--; curSlideIdx = STORIES[curUserIdx].slides.length - 1; loadSlide('prevUser'); }
+  else { curSlideIdx = 0; loadSlide(); }
+}
+
+document.getElementById('tap-right').onclick = storyGoNext;
+document.getElementById('tap-left').onclick = storyGoPrev;
+const pauseStory = () => { storyPaused = true; };
+const resumeStory = () => { storyPaused = false; };
+['mousedown','touchstart'].forEach(ev => {
+  document.getElementById('tap-right').addEventListener(ev, pauseStory, {passive:true});
+  document.getElementById('tap-left').addEventListener(ev, pauseStory, {passive:true});
+});
+['mouseup','touchend'].forEach(ev => {
+  document.getElementById('tap-right').addEventListener(ev, resumeStory, {passive:true});
+  document.getElementById('tap-left').addEventListener(ev, resumeStory, {passive:true});
+});
+
+let dragStartX = 0, dragStartY = 0, isDragging = false;
+cubeWrapper.addEventListener('pointerdown', e => {
+  if (e.target.closest('button')) return;
+  dragStartX = e.clientX; dragStartY = e.clientY; isDragging = true; storyPaused = true;
+});
+cubeWrapper.addEventListener('pointerup', e => {
+  if (!isDragging) return;
+  isDragging = false; storyPaused = false;
+  const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY;
+  if (Math.abs(dy) > 80 && dy > Math.abs(dx)) { closeStoryViewer(); }
+  else if (Math.abs(dx) > 50) {
+    if (dx < 0) {
+      if (curUserIdx < STORIES.length - 1) { markViewed(STORIES[curUserIdx].id); curUserIdx++; curSlideIdx = 0; loadSlide('nextUser'); }
+      else closeStoryViewer();
+    } else if (curUserIdx > 0) { curUserIdx--; curSlideIdx = 0; loadSlide('prevUser'); }
+  }
+});
+
+loadViewed();
+renderStoriesFeed();
+
+// Touch/trackpad drag already scrolls .stories-feed natively, but a plain
+// desktop mouse wheel only produces vertical deltaY — there's no touch
+// gesture to translate into scrollLeft, so the strip was unreachable by
+// mouse. Redirect vertical wheel input into horizontal scroll while
+// hovering the strip, same pattern as most horizontal carousels.
+document.querySelectorAll('.stories-feed').forEach(feed => {
+  feed.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      feed.scrollLeft += e.deltaY;
+    }
+  }, { passive: false });
+});
+</script>
+
+</body>
+</html>
