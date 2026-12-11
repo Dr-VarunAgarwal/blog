@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>★ Conversations — Notes — lucidité ★</title>
+<meta name="description" content="Things I keep turning over out loud — questions I don't have a tidy answer to yet, written down mid-thought.">
+<meta name="theme-color" content="#000033">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="lucidité">
+<meta property="og:url" content="https://notes.varunagarwal.com/conversations/">
+<meta property="og:title" content="Conversations — lucidité">
+<meta property="og:description" content="Things I keep turning over out loud — questions I don't have a tidy answer to yet, written down mid-thought.">
+<meta property="og:image" content="https://notes.varunagarwal.com/img/grain-badge.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Conversations — lucidité">
+<meta name="twitter:description" content="Things I keep turning over out loud — questions I don't have a tidy answer to yet, written down mid-thought.">
+<meta name="twitter:image" content="https://notes.varunagarwal.com/img/grain-badge.png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../favicon-512.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/retro.css">
+</head>
+<body class="retro-body">
+
+<div id="page-container">
+
+  <div class="header-banner">
+    <h1>CONVERSATIONS</h1>
+    <div class="tagline">« Things I Keep Turning Over Out Loud »</div>
+  </div>
+
+  <div class="news-ticker">
+    <marquee scrollamount="4" behavior="scroll" direction="left">
+      +++ ESSAY #1: Whose idea is it anyway? +++ No tidy answers here, just questions written down mid-thought +++
+    </marquee>
+  </div>
+
+  <div class="layout-grid">
+    <div class="sidebar">
+      <div class="menu-box">
+        <div class="menu-title">Main Portal</div>
+        <ul class="nav-list">
+          <li class="nav-home"><a href="https://blog.varunagarwal.com">⌂ lucidité</a></li>
+          <li><a href="../">⮞ Notes</a></li>
+          <li><a href="https://books.varunagarwal.com">⮞ Books</a></li>
+          <li><a href="https://wander.varunagarwal.com">⮞ Wander</a></li>
+          <li><a href="https://contact.varunagarwal.com">⮞ Contact</a></li>
+        </ul>
+      </div>
+      <div class="menu-box" style="text-align:center;">
+        <div class="menu-title">Page Views</div>
+        <div class="counter-wrapper">
+          <div class="counter-label">Hits Counted</div>
+          <div class="odometer" id="hit-counter-digits"></div>
+        </div>
+      </div>
+      <div class="sidebar-root">⌂ <a href="https://varunagarwal.com">varunagarwal.com</a></div>
+    </div>
+
+    <div class="main-content">
+      <p class="eyebrow-retro"><a href="../">← Notes</a></p>
+      <h2 class="heading">Conversations</h2>
+      <p class="byline-retro">Things I keep turning over out loud — questions I don't have a tidy answer to yet, written down mid-thought.</p>
+
+      <div id="entries"></div>
+    </div>
+  </div>
+
+  <div class="button-bar">
+    <div class="pixel-badge badge-1">Best Viewed<br>With Curiosity</div>
+    <div class="pixel-badge badge-2">Thoughts,<br>Unfiltered</div>
+  </div>
+
+  <div class="site-footer">
+    <hr class="retro-rule">
+    lucidité — notes — added as they happen
+  </div>
+
+</div>
+
+<script src="../assets/retro.js"></script>
+<script>
+  const TOPICS = [
+    {name:"Whose idea is it anyway?", slug:'whose-idea-is-it-anyway', status:'live', blurb:'An ethical declaration — trying to work out how much AI involvement is okay, and where authorship actually sits.'},
+  ];
+
+  const list = document.getElementById('entries');
+  list.innerHTML = TOPICS.map(t => {
+    const isLive = t.status === 'live';
+    const inner = `
+      <span class="retro-tag ${isLive ? 'essay' : 'coming'}">${isLive ? 'Essay' : 'Coming soon'}</span>
+      <div class="entry-header"><span>${t.name}</span></div>
+      <p>${t.blurb}</p>`;
+    return isLive
+      ? `<a class="blog-entry" href="${t.slug}/">${inner}</a>`
+      : `<div class="blog-entry is-draft">${inner}</div>`;
+  }).join('');
+</script>
+
+</body>
+</html>

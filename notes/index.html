@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>★ Notes — lucidité ★</title>
+<meta name="description" content="Writeups that don't fit anywhere else — gadgets, projects, whatever I've been messing with. Filed as I go.">
+<meta name="theme-color" content="#000033">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="lucidité">
+<meta property="og:url" content="https://notes.varunagarwal.com/">
+<meta property="og:title" content="Notes — lucidité">
+<meta property="og:description" content="Writeups that don't fit anywhere else — gadgets, projects, whatever I've been messing with. Filed as I go.">
+<meta property="og:image" content="https://notes.varunagarwal.com/e-inked/img/xteink-01-cafe-mondegar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Notes — lucidité">
+<meta name="twitter:description" content="Writeups that don't fit anywhere else — gadgets, projects, whatever I've been messing with. Filed as I go.">
+<meta name="twitter:image" content="https://notes.varunagarwal.com/e-inked/img/xteink-01-cafe-mondegar.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/retro.css">
+<style>
+/* page transitions: a soft cross-fade between pages on the same family of sites (ignored by browsers without support) */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+</style>
+</head>
+<body class="retro-body">
+
+<div id="page-container">
+
+  <div class="header-banner">
+    <h1>NOTES</h1>
+    <div class="tagline" data-edit="tagline">« Gadgets, Scripts &amp; Other Loose Ends — Filed As I Go »</div>
+  </div>
+
+  <div class="news-ticker">
+    <marquee scrollamount="4" behavior="scroll" direction="left" data-edit="ticker">
+      +++ NEW: Userscripts section now live +++ E-Ink'd gadget roundup filed +++ Conversations essay #1: "Whose idea is it anyway?" +++ NEW: RSS feed for everything, at blog.varunagarwal.com/feed.xml +++
+    </marquee>
+  </div>
+
+  <div class="layout-grid">
+    <div class="sidebar">
+      <div class="menu-box">
+        <div class="menu-title">Main Portal</div>
+        <ul class="nav-list">
+          <li class="nav-home"><a href="https://blog.varunagarwal.com">⌂ lucidité</a></li>
+          <li><a href="https://books.varunagarwal.com">⮞ Books</a></li>
+          <li><a href="https://wander.varunagarwal.com">⮞ Wander</a></li>
+          <li><a href="https://contact.varunagarwal.com">⮞ Contact</a></li>
+        </ul>
+      </div>
+      <div class="menu-box" style="text-align:center;">
+        <div class="menu-title">Page Views</div>
+        <div class="counter-wrapper">
+          <div class="counter-label">Hits Counted</div>
+          <div class="odometer" id="hit-counter-digits"></div>
+        </div>
+      </div>
+      <div class="sidebar-root">⌂ <a href="https://varunagarwal.com">varunagarwal.com</a></div>
+    </div>
+
+    <div class="main-content">
+      <h2 class="heading">Filed Here</h2>
+      <div id="entries"></div>
+      <p style="text-align:center; font-family:'Courier New',monospace; font-size:10px; color:#666;">— end of shelf · more filed as it happens —</p>
+    </div>
+  </div>
+
+  <div class="button-bar">
+    <div class="pixel-badge badge-1">Best Viewed<br>With Curiosity</div>
+    <div class="pixel-badge badge-2">Handmade<br>HTML &amp; CSS</div>
+    <div class="pixel-badge badge-3">No Frameworks<br>Were Harmed</div>
+  </div>
+
+  <div class="site-footer">
+    <hr class="retro-rule">
+    lucidité — notes — catalogued as they happen
+  </div>
+
+</div>
+
+<script src="assets/retro.js"></script>
+<script>
+  /* To add an entry: copy an object below, set status to 'live' once
+     that slug/ folder exists with its own index.html.
+     category: 'gadget' or 'essay' — purely visual grouping.
+     date: 'YYYY-MM-DD' the day it was filed. The shelf shows newest first, so
+     the order of this list does not matter; undated/locked entries sit last.
+     status 'locked' is for real external links that aren't fully open (e.g.
+     password-protected) — still clickable, just tagged so it doesn't read
+     as broken or "coming soon". Set url instead of slug for these. */
+  const ENTRIES = [
+    {name:"E-Ink'd", slug:'e-inked', status:'live', category:'gadget', date:'2026-08-11'},
+    {name:'Userscripts', slug:'userscripts', status:'live', category:'gadget', date:'2026-09-15', blurb:'Two Tampermonkey scripts I keep installed — a Wikipedia/Reddit/GitHub/PubMed research sidebar for Google Search, and a layout fix for the EAU Guidelines site.'},
+    {name:'Captain Claw on Switch', slug:'captain-claw-switch', status:'live', category:'gadget', date:'2026-10-11', blurb:'An AI-generated summary of porting a 1997 pirate-cat platformer to the Nintendo Switch as native homebrew. AI involvement: 7/7.'},
+    {name:'Brick Game', slug:'brick', status:'live', category:'gadget', date:'2026-10-03', blurb:'A playable rebuild of the pocket Brick Game handheld: twelve games, ten speeds, ten levels, a clear shell and a battery door that opens.'},
+    {name:'Conversations', slug:'conversations', status:'live', category:'essay', date:'2026-08-16', blurb:"Things I keep turning over out loud. First up — whose idea is it anyway?"},
+    {name:'Lab2Life', url:'https://varunagarwal.com/lab2life/', status:'live', category:'essay', tag:'Curation', date:'2026-11-23', blurb:"I was curious about how scientific discoveries actually affect and change the world around us. One instance that comes to mind is atomic switches: I remember reading that news and being wowed, unaware of how it could change the world. So I curated a set of scientific discoveries, when they came into real-world use, and how they have impacted other discoveries over time. Partly researched by Gemini and Claude, conceptualised by me."},
+    {name:'WordPress blog', status:'locked', url:'https://arnuv.wordpress.com/', meta:'arnuv.wordpress.com'},
+  ];
+
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const fmt = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+  const byDate = (a, b) => (b.date || '').localeCompare(a.date || '');      // newest first; undated stay in list order at the end
+  const list = document.getElementById('entries');
+  list.innerHTML = ENTRIES.slice().sort(byDate).map(e => {
+    const isLive = e.status === 'live';
+    const isLocked = e.status === 'locked';
+    const clickable = isLive || isLocked;
+    const tagClass = isLocked ? 'locked' : (!isLive ? 'coming' : (e.category === 'essay' ? 'essay' : 'gadget'));
+    const tagLabel = e.tag || (isLocked ? 'Blog' : (isLive ? (e.category === 'essay' ? 'Essay' : 'Gadget') : 'Coming soon'));
+    const href = e.url || `${e.slug}/`;
+    const linkAttrs = e.url ? ' target="_blank" rel="noopener"' : '';
+    const inner = `
+      <span class="retro-tag ${tagClass}">${tagLabel}</span>
+      <div class="entry-header">
+        <span>${e.name}</span>
+        <span class="entry-date">${e.date ? 'Filed ' + fmt(e.date) : (e.meta || 'Notes · Filed as I go')}</span>
+      </div>
+      ${e.blurb ? `<p>${e.blurb}</p>` : ''}`;
+    return clickable
+      ? `<a class="blog-entry" href="${href}"${linkAttrs}>${inner}</a>`
+      : `<div class="blog-entry is-draft">${inner}</div>`;
+  }).join('');
+</script>
+
+</body>
+</html>

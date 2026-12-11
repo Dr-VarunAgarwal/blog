@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>★ Userscripts — Notes — lucidité ★</title>
+<meta name="description" content="Two Tampermonkey scripts I built and actually keep installed — a Wikipedia/Reddit/GitHub/PubMed research sidebar for Google Search, and a layout fix for the EAU Guidelines site.">
+<meta name="theme-color" content="#000033">
+<link rel="stylesheet" href="../assets/retro.css">
+</head>
+<body class="retro-body">
+
+<div id="page-container">
+
+  <div class="header-banner">
+    <h1>USERSCRIPTS</h1>
+    <div class="tagline">« Gadgets, But For The Browser »</div>
+  </div>
+
+  <div class="news-ticker">
+    <marquee scrollamount="4" behavior="scroll" direction="left">
+      +++ RUNS ON: google.com/search AND uroweb.org +++ Tampermonkey required +++ Zero build step, click install and go +++
+    </marquee>
+  </div>
+
+  <div class="layout-grid">
+    <div class="sidebar">
+      <div class="menu-box">
+        <div class="menu-title">Main Portal</div>
+        <ul class="nav-list">
+          <li class="nav-home"><a href="https://blog.varunagarwal.com">⌂ lucidité</a></li>
+          <li><a href="../">⮞ Notes</a></li>
+          <li><a href="https://books.varunagarwal.com">⮞ Books</a></li>
+          <li><a href="https://wander.varunagarwal.com">⮞ Wander</a></li>
+          <li><a href="https://contact.varunagarwal.com">⮞ Contact</a></li>
+        </ul>
+      </div>
+      <div class="menu-box" style="text-align:center;">
+        <div class="menu-title">Page Views</div>
+        <div class="counter-wrapper">
+          <div class="counter-label">Hits Counted</div>
+          <div class="odometer" id="hit-counter-digits"></div>
+        </div>
+      </div>
+      <div class="sidebar-root">⌂ <a href="https://varunagarwal.com">varunagarwal.com</a></div>
+    </div>
+
+    <div class="main-content">
+      <p class="eyebrow-retro"><a href="../">← Notes</a></p>
+      <h2 class="heading">Userscripts</h2>
+      <p class="byline-retro">Gadgets, but for the browser</p>
+
+      <p>Two <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener">Tampermonkey</a> scripts I wrote and keep installed day to day. Click install, Tampermonkey opens the diff and asks you to confirm — that's it, no build step.</p>
+
+      <h3 class="device-heading">SearchDeck Pro.</h3>
+      <p class="device-meta">v5.4 · runs on google.com/search</p>
+      <p>A companion deck that docks to the corner of a Google Search results page. As soon as the results contain a Wikipedia, Reddit, GitHub, or PubMed/PMC link, it fetches the summary, thread, repo, or abstract in the background and springs in with a little physical bounce — first click on the header fully expands it, so the answer's sitting there without a second tab.</p>
+      <ul class="retro-features">
+        <li>Four tabs — Wiki, Reddit, GitHub, PubMed/PMC — each populated only when the results page actually contains a matching link</li>
+        <li>Reddit and PubMed/PMC both carousel through up to five matching threads/articles per page, with prev/next controls</li>
+        <li>Docks left or right, minimizes on scroll, remembers dark mode and dock side per-device</li>
+        <li>Tap-to-zoom on the Wikipedia thumbnail, one-click copy of whatever pane is open</li>
+      </ul>
+
+      <div class="retro-figure">
+        <img src="img/searchdeck-pubmed.png" alt="SearchDeck Pro showing a PMC structured abstract panel for a urology search">
+        <figcaption>PubMed/PMC tab — a structured abstract pulled straight into the results page, no second tab needed.</figcaption>
+      </div>
+      <div class="retro-figure">
+        <img src="img/searchdeck-wiki.webp" alt="SearchDeck Pro showing the Wikipedia and Reddit tabs for a place search">
+        <figcaption>Wiki tab — a full encyclopedia summary docked to the corner of a plain factual search.</figcaption>
+      </div>
+      <div class="retro-figure">
+        <img src="img/searchdeck-github.png" alt="SearchDeck Pro showing the Reddit and GitHub tabs for a firmware search">
+        <figcaption>Reddit + GitHub tabs — a project's discussion thread and repo surfaced side by side.</figcaption>
+      </div>
+
+      <div class="install-box">
+        <p>Installing adds cross-origin fetches to <code>en.wikipedia.org</code>, <code>reddit.com</code>, <code>github.com</code>/<code>raw.githubusercontent.com</code>, and <code>eutils.ncbi.nlm.nih.gov</code> — that's what the permission prompt is about.</p>
+        <a class="retro-btn" href="searchdeck-pro.user.js">▶ Install SearchDeck Pro</a>
+      </div>
+
+      <h3 class="device-heading">EAU Guidelines UI Enhancer.</h3>
+      <p class="device-meta">v1.5.1 · runs on uroweb.org</p>
+      <p>A small fix for the <a href="https://uroweb.org/" target="_blank" rel="noopener">EAU Guidelines</a> site's table-of-contents, which otherwise scrolls away with the page instead of staying put next to the section you're reading. This pins it (sticky, with its own scrollbar) and adds a small floating stack in the corner for jumping straight to the full PDF or pocket guideline, plus a toggle to hide the "Ask Guidelines Bot" widget when it's in the way.</p>
+      <ul class="retro-features">
+        <li>Sticky, independently-scrolling chapter list instead of one that disappears past the fold</li>
+        <li>One-tap shortcuts to the full PDF and pocket guideline download once the page renders them</li>
+        <li>Toggle to hide the floating chat bot</li>
+      </ul>
+      <div class="install-box">
+        <p>No network permissions — it only touches the page's own DOM.</p>
+        <a class="retro-btn" href="eau-guidelines-enhancer.user.js">▶ Install EAU Guidelines UI Enhancer</a>
+      </div>
+
+      <p style="font-size:10px; color:#666;">Both need <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener">Tampermonkey</a> (or another userscript manager) installed in your browser first.</p>
+    </div>
+  </div>
+
+  <div class="button-bar">
+    <div class="pixel-badge badge-1">Best Viewed<br>With Curiosity</div>
+    <div class="pixel-badge badge-4">Made With<br>Tampermonkey</div>
+  </div>
+
+  <div class="site-footer">
+    <hr class="retro-rule">
+    lucidité — notes
+  </div>
+
+</div>
+
+<script src="../assets/retro.js"></script>
+
+</body>
+</html>
