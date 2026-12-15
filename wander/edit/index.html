@@ -78,7 +78,7 @@
     <p style="font-size:0.72rem;color:var(--ink-soft);line-height:1.5;margin:0 0 0.9rem;">
       Same token as the story uploader works here too (same repo scope). Create one at
       <a href="https://github.com/settings/personal-access-tokens/new" target="_blank">github.com/settings/tokens</a> —
-      fine-grained, scoped only to the <code>field-notes</code> repo, with <strong>Contents: Read and write</strong> permission. Stored only in this browser.
+      fine-grained, scoped only to the <code>blog</code> repo, with <strong>Contents: Read and write</strong> permission. Stored only in this browser.
     </p>
     <button class="btn-primary" onclick="saveToken()">Save token</button>
   </div>
@@ -115,8 +115,9 @@
 <p style="font-size:0.72rem;color:var(--ink-soft);"><button class="btn-danger-text" onclick="forgetToken()">Forget saved token</button></p>
 
 <script>
-const REPO = 'Dr-VarunAgarwal/field-notes';
-const API = `https://api.github.com/repos/${REPO}/contents`;
+const REPO = 'Dr-VarunAgarwal/blog';
+const BASE = 'wander'; // this section lives in the blog repo under wander/ since the reorg
+const API = `https://api.github.com/repos/${REPO}/contents/${BASE}`;
 const TOKEN_KEY = 'wander_gh_pat'; // shared with log/index.html -- same repo/token scope, no need to re-enter
 
 /* ---------- module state -----------------------------------------
