@@ -1,4 +1,7 @@
-# Reorg cutover checklist (prepared 2026-12-15; nothing here is live yet)
+# Reorg cutover (2026-12-15)
+
+**Status 2026-12-15:** steps 1 and 3 DONE and live (blog `main` = reorg, 852 site files all return 200; dashboard `home` main edits `blog#books|notes|wander`). Old `/brick/` now redirects. Hub console + draft-desk patches applied to source only; Hub NOT redeployed (the Worker also carries MyLife sync; redeploy deliberately). Step 5 (old subdomain redirects, archive old repos) waits about two weeks. First real GitHub write through the editors/dashboard still untested.
+
 
 Goal: books, notes and wander stop being separate repos/subdomains and live in this repo (`blog`) as folders.
 Content check done: every file of `field-notes`, `books`, `notes`, `blog` is present in this branch (only link rewrites differ; CNAMEs intentionally dropped except this repo's).
