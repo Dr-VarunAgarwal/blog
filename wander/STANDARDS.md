@@ -111,7 +111,17 @@ through for variety.
 - `kind:'album'` (the default — most places) — a grid gallery page
   (filter chips, click-to-open drawer), like `london/`, `camden/`,
   `khajuraho/`, `udupi/`, `glasgow/`, `concerts/`. Built by copying an
-  existing album page's structure.
+  existing album page's structure. Three albums have a layout of their
+  own on the same `DATA` and drawer, each written in its `renderWall()`:
+  `khajuraho/` groups photos into day chapters from `date` (temple
+  skyline, niche frames, plinth between days); `udupi/` splits the lakes
+  from the Bhoota Kola night by `category`; `kanatal/` is a trail in
+  `order`, with a signboard wherever `location` changes and a sky colour
+  picked from the time in `date`. Don't copy one of these looks onto
+  another place.
+- **Photos in albums** are real lazy-loaded `<img>` tags, sized by
+  `ratio`, so every photo needs a correct `ratio`. Empty `notes` or
+  `title` show nothing at all: never add prompt text in their place.
 - `kind:'walk'` — a day-journal page with prose, hand-placed photos,
   and a real Leaflet route map, like `skye/` or `glasgow-edinburgh/`.
   Reserve this format for a trip with a genuine day-by-day arc and a
@@ -394,15 +404,15 @@ pass.
 - `urotrip2026/amsterdam-postcards/index.html` ("eUrope", `kind:'postcards'`) —
   `items` array: `kicker, title, artist`(optional), `byline, mark`
   (2-letter city code), `location, date, desc, photo`(optional — omit
-  for a place not visited yet), `orientation`('portrait', optional,
-  default landscape). `photoItems` filters to entries with a real
+  for a place not visited yet), `ratio` (the photo file's
+  "width/height"; the card takes its shape from it). `photoItems` filters to entries with a real
   `photo` so an unvisited city doesn't render as an empty tile.
   Frame/stamp art for a piece with no real photo yet is a generated
   placeholder (`svgArt`), not a blank box. Tiling is an infinite
   hash-based grid (`hashTile`), not a fixed page of results — dragging
   never runs out of tiles to reveal.
 - `urotrip2026/amsterdam-film/index.html` ("On Film", `kind:'film-strip'`) — `FRAMES`
-  array: `id, img, title, location, note`. Negative filters
+  array: `id, img, ratio, title, location, note`. Negative filters
   (`invert(0.92) hue-rotate(180deg) saturate(1.2) contrast(1.08)
   brightness(1.03)` plus an amber `mix-blend-mode:multiply` mask) sit
   on the image via CSS, not baked into the file — the lightbox
