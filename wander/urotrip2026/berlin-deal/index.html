@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Deal · Wander</title>
 <meta name="description" content="A dealt hand of face-down Berlin photos, turned over one at a time — a curated spread, not the unedited roll.">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ede4d3">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wander">
@@ -226,12 +227,17 @@
     }
     .card-inner, .card.flipped .card-inner{ }
   }
+  /* phones: keep the breadcrumb clear of the VA badge */
+  @media(max-width:600px){
+    #top-pill-nav{ max-width:calc(100vw - 92px); white-space:nowrap; }
+    #top-pill-nav .pill-long{ display:none; }
+  }
 </style>
 </head>
 <body>
 
 <nav id="top-pill-nav">
-  <a href="../../" class="pill-main">&larr; wander ~ field notes</a>
+  <a href="../../" class="pill-main">&larr; wander<span class="pill-long"> ~ field notes</span></a>
   <span class="pill-slash">/</span>
   <a href="../" class="pill-crumb">eUrope</a>
   <span class="pill-slash">/</span>
@@ -366,7 +372,7 @@ function render(){
           <div class="cb-place">${d.place}</div>
         </div>
         <div class="card-face">
-          <img class="cf-img" src="${d.img}" alt="">
+          <img class="cf-img" loading="lazy" decoding="async" src="${d.img}" alt="">
           <div class="cf-cap">${d.caption}</div>
         </div>
       </div>

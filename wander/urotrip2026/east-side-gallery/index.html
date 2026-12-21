@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>East Side Gallery · Wander</title>
 <meta name="description" content="Walking the East Side Gallery, mural by mural — plus what's on either side of it.">
 <meta name="theme-color" content="#c9c6c0">
@@ -276,12 +276,17 @@
   @media(max-width:640px){
     :root{ --panel-h:260px; --aside-h:160px; }
   }
+  /* phones: keep the breadcrumb clear of the VA badge */
+  @media(max-width:600px){
+    #top-pill-nav{ max-width:calc(100vw - 92px); white-space:nowrap; }
+    #top-pill-nav .pill-long{ display:none; }
+  }
 </style>
 </head>
 <body>
 
 <nav id="top-pill-nav">
-  <a href="../../" class="pill-main">&larr; wander ~ field notes</a>
+  <a href="../../" class="pill-main">&larr; wander<span class="pill-long"> ~ field notes</span></a>
   <span class="pill-slash">/</span>
   <a href="../" class="pill-crumb">eUrope</a>
   <span class="pill-slash">/</span>
@@ -556,7 +561,7 @@ PANELS.forEach((p, i) => {
   el.dataset.idx = i;
   el.innerHTML = `
     <div class="panel-photo-wrap">
-      <img class="panel-photo" src="${p.img}" alt="">
+      <img class="panel-photo" loading="lazy" decoding="async" src="${p.img}" alt="">
     </div>
     <div class="panel-tag">${p.kind === 'aside' ? p.title : '#' + p.no}</div>
   `;

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>On Film · Wander</title>
 <meta name="description" content="A strip of negatives that develop into color on tap — the streets and corners between the museums, Amsterdam so far.">
 <meta name="theme-color" content="#0d0c0a">
@@ -25,7 +25,7 @@
     --rebate-2:#141210;
     --ink:#f2ece1;
     --ink-soft:rgba(242,236,225,0.72);
-    --ink-faint:rgba(242,236,225,0.4);
+    --ink-faint:rgba(242,236,225,0.62);
     --amber:#e2a13a;
     --amber-deep:#a86a24;
     --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
@@ -93,25 +93,28 @@
 
   /* ---------- the strip ---------- */
   .strip-stage{
-    position:relative;
+    position:relative; --fh:210px;   /* every negative is this tall; width follows the photo */
     padding:48px 0 40px;
   }
+  @media(min-width:700px) and (min-height:700px){ .strip-stage{ --fh:320px; } }
   .strip-scroll{
     display:flex; align-items:stretch;
     gap:0;
     overflow-x:auto; overflow-y:hidden;
-    padding:0 max(24px, calc(50vw - 110px)) 12px;
+    padding:0 max(24px, 8vw) 12px;
     scroll-snap-type:x proximity;
+    cursor:grab;
     -webkit-overflow-scrolling:touch;
     mask-image:linear-gradient(90deg, transparent 0, black 40px, black calc(100% - 40px), transparent 100%);
     -webkit-mask-image:linear-gradient(90deg, transparent 0, black 40px, black calc(100% - 40px), transparent 100%);
   }
   .strip-scroll::-webkit-scrollbar{ display:none; }
   .strip-scroll{ scrollbar-width:none; }
+  .strip-scroll.dragging{ cursor:grabbing; scroll-snap-type:none; }
+  .strip-scroll.dragging .frame{ cursor:grabbing; }
 
   .frame{
-    flex:0 0 auto;
-    width:184px;
+    flex:0 0 auto; margin:0;   /* <figure> ships with 40px side margins; a film strip has none */
     scroll-snap-align:center;
     background:var(--rebate);
     border-left:1px solid var(--rebate-2);
@@ -133,7 +136,7 @@
   .edge-row{
     display:flex; align-items:center; justify-content:space-between;
     padding:3px 8px 4px;
-    font-size:8px; letter-spacing:0.6px;
+    font-size:8px; letter-spacing:0.6px; white-space:nowrap; overflow:hidden;
     color:var(--amber-deep);
     transition:color 0.4s ease;
   }
@@ -144,7 +147,7 @@
 
   .frame-window{
     position:relative;
-    aspect-ratio:3/4;
+    height:var(--fh); width:calc(var(--fh) * (var(--ar)));
     overflow:hidden;
     background:#000;
   }
@@ -185,7 +188,7 @@
   }
   #lightbox.open{ opacity:1; pointer-events:auto; }
   .lb-card{
-    width:100%; max-width:520px;
+    width:fit-content; max-width:100%;
     transform:translateY(10px) scale(0.98);
     opacity:0;
     transition:transform 0.35s cubic-bezier(.2,.8,.2,1), opacity 0.35s ease;
@@ -194,12 +197,13 @@
 
   .lb-frame{
     background:var(--rebate);
+    width:fit-content; max-width:100%; margin:0 auto;
     padding:0 6px;
   }
   .lb-window{
     position:relative;
-    aspect-ratio:3/4;
-    max-height:62vh;
+    aspect-ratio:var(--ar);
+    width:min(calc(100vw - 60px), 1100px, calc(66vh * (var(--ar))));
     overflow:hidden;
     background:#000;
   }
@@ -219,7 +223,7 @@
   .lb-window.developed .mask{ opacity:0; }
 
   .lb-caption{
-    padding:16px 4px 6px;
+    padding:16px 4px 6px; max-width:520px; margin:0 auto;
     text-align:center;
   }
   .lb-caption .lb-eyebrow{
@@ -245,12 +249,17 @@
   @media(prefers-reduced-motion: reduce){
     .lb-window img, .lb-window .mask, .lb-card, #lightbox{ transition-duration:0.01ms !important; }
   }
+  /* phones: keep the breadcrumb clear of the VA badge */
+  @media(max-width:600px){
+    #top-pill-nav{ max-width:calc(100vw - 92px); white-space:nowrap; }
+    #top-pill-nav .pill-long{ display:none; }
+  }
 </style>
 </head>
 <body>
 
 <nav id="top-pill-nav">
-  <a href="../../">&larr; wander ~ field notes</a>
+  <a href="../../">&larr; wander<span class="pill-long"> ~ field notes</span></a>
   <span class="slash">/</span>
   <a href="../" class="crumb">eUrope</a>
   <span class="slash">/</span>
@@ -311,71 +320,71 @@
    top-level film-strip/ to nested urotrip2026/amsterdam-film/.)
    ============================================================ */
 const FRAMES = [
-  { id:1, img:'img/01-flower-car.jpg', title:'The Flower Car', location:'Museumplein, Amsterdam', note:'A hand-painted homage parked right outside the museum doors.' },
-  { id:2, img:'img/02-through-the-window.jpg', title:'Through the Window', location:'En route, Amsterdam', note:'Shooting the city on the move, mirror and all.' },
-  { id:3, img:'img/03-canal-ring.jpg', title:'Along the Grachtengordel', location:'Canal Ring, Amsterdam', note:'The 17th-century canal belt, houseboats and all, mid-stroll.' },
-  { id:4, img:'img/04-guna-sticker.jpg', title:'Guna', location:'Street corner, Amsterdam', note:'A wheatpaste sticker stack on a lamppost, somewhere between the museums.' },
-  { id:5, img:'img/05-dr-falafel.jpg', title:'Dr. Falafel', location:'Street corner, Amsterdam', note:'Shopfront signage, spotted on the walk over.' },
-  { id:6, img:'img/06-canal-at-dusk.jpg', title:'Along the Canal', location:'Canal Ring, Amsterdam', note:'Petunias in the foreground, boats and bikes lining both sides.' },
-  { id:8, img:'img/08-crane.jpg', title:'Crane', location:'Amsterdam', note:'A tower crane over an unfinished concrete frame.' },
-  { id:9, img:'img/09-sticker-box.jpg', title:'Sticker Box', location:'Street corner, Amsterdam', note:'A utility cabinet gone thick with years of stickers.' },
-  { id:10, img:'img/10-steeple-late.jpg', title:'Steeple', location:'Amsterdam', note:'A church spire over a street lined with parked cars, walking back after dark.' },
-  { id:11, img:'img/11-glow.jpg', title:'Glow', location:'Amsterdam', note:'String lights woven through the trees along a quiet side street.' },
-  { id:13, img:'img/13-replica-at-anchor.jpg', title:'Glass and Steel', location:'Amsterdam harbor', note:'A glass-fronted building catching the grey sky, the letters “am” half-legible across it.' },
-  { id:14, img:'img/14-nemo.jpg', title:'Muziekgebouw', location:'Amsterdam', note:'The concert hall on the IJ, Hannekes Boot\'s floating bar moored just below it.' },
-  { id:16, img:'img/16-gulls.jpg', title:'Gulls', location:'Amsterdam harbor', note:'Lined up on the railing, facing the wind.' },
-  { id:17, img:'img/17-canal-ring-morning.jpg', title:'By the Water', location:'Amsterdam', note:'Sint-Nicolaaskerk across the water, a tour boat waiting for its next group.' },
-  { id:19, img:'img/19-rowers.jpg', title:'Freewilly', location:'Amsterdam', note:'A flower-draped boat and its orange-suited crew, docked for the day.' },
-  { id:20, img:'img/20-stencil.jpg', title:'On the Garage Door', location:'Street corner, Amsterdam', note:'A faded dance-school mural, half worn away.' },
-  { id:21, img:'img/21-alley-cat.jpg', title:'Alley Cat', location:'Amsterdam', note:'Unbothered, mid-stride across the cobbles.' },
-  { id:23, img:'img/23-parked.jpg', title:'Parked', location:'Amsterdam', note:'Handlebar to handlebar at a lock in the canal, a church dome behind them.' },
-  { id:24, img:'img/24-under-the-bridge.jpg', title:'Under the Bridge', location:'Amsterdam', note:'One of the grand old bridges, crowned lampposts and all.' },
-  { id:25, img:'img/25-rain-on-the-glass.jpg', title:'The Bridge Swings', location:'Amsterdam', note:'A lift bridge caught through the tour boat\'s window, a cyclist crossing as the light changes.' },
-  { id:26, img:'img/26-grachtengordel.jpg', title:'Grachtengordel', location:'Amsterdam', note:'The canal running straight and calm between the houseboats.' },
-  { id:27, img:'img/27-spotted.jpg', title:'Spotted', location:'Amsterdam', note:'A curly-coated regular out for a walk, a fresh tag on the block behind it.' },
-  { id:28, img:'img/28-street-performer.jpg', title:'Street Performer', location:'Dam Square, Amsterdam', note:'Setting up a street act in front of Madame Tussauds.' },
-  { id:29, img:'img/29-evening-canal.jpg', title:'Canal Houses', location:'Amsterdam', note:'A row of gabled facades, small boats moored below.' },
-  { id:30, img:'img/30-wet-reflections.jpg', title:'Crossing', location:'Amsterdam', note:'Bike in hand, halfway across the bridge.' },
-  { id:31, img:'img/31-tram.jpg', title:'Tram', location:'Amsterdam', note:'One of the city’s workhorses, caught mid-route.' },
-  { id:32, img:'img/32-sky-over-the-park.jpg', title:'Sky Over the Park', location:'Vondelpark, Amsterdam', note:'A plane cutting through the clouds over the treeline.' },
-  { id:33, img:'img/33-evening-walk.jpg', title:'Evening Walk', location:'Vondelpark, Amsterdam', note:'A last loop of the path before dark.' },
-  { id:35, img:'img/35-feeding-the-ducks.jpg', title:'Feeding the Ducks', location:'Vondelpark, Amsterdam', note:'An outstretched hand, mid-negotiation.' },
-  { id:36, img:'img/36-roses.jpg', title:'Roses', location:'Vondelpark, Amsterdam', note:'Still blooming red this late in the season.' },
-  { id:37, img:'img/37-replica-ship.jpg', title:'A Ship at the Museum Door', location:'Amsterdam harbor', note:'A full-scale replica of an 18th-century VOC ship, moored right outside the maritime museum.' },
-  { id:38, img:'img/38-nemo-crossing.jpg', title:'NEMO', location:'Amsterdam harbor', note:"The science museum's green hull rising over the water, on the walk along the harbor." },
-  { id:39, img:'img/39-harbor-bridge-crossing.jpg', title:'Crossing the Footbridge', location:'Amsterdam harbor', note:'One of the harbor footbridges, railings and all, mid-crossing.' },
-  { id:40, img:'img/40-harbor-houseboats.jpg', title:'Riding Low', location:'Amsterdam harbor', note:'A row of houseboats moored in the harbor.' },
-  { id:41, img:'img/41-night-alley.jpg', title:'After Dark', location:'Amsterdam', note:'Bikes locked along a quiet, lamplit street.' },
-  { id:42, img:'img/42-cozy-corner.jpg', title:'Somewhere to Sit Out the Rain', location:'Amsterdam', note:'A warm corner booth, orange chairs and all.' },
-  { id:43, img:'img/43-bar-cat.jpg', title:"The Bar's Other Regular", location:'Amsterdam', note:'Holding down a stool of its own.' },
-  { id:44, img:'img/44-post-it-wall.jpg', title:'Years of Notes', location:'Amsterdam', note:'A wall gone thick with sticky notes, one square at a time.' },
-  { id:45, img:'img/45-rainy-crossing.jpg', title:'Umbrella Crossing', location:'Amsterdam', note:'Rain on the cobblestones, umbrellas up.' },
-  { id:46, img:'img/46-bike-jam.jpg', title:'Racked Three Deep', location:'Amsterdam', note:'An ordinary Amsterdam street, bikes lined the whole way down.' },
-  { id:48, img:'img/48-heads-together.jpg', title:'Heads Together', location:'Amsterdam', note:'Two people bent over a phone, working something out.' },
-  { id:49, img:'img/49-the-foredeck.jpg', title:'The Foredeck', location:'Amsterdam canal', note:"A houseboat's own little deck, chairs and grill included, under a lift bridge's ironwork." },
-  { id:50, img:'img/50-through-the-raindrops.jpg', title:'Through the Raindrops', location:'Amsterdam canal', note:"A tour boat's window, rain-streaked, a moored boat blurred behind it." },
-  { id:51, img:'img/51-the-old-houseboat.jpg', title:'The Old Houseboat', location:'Amsterdam canal', note:'A weathered houseboat, red window frames and all, moored along the canal.' },
-  { id:52, img:'img/52-crowned-lamppost.jpg', title:'A Monument on the Bridge', location:'Amsterdam canal', note:"A carved stone pillar rising from a bridge's parapet, near Rembrandtplein." },
-  { id:53, img:'img/53-triple-arch.jpg', title:'Triple Arch', location:'Amsterdam canal', note:'Three stone arches in a row, a clearance sign counting the boats through.' },
-  { id:54, img:'img/54-big-sky.jpg', title:'Big Sky', location:'Amsterdam canal', note:'A canal view running straight into a wall of cloud, the wake still fanning out behind the boat.' },
-  { id:55, img:'img/55-the-old-queen.jpg', title:'The Old Queen', location:'Amsterdam canal', note:"A tour boat easing under a bridge, its name lettered twice across the stern." },
-  { id:57, img:'img/57-down-the-street.jpg', title:'Down the Street', location:'Amsterdam', note:'Shopfronts and a red coat, cutting through the crowd.' },
-  { id:58, img:'img/58-uphill.jpg', title:'Uphill', location:'Amsterdam', note:'A street lamp swinging over the road, clouds breaking up behind it.' },
-  { id:59, img:'img/59-wooded-path.jpg', title:'Into the Trees', location:'Vondelpark, Amsterdam', note:'A wooded path, cutting through the park.' },
-  { id:61, img:'img/61-park-fountain.jpg', title:'Fountain', location:'Vondelpark, Amsterdam', note:'A quiet pond, a fountain going in the distance.' },
-  { id:62, img:'img/62-the-parakeet.jpg', title:'The Parakeet', location:'Vondelpark, Amsterdam', note:"One of Amsterdam's wild rose-ringed parakeets, working on a rosehip." },
-  { id:63, img:'img/63-self-portrait-sort-of.jpg', title:'Self Portrait, Sort Of', location:'Street corner, Amsterdam', note:'Headphones on, caught mid-glance at a crosswalk.' },
-  { id:65, img:'img/65-centraal.jpg', title:'Centraal', location:'Amsterdam Centraal', note:'Striped bollards and a bike, waiting on the light.' },
-  { id:66, img:'img/66-houseboats-in-a-row.jpg', title:'Houseboats in a Row', location:'Canal Ring, Amsterdam', note:'A pride flag among the geraniums, gabled rooftops behind.' },
-  { id:68, img:'img/68-skyline-from-the-water.jpg', title:'Skyline from the Water', location:'Amsterdam harbor', note:"Sint-Nicolaaskerk's domes across the IJ." },
-  { id:69, img:'img/69-a-break-in-the-clouds.jpg', title:'A Break in the Clouds', location:'Canal Ring, Amsterdam', note:'One of the rare blue-sky stretches, gabled houses lining the water.' },
-  { id:70, img:'img/70-wake.jpg', title:'Wake', location:'Amsterdam canal', note:'A boat cutting through, the water still catching up.' },
-  { id:71, img:'img/71-racked-along-the-water.jpg', title:'Racked Along the Water', location:'Amsterdam canal', note:"Bikes three deep along the canal wall, a houseboat named Scout moored behind." },
-  { id:72, img:'img/72-painted-wall.jpg', title:'Painted Wall', location:'Street corner, Amsterdam', note:'A portrait mural running several stories up a building.' },
-  { id:73, img:'img/73-park-bench.jpg', title:'Park Bench', location:'Vondelpark, Amsterdam', note:'An empty bench, the path curving away from it.' },
-  { id:74, img:'img/74-quiet-water.jpg', title:'Quiet Water', location:'Vondelpark, Amsterdam', note:'A slow stream cutting through the park, trees doubled in the reflection.' },
-  { id:75, img:'img/75-egyptian-goose.jpg', title:'Egyptian Goose', location:'Vondelpark, Amsterdam', note:"One of the park's resident geese, working through the grass." },
-  { id:77, img:'img/77-among-the-roses.jpg', title:'Among the Roses', location:'Vondelpark, Amsterdam', note:'A path cutting straight through the rose beds.' },
+  { id:1, img:'img/01-flower-car.jpg', ratio:'720/1280', title:'The Flower Car', location:'Museumplein, Amsterdam', note:'A hand-painted homage parked right outside the museum doors.' },
+  { id:2, img:'img/02-through-the-window.jpg', ratio:'1280/720', title:'Through the Window', location:'En route, Amsterdam', note:'Shooting the city on the move, mirror and all.' },
+  { id:3, img:'img/03-canal-ring.jpg', ratio:'1280/720', title:'Along the Grachtengordel', location:'Canal Ring, Amsterdam', note:'The 17th-century canal belt, houseboats and all, mid-stroll.' },
+  { id:4, img:'img/04-guna-sticker.jpg', ratio:'964/1280', title:'Guna', location:'Street corner, Amsterdam', note:'A wheatpaste sticker stack on a lamppost, somewhere between the museums.' },
+  { id:5, img:'img/05-dr-falafel.jpg', ratio:'964/1280', title:'Dr. Falafel', location:'Street corner, Amsterdam', note:'Shopfront signage, spotted on the walk over.' },
+  { id:6, img:'img/06-canal-at-dusk.jpg', ratio:'1400/787', title:'Along the Canal', location:'Canal Ring, Amsterdam', note:'Petunias in the foreground, boats and bikes lining both sides.' },
+  { id:8, img:'img/08-crane.jpg', ratio:'1400/787', title:'Crane', location:'Amsterdam', note:'A tower crane over an unfinished concrete frame.' },
+  { id:9, img:'img/09-sticker-box.jpg', ratio:'1400/787', title:'Sticker Box', location:'Street corner, Amsterdam', note:'A utility cabinet gone thick with years of stickers.' },
+  { id:10, img:'img/10-steeple-late.jpg', ratio:'787/1400', title:'Steeple', location:'Amsterdam', note:'A church spire over a street lined with parked cars, walking back after dark.' },
+  { id:11, img:'img/11-glow.jpg', ratio:'787/1400', title:'Glow', location:'Amsterdam', note:'String lights woven through the trees along a quiet side street.' },
+  { id:13, img:'img/13-replica-at-anchor.jpg', ratio:'787/1400', title:'Glass and Steel', location:'Amsterdam harbor', note:'A glass-fronted building catching the grey sky, the letters “am” half-legible across it.' },
+  { id:14, img:'img/14-nemo.jpg', ratio:'1400/787', title:'Muziekgebouw', location:'Amsterdam', note:'The concert hall on the IJ, Hannekes Boot\'s floating bar moored just below it.' },
+  { id:16, img:'img/16-gulls.jpg', ratio:'1400/787', title:'Gulls', location:'Amsterdam harbor', note:'Lined up on the railing, facing the wind.' },
+  { id:17, img:'img/17-canal-ring-morning.jpg', ratio:'1400/787', title:'By the Water', location:'Amsterdam', note:'Sint-Nicolaaskerk across the water, a tour boat waiting for its next group.' },
+  { id:19, img:'img/19-rowers.jpg', ratio:'1400/787', title:'Freewilly', location:'Amsterdam', note:'A flower-draped boat and its orange-suited crew, docked for the day.' },
+  { id:20, img:'img/20-stencil.jpg', ratio:'787/1400', title:'On the Garage Door', location:'Street corner, Amsterdam', note:'A faded dance-school mural, half worn away.' },
+  { id:21, img:'img/21-alley-cat.jpg', ratio:'1400/787', title:'Alley Cat', location:'Amsterdam', note:'Unbothered, mid-stride across the cobbles.' },
+  { id:23, img:'img/23-parked.jpg', ratio:'787/1400', title:'Parked', location:'Amsterdam', note:'Handlebar to handlebar at a lock in the canal, a church dome behind them.' },
+  { id:24, img:'img/24-under-the-bridge.jpg', ratio:'1400/787', title:'Under the Bridge', location:'Amsterdam', note:'One of the grand old bridges, crowned lampposts and all.' },
+  { id:25, img:'img/25-rain-on-the-glass.jpg', ratio:'1400/787', title:'The Bridge Swings', location:'Amsterdam', note:'A lift bridge caught through the tour boat\'s window, a cyclist crossing as the light changes.' },
+  { id:26, img:'img/26-grachtengordel.jpg', ratio:'1400/787', title:'Grachtengordel', location:'Amsterdam', note:'The canal running straight and calm between the houseboats.' },
+  { id:27, img:'img/27-spotted.jpg', ratio:'1400/787', title:'Spotted', location:'Amsterdam', note:'A curly-coated regular out for a walk, a fresh tag on the block behind it.' },
+  { id:28, img:'img/28-street-performer.jpg', ratio:'1400/787', title:'Street Performer', location:'Dam Square, Amsterdam', note:'Setting up a street act in front of Madame Tussauds.' },
+  { id:29, img:'img/29-evening-canal.jpg', ratio:'1400/787', title:'Canal Houses', location:'Amsterdam', note:'A row of gabled facades, small boats moored below.' },
+  { id:30, img:'img/30-wet-reflections.jpg', ratio:'1400/787', title:'Crossing', location:'Amsterdam', note:'Bike in hand, halfway across the bridge.' },
+  { id:31, img:'img/31-tram.jpg', ratio:'787/1400', title:'Tram', location:'Amsterdam', note:'One of the city’s workhorses, caught mid-route.' },
+  { id:32, img:'img/32-sky-over-the-park.jpg', ratio:'1400/787', title:'Sky Over the Park', location:'Vondelpark, Amsterdam', note:'A plane cutting through the clouds over the treeline.' },
+  { id:33, img:'img/33-evening-walk.jpg', ratio:'787/1400', title:'Evening Walk', location:'Vondelpark, Amsterdam', note:'A last loop of the path before dark.' },
+  { id:35, img:'img/35-feeding-the-ducks.jpg', ratio:'787/1400', title:'Feeding the Ducks', location:'Vondelpark, Amsterdam', note:'An outstretched hand, mid-negotiation.' },
+  { id:36, img:'img/36-roses.jpg', ratio:'787/1400', title:'Roses', location:'Vondelpark, Amsterdam', note:'Still blooming red this late in the season.' },
+  { id:37, img:'img/37-replica-ship.jpg', ratio:'1280/720', title:'A Ship at the Museum Door', location:'Amsterdam harbor', note:'A full-scale replica of an 18th-century VOC ship, moored right outside the maritime museum.' },
+  { id:38, img:'img/38-nemo-crossing.jpg', ratio:'1280/720', title:'NEMO', location:'Amsterdam harbor', note:"The science museum's green hull rising over the water, on the walk along the harbor." },
+  { id:39, img:'img/39-harbor-bridge-crossing.jpg', ratio:'1280/720', title:'Crossing the Footbridge', location:'Amsterdam harbor', note:'One of the harbor footbridges, railings and all, mid-crossing.' },
+  { id:40, img:'img/40-harbor-houseboats.jpg', ratio:'1280/720', title:'Riding Low', location:'Amsterdam harbor', note:'A row of houseboats moored in the harbor.' },
+  { id:41, img:'img/41-night-alley.jpg', ratio:'1280/720', title:'After Dark', location:'Amsterdam', note:'Bikes locked along a quiet, lamplit street.' },
+  { id:42, img:'img/42-cozy-corner.jpg', ratio:'1280/720', title:'Somewhere to Sit Out the Rain', location:'Amsterdam', note:'A warm corner booth, orange chairs and all.' },
+  { id:43, img:'img/43-bar-cat.jpg', ratio:'1280/720', title:"The Bar's Other Regular", location:'Amsterdam', note:'Holding down a stool of its own.' },
+  { id:44, img:'img/44-post-it-wall.jpg', ratio:'1280/720', title:'Years of Notes', location:'Amsterdam', note:'A wall gone thick with sticky notes, one square at a time.' },
+  { id:45, img:'img/45-rainy-crossing.jpg', ratio:'1280/720', title:'Umbrella Crossing', location:'Amsterdam', note:'Rain on the cobblestones, umbrellas up.' },
+  { id:46, img:'img/46-bike-jam.jpg', ratio:'1280/720', title:'Racked Three Deep', location:'Amsterdam', note:'An ordinary Amsterdam street, bikes lined the whole way down.' },
+  { id:48, img:'img/48-heads-together.jpg', ratio:'1280/720', title:'Heads Together', location:'Amsterdam', note:'Two people bent over a phone, working something out.' },
+  { id:49, img:'img/49-the-foredeck.jpg', ratio:'1280/720', title:'The Foredeck', location:'Amsterdam canal', note:"A houseboat's own little deck, chairs and grill included, under a lift bridge's ironwork." },
+  { id:50, img:'img/50-through-the-raindrops.jpg', ratio:'1280/720', title:'Through the Raindrops', location:'Amsterdam canal', note:"A tour boat's window, rain-streaked, a moored boat blurred behind it." },
+  { id:51, img:'img/51-the-old-houseboat.jpg', ratio:'1280/720', title:'The Old Houseboat', location:'Amsterdam canal', note:'A weathered houseboat, red window frames and all, moored along the canal.' },
+  { id:52, img:'img/52-crowned-lamppost.jpg', ratio:'1280/720', title:'A Monument on the Bridge', location:'Amsterdam canal', note:"A carved stone pillar rising from a bridge's parapet, near Rembrandtplein." },
+  { id:53, img:'img/53-triple-arch.jpg', ratio:'1280/720', title:'Triple Arch', location:'Amsterdam canal', note:'Three stone arches in a row, a clearance sign counting the boats through.' },
+  { id:54, img:'img/54-big-sky.jpg', ratio:'720/1280', title:'Big Sky', location:'Amsterdam canal', note:'A canal view running straight into a wall of cloud, the wake still fanning out behind the boat.' },
+  { id:55, img:'img/55-the-old-queen.jpg', ratio:'1280/720', title:'The Old Queen', location:'Amsterdam canal', note:"A tour boat easing under a bridge, its name lettered twice across the stern." },
+  { id:57, img:'img/57-down-the-street.jpg', ratio:'1280/720', title:'Down the Street', location:'Amsterdam', note:'Shopfronts and a red coat, cutting through the crowd.' },
+  { id:58, img:'img/58-uphill.jpg', ratio:'720/1280', title:'Uphill', location:'Amsterdam', note:'A street lamp swinging over the road, clouds breaking up behind it.' },
+  { id:59, img:'img/59-wooded-path.jpg', ratio:'1280/720', title:'Into the Trees', location:'Vondelpark, Amsterdam', note:'A wooded path, cutting through the park.' },
+  { id:61, img:'img/61-park-fountain.jpg', ratio:'1280/720', title:'Fountain', location:'Vondelpark, Amsterdam', note:'A quiet pond, a fountain going in the distance.' },
+  { id:62, img:'img/62-the-parakeet.jpg', ratio:'1280/720', title:'The Parakeet', location:'Vondelpark, Amsterdam', note:"One of Amsterdam's wild rose-ringed parakeets, working on a rosehip." },
+  { id:63, img:'img/63-self-portrait-sort-of.jpg', ratio:'1280/720', title:'Self Portrait, Sort Of', location:'Street corner, Amsterdam', note:'Headphones on, caught mid-glance at a crosswalk.' },
+  { id:65, img:'img/65-centraal.jpg', ratio:'1280/720', title:'Centraal', location:'Amsterdam Centraal', note:'Striped bollards and a bike, waiting on the light.' },
+  { id:66, img:'img/66-houseboats-in-a-row.jpg', ratio:'1280/720', title:'Houseboats in a Row', location:'Canal Ring, Amsterdam', note:'A pride flag among the geraniums, gabled rooftops behind.' },
+  { id:68, img:'img/68-skyline-from-the-water.jpg', ratio:'1280/720', title:'Skyline from the Water', location:'Amsterdam harbor', note:"Sint-Nicolaaskerk's domes across the IJ." },
+  { id:69, img:'img/69-a-break-in-the-clouds.jpg', ratio:'1280/720', title:'A Break in the Clouds', location:'Canal Ring, Amsterdam', note:'One of the rare blue-sky stretches, gabled houses lining the water.' },
+  { id:70, img:'img/70-wake.jpg', ratio:'1280/720', title:'Wake', location:'Amsterdam canal', note:'A boat cutting through, the water still catching up.' },
+  { id:71, img:'img/71-racked-along-the-water.jpg', ratio:'1280/720', title:'Racked Along the Water', location:'Amsterdam canal', note:"Bikes three deep along the canal wall, a houseboat named Scout moored behind." },
+  { id:72, img:'img/72-painted-wall.jpg', ratio:'720/1280', title:'Painted Wall', location:'Street corner, Amsterdam', note:'A portrait mural running several stories up a building.' },
+  { id:73, img:'img/73-park-bench.jpg', ratio:'1280/720', title:'Park Bench', location:'Vondelpark, Amsterdam', note:'An empty bench, the path curving away from it.' },
+  { id:74, img:'img/74-quiet-water.jpg', ratio:'1280/720', title:'Quiet Water', location:'Vondelpark, Amsterdam', note:'A slow stream cutting through the park, trees doubled in the reflection.' },
+  { id:75, img:'img/75-egyptian-goose.jpg', ratio:'1280/720', title:'Egyptian Goose', location:'Vondelpark, Amsterdam', note:"One of the park's resident geese, working through the grass." },
+  { id:77, img:'img/77-among-the-roses.jpg', ratio:'1280/720', title:'Among the Roses', location:'Vondelpark, Amsterdam', note:'A path cutting straight through the rose beds.' },
 ];
 
 /* ============================================================
@@ -389,11 +398,12 @@ FRAMES.forEach(f => {
   el.dataset.id = f.id;
   el.tabIndex = 0;
   el.setAttribute('role','button');
-  el.setAttribute('aria-label', `Develop frame ${num}`);
+  el.setAttribute('aria-label', `Develop frame ${num}: ${f.title}`);
+  el.style.setProperty('--ar', f.ratio);
   el.innerHTML = `
     <div class="sprockets"></div>
     <div class="edge-row"><span>LUCIDIT&Eacute; 6400</span><span class="num">${num}<span class="dot"> &middot;</span></span></div>
-    <div class="frame-window"><img src="${f.img}" alt=""></div>
+    <div class="frame-window"><img src="${f.img}" alt="" loading="lazy" decoding="async" draggable="false"></div>
     <div class="sprockets"></div>
   `;
   stripEl.appendChild(el);
@@ -417,6 +427,8 @@ function openFrame(id){
   currentFrameId = id;
   const num = String(f.id).padStart(2,'0');
   lbImg.src = f.img;
+  lbImg.alt = `${f.title}. ${f.note}`;
+  lbWindow.style.setProperty('--ar', f.ratio);
   lbEyebrow.textContent = `Frame ${num} · ${f.location || ''}`;
   lbTitle.textContent = f.title || 'Untitled';
   lbNote.textContent = f.note;
@@ -441,7 +453,36 @@ function openAdjacentFrame(step){
   openFrame(next.id);
 }
 
+/* Mouse: drag the strip, or roll the wheel over it. Touch already scrolls
+   natively. A drag of more than a few pixels never counts as a tap. */
+let dragX = null, dragFrom = 0, dragged = false;
+stripEl.addEventListener('pointerdown', e => {
+  dragged = false;
+  if(e.pointerType !== 'mouse' || e.button !== 0) return;
+  dragX = e.clientX; dragFrom = stripEl.scrollLeft;
+});
+window.addEventListener('pointermove', e => {
+  if(dragX === null) return;
+  const dx = e.clientX - dragX;
+  if(!dragged && Math.abs(dx) < 5) return;
+  dragged = true;
+  stripEl.classList.add('dragging');
+  stripEl.scrollLeft = dragFrom - dx;
+});
+function endDrag(){ dragX = null; stripEl.classList.remove('dragging'); }
+window.addEventListener('pointerup', endDrag);
+window.addEventListener('pointercancel', endDrag);
+stripEl.addEventListener('wheel', e => {
+  if(Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+  const max = stripEl.scrollWidth - stripEl.clientWidth;
+  const next = stripEl.scrollLeft + e.deltaY;
+  if((e.deltaY < 0 && stripEl.scrollLeft <= 0) || (e.deltaY > 0 && stripEl.scrollLeft >= max - 1)) return;
+  e.preventDefault();
+  stripEl.scrollTo({left:next, behavior:'instant'});
+}, {passive:false});
+
 stripEl.addEventListener('click', e => {
+  if(dragged) return;
   const frame = e.target.closest('.frame');
   if(!frame) return;
   openFrame(+frame.dataset.id);

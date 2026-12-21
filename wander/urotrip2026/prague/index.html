@@ -200,12 +200,17 @@
   @media(prefers-reduced-motion:reduce){
     .panel-photo img{ transition:none; }
   }
+  /* phones: keep the breadcrumb clear of the VA badge */
+  @media(max-width:600px){
+    #top-pill-nav{ max-width:calc(100vw - 92px); white-space:nowrap; }
+    #top-pill-nav .pill-long{ display:none; }
+  }
 </style>
 </head>
 <body>
 
 <nav id="top-pill-nav">
-  <a href="../../" class="pill-main">&larr; wander ~ field notes</a>
+  <a href="../../" class="pill-main">&larr; wander<span class="pill-long"> ~ field notes</span></a>
   <span class="pill-slash">/</span>
   <a href="../" class="pill-crumb">eUrope</a>
   <span class="pill-slash">/</span>

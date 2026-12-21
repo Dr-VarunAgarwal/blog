@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin · Wander</title>
 <meta name="description" content="A contact sheet from Berlin — every frame from the roll, not just the ones that made the cut.">
 <meta name="theme-color" content="#170808">
@@ -308,12 +308,17 @@
   #lightbox.open{ opacity:1; pointer-events:auto; }
   #lightbox img{ max-width:92vw; max-height:92vh; object-fit:contain; }
   #lightbox .lb-close{ position:absolute; top:20px; right:24px; background:none; border:none; color:var(--paper-dim); font-size:26px; cursor:pointer; }
+  /* phones: keep the breadcrumb clear of the VA badge */
+  @media(max-width:600px){
+    #top-pill-nav{ max-width:calc(100vw - 92px); white-space:nowrap; }
+    #top-pill-nav .pill-long{ display:none; }
+  }
 </style>
 </head>
 <body>
 
 <nav id="top-pill-nav">
-  <a href="../../" class="pill-main">&larr; wander ~ field notes</a>
+  <a href="../../" class="pill-main">&larr; wander<span class="pill-long"> ~ field notes</span></a>
   <span class="pill-slash">/</span>
   <a href="../" class="pill-crumb">eUrope</a>
   <span class="pill-slash">/</span>
@@ -478,7 +483,7 @@ function buildFrameEl(f, ri, fi){
   frameEl.dataset.seed = seed;
   frameEl.innerHTML = `
     <div class="frame-photo-wrap">
-      <img class="frame-photo" src="${f.img || placeholderArt(seed)}" alt="">
+      <img class="frame-photo" loading="lazy" decoding="async" src="${f.img || placeholderArt(seed)}" alt="">
       ${f.hero ? `<span class="hero-corner tl"></span><span class="hero-corner tr"></span><span class="hero-corner bl"></span><span class="hero-corner br"></span>` : ''}
     </div>
     <div class="frame-edge">${f.no}</div>

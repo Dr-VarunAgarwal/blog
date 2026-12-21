@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>MANCHESTER — Field Notes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANCHESTER — Wander</title>
 <meta name="description" content="The 2018 Bee in the City sculpture trail through the city centre, plus Northern Quarter murals, shutter art and Outhouse MCR's painted utility boxes — two days in Manchester, August 2018.">
 <meta name="theme-color" content="#150E24">
 <meta property="og:type" content="website">
@@ -90,7 +90,7 @@
   .eyebrow a{color:var(--electric); text-decoration:none; border-bottom:1px dotted var(--electric);}
   h1{
     font-family:'Archivo Black', 'Space Grotesk', sans-serif; font-weight:400;
-    font-size:clamp(44px, 15vw, 96px);
+    font-size:clamp(34px, 11vw, 96px);
     letter-spacing:0.01em;
     margin:6px 0 10px;
     line-height:0.94;
@@ -186,9 +186,10 @@
   }
   .thumb.has-photo{
     display:block;
-    background-size:cover;
-    background-position:center;
-    background-repeat:no-repeat;
+  }
+  .thumb.has-photo img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
+    pointer-events:none; -webkit-user-drag:none;
   }
   .thumb .glyph{font-size:36px; opacity:0.8;}
   .thumb .ph-note{
@@ -261,6 +262,12 @@
     width:40px; height:5px; background:var(--acid); border-radius:4px; margin:0 auto 16px;
   }
   .drawer .thumb{margin-bottom:16px; border-radius:8px; border:2px solid var(--hard);}
+  /* the opened photo always fits on screen, whatever its shape */
+  .drawer .thumb.has-photo{ width:min(100%, calc(56vh * (var(--ar, 1)))); margin:0 auto 16px; }
+  @media(min-width:860px){
+    .drawer{ max-width:820px; margin:0 auto; border-radius:14px 14px 0 0; }
+  }
+  .card:focus-visible, .chip:focus-visible, .drawer-close:focus-visible{ outline:2px solid currentColor; outline-offset:4px; }
   .drawer-close{
     position:absolute; top:14px; right:14px;
     background:var(--hot); border:2px solid var(--hard); color:var(--hard);
@@ -272,7 +279,7 @@
   .d-title{font-family:'Archivo Black','Space Grotesk',sans-serif; font-weight:400; text-transform:uppercase; font-size:26px; margin:8px 0 2px; line-height:1.05; color:var(--acid);}
   .d-artist{color:var(--electric); font-size:12px; margin-bottom:12px;}
   .d-notes{font-size:13.5px; line-height:1.65; color:var(--paper); white-space:pre-line;}
-  .d-notes.notes-empty{color:var(--paper-dim); font-style:italic;}
+  .d-notes:empty{display:none;}
   .d-tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:16px;}
 
   footer{
@@ -312,9 +319,9 @@
 </footer>
 
 <div class="scrim" id="scrim"></div>
-<div class="drawer" id="drawer">
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Photo details">
   <div class="drawer-handle"></div>
-  <button class="drawer-close" id="drawerClose">✕</button>
+  <button class="drawer-close" id="drawerClose" aria-label="Close">✕</button>
   <div class="thumb" id="dThumb"><span class="glyph" id="dGlyph"></span></div>
   <div class="d-loc" id="dLoc"></div>
   <div class="d-title" id="dTitle"></div>
@@ -332,7 +339,7 @@
    category  — one of the CATEGORIES below
    artist    — credited artist/creator, or null if unsigned/unknown
    location  — plain text
-   notes     — YOUR words only. Leave "" and it'll show a placeholder
+   notes     — YOUR words only. Leave "" and nothing shows
                until you write something. Claude never edits this.
    altText   — optional, Claude's description of the piece. Used as
                the image's accessible name (aria-label) for screen
@@ -413,9 +420,11 @@ function thumbHTML(item, opts){
   opts = opts || {};
   const g = GLYPHS[item.category] || '📍';
   if(item.img){
-    const ratioStyle = item.ratio ? `aspect-ratio:${item.ratio};` : '';
+    const label = (item.altText || item.title || item.category || 'photo').replace(/"/g,'&quot;');
+    const ratioStyle = item.ratio && !opts.crop ? ` style="--ar:${item.ratio};aspect-ratio:${item.ratio};"` : '';
     return `
-      <div class="thumb has-photo" style="${ratioStyle}background-image:url('${item.img}');" role="img" aria-label="${(item.altText || item.title || item.category || 'photo').replace(/"/g,'&quot;')}">
+      <div class="thumb has-photo"${ratioStyle}>
+        <img src="${item.img}" alt="${label}" loading="${opts.eager ? 'eager' : 'lazy'}" decoding="async" draggable="false">
         ${item.type==='video' ? '<div class="video-badge">▶ VIDEO</div>' : ''}
         <span class="wm-mark">${MONOGRAM_TEXT}</span>
       </div>
@@ -425,7 +434,6 @@ function thumbHTML(item, opts){
     <div class="thumb">
       ${item.type==='video' ? '<div class="video-badge">▶ VIDEO</div>' : ''}
       <span class="glyph" style="font-size:${opts.size||36}px">${g}</span>
-      <div class="ph-note">placeholder — add photo url</div>
     </div>
   `;
 }
@@ -448,7 +456,7 @@ function renderWall(){
   wall.innerHTML = items.map(item => {
     const frameStyle = item.colorFrame ? ` style="--frame-color:rgb(${item.colorFrame})"` : '';
     return `
-    <div class="card" data-id="${item.id}">
+    <div class="card" data-id="${item.id}" role="button" tabindex="0">
       <div class="frame"${frameStyle} ${item.colorFrame ? `data-color-frame="1" data-img="${item.img}"` : ''}>
         <div style="position:relative;">
           ${thumbHTML(item)}
@@ -470,11 +478,10 @@ function renderWall(){
     el.onclick = () => openDrawer(parseInt(el.dataset.id));
   });
 
-  applyColorFrames();
 
   requestAnimationFrame(()=>{
     const obs = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target);} });
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); applyColorFrames(e.target); obs.unobserve(e.target);} });
     }, {threshold:0.15});
     wall.querySelectorAll('.card').forEach(c=>obs.observe(c));
   });
@@ -550,8 +557,8 @@ function extractVividColor(url, callback){
   img.src = url;
 }
 
-function applyColorFrames(){
-  document.querySelectorAll('[data-color-frame="1"]').forEach(frameEl => {
+function applyColorFrames(root){
+  root.querySelectorAll('[data-color-frame="1"]').forEach(frameEl => {
     const url = frameEl.dataset.img;
     if(!url || frameEl.dataset.colorApplied) return;
     frameEl.dataset.colorApplied = '1';
@@ -566,7 +573,7 @@ function openDrawer(id){
   if(!item) return;
 
   const dThumb = document.getElementById('dThumb');
-  dThumb.innerHTML = thumbHTML(item, {size:44});
+  dThumb.innerHTML = thumbHTML(item, {size:44, eager:true});
 
   document.getElementById('dLoc').innerHTML = `<span>📍 ${item.location}</span>${item.date ? `<span class="date">${formatDate(item.date)}</span>` : ''}`;
   document.getElementById('dTitle').textContent = item.title || '';
@@ -583,10 +590,9 @@ function openDrawer(id){
   const notesEl = document.getElementById('dNotes');
   if(item.notes && item.notes.trim()){
     notesEl.textContent = item.notes;
-    notesEl.classList.remove('notes-empty');
+    
   } else {
-    notesEl.textContent = '— add your notes —';
-    notesEl.classList.add('notes-empty');
+    notesEl.textContent = '';
   }
 
 
@@ -597,15 +603,39 @@ function openDrawer(id){
 
   document.getElementById('scrim').classList.add('open');
   document.getElementById('drawer').classList.add('open');
+  drawerFocus(true);
 }
 
 function closeDrawer(){
   document.getElementById('scrim').classList.remove('open');
   document.getElementById('drawer').classList.remove('open');
+  drawerFocus(false);
 }
 
 document.getElementById('scrim').onclick = closeDrawer;
 document.getElementById('drawerClose').onclick = closeDrawer;
+
+/* Keyboard: Enter/Space opens a card, Escape closes, focus goes back where it was. */
+let drawerReturn = null;
+function drawerFocus(open){
+  const d = document.getElementById('drawer');
+  if(open){
+    if(d.inert) drawerReturn = document.activeElement;
+    d.inert = false;
+    d.scrollTop = 0;
+    document.getElementById('drawerClose').focus({preventScroll:true});
+  } else {
+    d.inert = true;
+    if(drawerReturn && drawerReturn.isConnected) drawerReturn.focus({preventScroll:true});
+    drawerReturn = null;
+  }
+}
+document.getElementById('drawer').inert = true;
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape' && !document.getElementById('drawer').inert) closeDrawer();
+  if((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')){ e.preventDefault(); e.target.click(); }
+});
+
 
 renderFilters();
 renderWall();

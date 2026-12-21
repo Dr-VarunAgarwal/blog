@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wander</title>
 <meta name="description" content="Stories and photos of long walks, wrong turns, and everyday discoveries.">
 <meta name="theme-color" content="#B9CBF3">
@@ -810,7 +810,7 @@ const PLACES = [
     ]},
   {name:'Khajuraho', slug:'khajuraho', status:'live', kind:'album', accent:'#9b683b', cover:'khajuraho/img/11-dusk-two-temples-pink-sky.jpg', blurb:'Sandstone temple towers, carved friezes and dusk skies over two days in Madhya Pradesh.', count:'26 pieces', region:'MP 🇮🇳'},
   {name:'Concerts', slug:'concerts', status:'live', kind:'album', accent:'#2a516f', cover:'concerts/img/green-day.jpg', blurb:'Every gig I\'ve stood in a crowd for — artist by artist.', count:'16 shows', region:''},
-  {name:'Udupi', slug:'udupi', status:'live', kind:'album', accent:'#6f422a', cover:'udupi/img/05-sunset-lake.jpg', blurb:'Quiet lakes and backroads around Udupi, Karnataka — plus a night of Bhoota Kola in Manipal.', count:'15 pieces', region:'Karnataka 🇮🇳'},
+  {name:'Udupi', slug:'udupi', status:'live', kind:'album', accent:'#6f422a', cover:'udupi/img/05-sunset-lake.jpg', blurb:'Quiet lakes and backroads around Udupi, Karnataka — plus a night of Bhoota Kola in Manipal.', count:'23 pieces', region:'Karnataka 🇮🇳'},
   {name:'Glasgow', slug:'glasgow', status:'live', kind:'album', accent:'#335ca3', cover:'glasgow/img/17-red-haired-woman-mural.jpg', blurb:'The Necropolis at golden hour, Kelvingrove\'s taxidermy halls and pipe organ, the mural trail and a West End market.', count:'27 pieces', region:'🏴󠁧󠁢󠁳󠁣󠁴󠁿'},
   {name:'Manchester', slug:'manchester', status:'live', kind:'album', accent:'#af9627', cover:'manchester/img/02-harlequin-bee.jpg', blurb:'A hundred-strong Bee in the City sculpture trail through the centre, then Northern Quarter murals, shutter art and Outhouse MCR\'s painted utility boxes.', count:'29 pieces', region:'England 🇬🇧'},
   {name:'Kanatal', slug:'kanatal', status:'live', kind:'album', accent:'#9b553b', cover:'kanatal/img/17-golden-hour-ridge.jpg', blurb:'A day climbing into the Garhwal Himalaya — ridgeline viewpoints, a terraced valley village, smoke haze from a hillside fire, and an evening into dawn at a homestay above the treeline.', count:'19 pieces', region:'Uttarakhand 🇮🇳'},
@@ -1003,7 +1003,7 @@ function coverHTML(p, opts){
   opts = opts || {};
   return `
     <div class="cover">
-      <img class="thumb" src="${p.cover}" alt="">
+      <img class="thumb" src="${p.cover}" alt="" loading="lazy" decoding="async">
       ${opts.pill ? `<span class="kind-pill">${opts.pill}</span>` : ''}
       <span class="cover-label">${p.name}</span>
       ${p.region ? `<span class="cover-region">${p.region}</span>` : ''}
@@ -1027,7 +1027,7 @@ function expandableCardHTML(p){
           <a class="euro-section-card ${s.color}" href="${s.href}">
             <div class="euro-section-cover">
               <span class="euro-section-tag">${s.tag}</span>
-              <img src="${s.cover}" alt="">
+              <img src="${s.cover}" alt="" loading="lazy" decoding="async">
               <span class="euro-section-label">${s.label}</span>
             </div>
             <div class="euro-section-body">

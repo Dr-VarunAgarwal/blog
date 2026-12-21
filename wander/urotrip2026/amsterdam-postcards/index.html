@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>eUrotrip</title>
+<title>Postcards · eUrope · Wander</title>
 <meta name="description" content="A postcard-and-stamp drag canvas of the artwork itself — paintings from the Van Gogh Museum and the Rijksmuseum, Amsterdam.">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:type" content="website">
@@ -288,15 +288,14 @@
   .postcard {
     position:absolute;
     width:340px;
-    height:250px;
     cursor:pointer;
     z-index:1;
     filter: drop-shadow(0 12px 24px rgba(0,0,0,0.4));
     transition: z-index 0s, filter 0.3s ease;
   }
+  .postcard:focus-visible { outline:2px solid #e57c68; outline-offset:6px; z-index:20; }
   .postcard-lift {
-    position:absolute;
-    inset:0;
+    position:relative;
     background: #f4f1ea;
     border-radius: 2px;
     padding: 14px;
@@ -327,6 +326,7 @@
     padding-top: 10px;
   }
   .pc-title {
+    font-family:'Georgia', serif;
     font-size: 18px;
     font-weight: 700;
     color: #1a1a1a;
@@ -352,8 +352,8 @@
      they never collide with the full-size .stamp-* rules above */
   .pc-stamp-wrapper {
     position:absolute;
-    top: 6px;
-    right: 6px;
+    top: -9px;
+    right: -11px;
     transform: scale(0.35) rotate(4deg);
     transform-origin: top right;
     pointer-events: none;
@@ -399,13 +399,13 @@
   }
 
   .sb-postcard-wrap {
-    padding:80px 40px 30px;
+    padding:80px 24px 30px;
     display:flex;
     justify-content:center;
   }
   .sb-postcard-wrap .postcard {
     position:relative; left:0; top:0;
-    transform: scale(0.9);
+    max-width:100%;
     cursor: default;
     filter: drop-shadow(0 15px 30px rgba(0,0,0,0.5));
   }
@@ -482,15 +482,21 @@
   .sb-meta-label {
     font-size:10.5px; letter-spacing:1px; text-transform:uppercase;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    color:#666; margin-bottom:4px;
+    color:#949494; margin-bottom:4px;
   }
   .sb-meta-value { font-size:14px; color:#f0f0f0; }
 
+  @media(max-width:600px){ #hint{ font-size:9.5px !important; letter-spacing:0.8px !important; } }
   #hint {
     position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
-    color:#555; font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
+    color:#b9b4a8; background:rgba(10,10,10,0.82); padding:6px 14px; border-radius:99px; white-space:nowrap; font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
     font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     pointer-events:none; z-index:5; transition:opacity .6s ease;
+  }
+  /* phones: keep the breadcrumb clear of the VA badge */
+  @media(max-width:600px){
+    #top-pill-nav{ max-width:calc(100vw - 92px); white-space:nowrap; }
+    #top-pill-nav .pill-long{ display:none; }
   }
 </style>
 </head>
@@ -506,7 +512,7 @@
   </svg>
 
   <nav id="top-pill-nav">
-    <a href="../../" class="pill-main">&larr; wander ~ field notes</a>
+    <a href="../../" class="pill-main">&larr; wander<span class="pill-long"> ~ field notes</span></a>
     <span class="pill-slash">/</span>
     <a href="../" class="pill-crumb">eUrope</a>
     <span class="pill-slash">/</span>
@@ -521,11 +527,11 @@
 
   <div id="overlay" onclick="closeSidebar()"></div>
   <div id="sidebar">
-    <button class="sb-close" onclick="closeSidebar()">✕</button>
+    <button class="sb-close" aria-label="Close" onclick="closeSidebar()">✕</button>
     <div id="sidebarInner"></div>
   </div>
   <div id="lightbox" onclick="closeLightbox()">
-    <button class="lb-close">✕</button>
+    <button class="lb-close" aria-label="Close">✕</button>
     <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()">
   </div>
 
@@ -611,46 +617,46 @@ function svgArt(seed, colorB){
 }
 
 const items = [
-  { kicker:'AMSTERDAM 01', title:'Red Cabbages and Garlic', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Vincent van Gogh, 1887 — thick, confident strokes on cabbage and garlic bulbs, painted during his Paris years.', photo:'../img/01-red-cabbages-garlic.jpg' },
-  { kicker:'AMSTERDAM 02', title:'The Bedroom', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Van Gogh\'s 1888 canvas of his room in Arles — tilted floor, mismatched chairs, and all.', photo:'../img/02-the-bedroom.jpg' },
-  { kicker:'AMSTERDAM 03', title:'Irises', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Painted in the asylum garden at Saint-Rémy, 1890 — from his last, most prolific year of work.', photo:'../img/03-irises.jpg' },
-  { kicker:'AMSTERDAM 04', title:'The Sower', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Two takes on Van Gogh\'s recurring "Sower" theme, reworked after Millet, hung side by side.', photo:'../img/04-the-sower.jpg' },
-  { kicker:'AMSTERDAM 05', title:'Daubigny\'s Garden', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'One of Van Gogh\'s final paintings, 1890 — the garden of a fellow painter he never got to meet.', photo:'../img/05-daubignys-garden.jpg' },
-  { kicker:'AMSTERDAM 06', title:'The Sea', artist:'Jan Toorop', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Jan Toorop, 1899 — waves rendered almost as pure texture.', photo:'../img/09-the-sea-toorop.jpg' },
-  { kicker:'AMSTERDAM 07', title:'Fishing Fleet at Low Tide', artist:'Hendrik Willem Mesdag', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Hendrik Willem Mesdag — the Hague School\'s great painter of the sea, signature confirmed bottom-left on the frame.', photo:'../img/10-fishing-fleet.jpg' },
-  { kicker:'AMSTERDAM 08', title:'Rue Nôtre-Dame, Parijs', artist:'Johan Barthold Jongkind', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Johan Barthold Jongkind, 1864 — a sun-and-shadow study of a Paris street, a forerunner to Impressionism.', photo:'../img/11-rue-notre-dame.jpg' },
-  { kicker:'AMSTERDAM 09', title:'Portrait with a Dog', artist:'Thérèse Schwartze', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Thérèse Schwartze — one of the most sought-after portraitists in the Netherlands during her lifetime, and the first woman admitted to Amsterdam\'s Arti et Amicitiae art society.', photo:'../img/12-portrait-with-dog.jpg', orientation:'portrait' },
-  { kicker:'AMSTERDAM 10', title:'Z.M. Stoomschip Medusa', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'The Dutch steamship Medusa forcing the Straits of Shimonoseki, 11 July 1863 — the title inscribed right on the canvas.', photo:'../img/13-stoomschip-medusa.jpg' },
-  { kicker:'AMSTERDAM 11', title:'Stained Glass Portrait', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'A robed figure in leaded glass, colors glowing with the gallery light behind.', photo:'../img/14-stained-glass-portrait.jpg' },
-  { kicker:'AMSTERDAM 12', title:'Still Life with Flowers in a Glass Vase', artist:'Rachel Ruysch', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Rachel Ruysch, c. 1690–1720 — a dense floral arrangement by one of the era\'s few celebrated female masters.', photo:'../img/15-still-life-flowers.jpg' },
-  { kicker:'AMSTERDAM 13', title:'Still Life with Cheese', artist:'Floris Claesz van Dijck', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Floris Claesz van Dijck, c. 1615 — precise, almost tactile cheese and fruit, from a pioneer of Dutch still life.', photo:'../img/16-still-life-cheese.jpg' },
-  { kicker:'AMSTERDAM 14', title:'River Landscape with Riders', artist:'Aelbert Cuyp', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Aelbert Cuyp\'s golden-hour river scene, riders heading home.', photo:'../img/17-river-landscape-riders.jpg' },
-  { kicker:'AMSTERDAM 15', title:'Fleet in the Harbor', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Sails and smoke over a crowded harbor — one more maritime scene among many.', photo:'../img/18-fleet-in-harbor.jpg' },
-  { kicker:'AMSTERDAM 16', title:'Wooded Landscape with Merrymakers in a Cart', artist:'Meindert Hobbema', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Meindert Hobbema, c. 1665 — a cart and company rolling past sunlit trees.', photo:'../img/19-wooded-landscape-cart.jpg' },
-  { kicker:'AMSTERDAM 17', title:'Gallery of Honour', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'The museum\'s grand central hall, mid-afternoon crowd and all.', photo:'../img/20-gallery-of-honour.jpg' },
-  { kicker:'AMSTERDAM 18', title:'Bone Study', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'A skeletal composition tucked into a side gallery — details lost to the low light.', photo:'../img/21-bone-study.jpg' },
-  { kicker:'AMSTERDAM 19', title:'View of Zuidelande', artist:'Ferdinand Hart Nibbrig', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Ferdinand Hart Nibbrig\'s pointillist view over Zuidelande, on the island of Walcheren.', photo:'../img/22-view-of-zuidelande.jpg' },
-  { kicker:'AMSTERDAM 20', title:'1 Mei', artist:'Willem Papenhuijzen', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Willem Papenhuijzen, color lithograph — an interwar May Day poster, red flag raised, rallying two communist meetings in Amsterdam.', photo:'../img/23-1-mei-poster.jpg' },
-  { kicker:'AMSTERDAM 21', title:'Seascape near Les Saintes-Maries-de-la-Mer', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Van Gogh, 1888 — sketched on a rare seaside trip, the only seascape he painted after leaving the Netherlands.', photo:'../img/24-seascape-les-saintes-maries.jpg', orientation:'portrait' },
-  { kicker:'AMSTERDAM 22', title:'Self-Portrait', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Van Gogh, 1887 — one of over two dozen self-portraits, painted using himself as the only model he didn\'t have to pay.', photo:'../img/25-self-portrait-1887.jpg', orientation:'portrait' },
-  { kicker:'AMSTERDAM 23', title:'Self-Portrait with Straw Hat', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Van Gogh, 1887 — given its own pedestal in the gallery, straw hat and all.', photo:'../img/26-self-portrait-straw-hat.jpg', orientation:'portrait' },
-  { kicker:'AMSTERDAM 24', title:'Self-Portrait with Grey Felt Hat', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Van Gogh, 1887–88 — painted in the same burst of self-portraits as the straw hat version.', photo:'../img/27-self-portrait-grey-felt-hat.jpg', orientation:'portrait' },
-  { kicker:'AMSTERDAM 25', title:'Sunflowers', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Van Gogh, 1889 — the museum\'s single most famous painting, signed simply "Vincent" on the vase.', photo:'../img/28-sunflowers.jpg', orientation:'portrait' },
-  { kicker:'AMSTERDAM 26', title:'Skull', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Van Gogh, 1887 — a "colourless" subject he used to study form over a corpse, not a person.', photo:'../img/29-skull.jpg', orientation:'portrait' },
-  { kicker:'AMSTERDAM 27', title:'Women by the Waterside, with Pitchers', artist:'Émile Bernard', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Émile Bernard, 1895 — a friend and correspondent of Van Gogh\'s, working in flat, Symbolist color.', photo:'../img/30-women-by-the-waterside.jpg', orientation:'portrait' },
-  { kicker:'AMSTERDAM 28', title:'A Crab on its Back', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Van Gogh, 1887 — a small, strange still life from his Paris years.', photo:'../img/31-crab-on-its-back.jpg', orientation:'portrait' },
-  { kicker:'AMSTERDAM 29', title:'Red Cliffs near Anthéor', artist:'Louis Valtat', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Louis Valtat, c. 1903 — a Fauvist-adjacent view of the Mediterranean coast.', photo:'../img/32-red-cliffs-antheor.jpg' },
-  { kicker:'AMSTERDAM 30', title:'Steps of an Unnamed City', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'An Orientalist genre scene — the wall label sat just out of frame, so this one stays anonymous.', photo:'../img/35-orientalist-steps.jpg', orientation:'portrait' },
-  { kicker:'AMSTERDAM 31', title:'Portrait of Alexandrine Patchenko', artist:'Marie Bashkirtseff', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Marie Bashkirtseff\'s portrait of her sister-in-law — Bashkirtseff died of tuberculosis at 25, after a diary that later made her famous as a writer.', photo:'../img/36-portrait-alexandrine-patchenko.jpg', orientation:'portrait' },
-  { kicker:'AMSTERDAM 32', title:'Riverside View, Brazil', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'A 17th-century Dutch-Brazil landscape, tropical flora framing a distant river village — label out of frame, artist unconfirmed.', photo:'../img/37-riverside-view-brazil.jpg', orientation:'portrait' },
-  { kicker:'AMSTERDAM 33', title:'Four Ships Bound for the Spice Islands', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Inscribed right on the canvas: four ships sailed 1 May 1598 to fetch spices, and returned to Amsterdam 19 July 1599.', photo:'../img/38-four-ships-spice-voyage.jpg' },
-  { kicker:'AMSTERDAM 34', title:'The Milkmaid', artist:'Johannes Vermeer', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Vermeer, c. 1660 — maybe the single most famous object in the building.', photo:'../img/39-the-milkmaid.jpg', orientation:'portrait' },
-  { kicker:'AMSTERDAM 35', title:'Two Children with a Cat', artist:'Judith Leyster', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Judith Leyster, 1629 — one of very few women admitted to the Haarlem painters\' guild in her lifetime.', photo:'../img/40-two-children-with-a-cat.jpg', orientation:'portrait' },
-  { kicker:'AMSTERDAM 36', title:'L\'homme carré', artist:'Karel Appel', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Karel Appel, 1953 — "The Square Man," named for the canvas format rather than the figure.', photo:'../img/41-lhomme-carre.jpg', orientation:'portrait' },
-  { kicker:'AMSTERDAM 37', title:'Untitled Figure', artist:'Karel Appel', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'A second Appel from the same year, 1953 — thick, urgent paint, signed bottom left; no title placard in frame.', photo:'../img/42-appel-untitled-figure.jpg', orientation:'portrait' },
-  { kicker:'AMSTERDAM 38', title:'Abstraction de la réalité', artist:'Nicolaas Warb', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Painted by Sophia Warburg, who worked under the pseudonym "Nicolaas Warb" after changing her own name during the Second World War.', photo:'../img/43-abstraction-de-la-realite.jpg', orientation:'portrait' },
-  { kicker:'AMSTERDAM 39', title:'Ribbons', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'A swirl of interlocking color bands — no label in frame, artist unconfirmed.', photo:'../img/44-ribbons.jpg', orientation:'portrait' },
-  { kicker:'AMSTERDAM 40', title:'Rockpool', artist:'Jacobien de Rooij', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Jacobien de Rooij (b. 1947) — tide pools inspired by the west coast of Ireland, in dense, textured color.', photo:'../img/45-rockpool.jpg', orientation:'portrait' },
+  { kicker:'AMSTERDAM 01', title:'Red Cabbages and Garlic', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Vincent van Gogh, 1887 — thick, confident strokes on cabbage and garlic bulbs, painted during his Paris years.', photo:'../img/01-red-cabbages-garlic.jpg', ratio:'1280/720' },
+  { kicker:'AMSTERDAM 02', title:'The Bedroom', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Van Gogh\'s 1888 canvas of his room in Arles — tilted floor, mismatched chairs, and all.', photo:'../img/02-the-bedroom.jpg', ratio:'1280/720' },
+  { kicker:'AMSTERDAM 03', title:'Irises', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Painted in the asylum garden at Saint-Rémy, 1890 — from his last, most prolific year of work.', photo:'../img/03-irises.jpg', ratio:'1280/720' },
+  { kicker:'AMSTERDAM 04', title:'The Sower', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Two takes on Van Gogh\'s recurring "Sower" theme, reworked after Millet, hung side by side.', photo:'../img/04-the-sower.jpg', ratio:'1280/720' },
+  { kicker:'AMSTERDAM 05', title:'Daubigny\'s Garden', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'One of Van Gogh\'s final paintings, 1890 — the garden of a fellow painter he never got to meet.', photo:'../img/05-daubignys-garden.jpg', ratio:'1280/720' },
+  { kicker:'AMSTERDAM 06', title:'The Sea', artist:'Jan Toorop', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Jan Toorop, 1899 — waves rendered almost as pure texture.', photo:'../img/09-the-sea-toorop.jpg', ratio:'1280/720' },
+  { kicker:'AMSTERDAM 07', title:'Fishing Fleet at Low Tide', artist:'Hendrik Willem Mesdag', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Hendrik Willem Mesdag — the Hague School\'s great painter of the sea, signature confirmed bottom-left on the frame.', photo:'../img/10-fishing-fleet.jpg', ratio:'1280/720' },
+  { kicker:'AMSTERDAM 08', title:'Rue Nôtre-Dame, Parijs', artist:'Johan Barthold Jongkind', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Johan Barthold Jongkind, 1864 — a sun-and-shadow study of a Paris street, a forerunner to Impressionism.', photo:'../img/11-rue-notre-dame.jpg', ratio:'1280/720' },
+  { kicker:'AMSTERDAM 09', title:'Portrait with a Dog', artist:'Thérèse Schwartze', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Thérèse Schwartze — one of the most sought-after portraitists in the Netherlands during her lifetime, and the first woman admitted to Amsterdam\'s Arti et Amicitiae art society.', photo:'../img/12-portrait-with-dog.jpg', ratio:'720/1280' },
+  { kicker:'AMSTERDAM 10', title:'Z.M. Stoomschip Medusa', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'The Dutch steamship Medusa forcing the Straits of Shimonoseki, 11 July 1863 — the title inscribed right on the canvas.', photo:'../img/13-stoomschip-medusa.jpg', ratio:'1280/720' },
+  { kicker:'AMSTERDAM 11', title:'Stained Glass Portrait', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'A robed figure in leaded glass, colors glowing with the gallery light behind.', photo:'../img/14-stained-glass-portrait.jpg', ratio:'1280/720' },
+  { kicker:'AMSTERDAM 12', title:'Still Life with Flowers in a Glass Vase', artist:'Rachel Ruysch', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Rachel Ruysch, c. 1690–1720 — a dense floral arrangement by one of the era\'s few celebrated female masters.', photo:'../img/15-still-life-flowers.jpg', ratio:'1280/720' },
+  { kicker:'AMSTERDAM 13', title:'Still Life with Cheese', artist:'Floris Claesz van Dijck', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Floris Claesz van Dijck, c. 1615 — precise, almost tactile cheese and fruit, from a pioneer of Dutch still life.', photo:'../img/16-still-life-cheese.jpg', ratio:'1280/720' },
+  { kicker:'AMSTERDAM 14', title:'River Landscape with Riders', artist:'Aelbert Cuyp', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Aelbert Cuyp\'s golden-hour river scene, riders heading home.', photo:'../img/17-river-landscape-riders.jpg', ratio:'1280/720' },
+  { kicker:'AMSTERDAM 15', title:'Fleet in the Harbor', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Sails and smoke over a crowded harbor — one more maritime scene among many.', photo:'../img/18-fleet-in-harbor.jpg', ratio:'1280/720' },
+  { kicker:'AMSTERDAM 16', title:'Wooded Landscape with Merrymakers in a Cart', artist:'Meindert Hobbema', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Meindert Hobbema, c. 1665 — a cart and company rolling past sunlit trees.', photo:'../img/19-wooded-landscape-cart.jpg', ratio:'1280/720' },
+  { kicker:'AMSTERDAM 17', title:'Gallery of Honour', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'The museum\'s grand central hall, mid-afternoon crowd and all.', photo:'../img/20-gallery-of-honour.jpg', ratio:'1280/288' },
+  { kicker:'AMSTERDAM 18', title:'Bone Study', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'A skeletal composition tucked into a side gallery — details lost to the low light.', photo:'../img/21-bone-study.jpg', ratio:'1280/720' },
+  { kicker:'AMSTERDAM 19', title:'View of Zuidelande', artist:'Ferdinand Hart Nibbrig', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Ferdinand Hart Nibbrig\'s pointillist view over Zuidelande, on the island of Walcheren.', photo:'../img/22-view-of-zuidelande.jpg', ratio:'1280/720' },
+  { kicker:'AMSTERDAM 20', title:'1 Mei', artist:'Willem Papenhuijzen', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Willem Papenhuijzen, color lithograph — an interwar May Day poster, red flag raised, rallying two communist meetings in Amsterdam.', photo:'../img/23-1-mei-poster.jpg', ratio:'1280/720' },
+  { kicker:'AMSTERDAM 21', title:'Seascape near Les Saintes-Maries-de-la-Mer', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Van Gogh, 1888 — sketched on a rare seaside trip, the only seascape he painted after leaving the Netherlands.', photo:'../img/24-seascape-les-saintes-maries.jpg', ratio:'964/1280' },
+  { kicker:'AMSTERDAM 22', title:'Self-Portrait', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Van Gogh, 1887 — one of over two dozen self-portraits, painted using himself as the only model he didn\'t have to pay.', photo:'../img/25-self-portrait-1887.jpg', ratio:'964/1280' },
+  { kicker:'AMSTERDAM 23', title:'Self-Portrait with Straw Hat', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Van Gogh, 1887 — given its own pedestal in the gallery, straw hat and all.', photo:'../img/26-self-portrait-straw-hat.jpg', ratio:'964/1280' },
+  { kicker:'AMSTERDAM 24', title:'Self-Portrait with Grey Felt Hat', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Van Gogh, 1887–88 — painted in the same burst of self-portraits as the straw hat version.', photo:'../img/27-self-portrait-grey-felt-hat.jpg', ratio:'964/1280' },
+  { kicker:'AMSTERDAM 25', title:'Sunflowers', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Van Gogh, 1889 — the museum\'s single most famous painting, signed simply "Vincent" on the vase.', photo:'../img/28-sunflowers.jpg', ratio:'964/1280' },
+  { kicker:'AMSTERDAM 26', title:'Skull', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Van Gogh, 1887 — a "colourless" subject he used to study form over a corpse, not a person.', photo:'../img/29-skull.jpg', ratio:'964/1280' },
+  { kicker:'AMSTERDAM 27', title:'Women by the Waterside, with Pitchers', artist:'Émile Bernard', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Émile Bernard, 1895 — a friend and correspondent of Van Gogh\'s, working in flat, Symbolist color.', photo:'../img/30-women-by-the-waterside.jpg', ratio:'964/1280' },
+  { kicker:'AMSTERDAM 28', title:'A Crab on its Back', artist:'Vincent van Gogh', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Van Gogh, 1887 — a small, strange still life from his Paris years.', photo:'../img/31-crab-on-its-back.jpg', ratio:'964/1280' },
+  { kicker:'AMSTERDAM 29', title:'Red Cliffs near Anthéor', artist:'Louis Valtat', byline:'Van Gogh Museum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Louis Valtat, c. 1903 — a Fauvist-adjacent view of the Mediterranean coast.', photo:'../img/32-red-cliffs-antheor.jpg', ratio:'1280/964' },
+  { kicker:'AMSTERDAM 30', title:'Steps of an Unnamed City', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'An Orientalist genre scene — the wall label sat just out of frame, so this one stays anonymous.', photo:'../img/35-orientalist-steps.jpg', ratio:'964/1280' },
+  { kicker:'AMSTERDAM 31', title:'Portrait of Alexandrine Patchenko', artist:'Marie Bashkirtseff', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Marie Bashkirtseff\'s portrait of her sister-in-law — Bashkirtseff died of tuberculosis at 25, after a diary that later made her famous as a writer.', photo:'../img/36-portrait-alexandrine-patchenko.jpg', ratio:'964/1280' },
+  { kicker:'AMSTERDAM 32', title:'Riverside View, Brazil', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'A 17th-century Dutch-Brazil landscape, tropical flora framing a distant river village — label out of frame, artist unconfirmed.', photo:'../img/37-riverside-view-brazil.jpg', ratio:'964/1280' },
+  { kicker:'AMSTERDAM 33', title:'Four Ships Bound for the Spice Islands', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Inscribed right on the canvas: four ships sailed 1 May 1598 to fetch spices, and returned to Amsterdam 19 July 1599.', photo:'../img/38-four-ships-spice-voyage.jpg', ratio:'1280/964' },
+  { kicker:'AMSTERDAM 34', title:'The Milkmaid', artist:'Johannes Vermeer', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Vermeer, c. 1660 — maybe the single most famous object in the building.', photo:'../img/39-the-milkmaid.jpg', ratio:'964/1280' },
+  { kicker:'AMSTERDAM 35', title:'Two Children with a Cat', artist:'Judith Leyster', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Judith Leyster, 1629 — one of very few women admitted to the Haarlem painters\' guild in her lifetime.', photo:'../img/40-two-children-with-a-cat.jpg', ratio:'964/1280' },
+  { kicker:'AMSTERDAM 36', title:'L\'homme carré', artist:'Karel Appel', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Karel Appel, 1953 — "The Square Man," named for the canvas format rather than the figure.', photo:'../img/41-lhomme-carre.jpg', ratio:'964/1280' },
+  { kicker:'AMSTERDAM 37', title:'Untitled Figure', artist:'Karel Appel', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'A second Appel from the same year, 1953 — thick, urgent paint, signed bottom left; no title placard in frame.', photo:'../img/42-appel-untitled-figure.jpg', ratio:'964/1280' },
+  { kicker:'AMSTERDAM 38', title:'Abstraction de la réalité', artist:'Nicolaas Warb', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Painted by Sophia Warburg, who worked under the pseudonym "Nicolaas Warb" after changing her own name during the Second World War.', photo:'../img/43-abstraction-de-la-realite.jpg', ratio:'964/1280' },
+  { kicker:'AMSTERDAM 39', title:'Ribbons', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'A swirl of interlocking color bands — no label in frame, artist unconfirmed.', photo:'../img/44-ribbons.jpg', ratio:'964/1280' },
+  { kicker:'AMSTERDAM 40', title:'Rockpool', artist:'Jacobien de Rooij', byline:'Rijksmuseum', mark:'AM', location:'Amsterdam, Netherlands', date:'Aug 2026', desc:'Jacobien de Rooij (b. 1947) — tide pools inspired by the west coast of Ireland, in dense, textured color.', photo:'../img/45-rockpool.jpg', ratio:'964/1280' },
 ];
 // Only real, photographed pieces belong in `items` -- the stamp view draws
 // from all of it. (Six pre-trip Berlin/Prague placeholders with invented
@@ -718,10 +724,15 @@ function pcStampBadgeHTML(idx, pal, rot){
        </div>
     </div>`;
 }
-const POSTCARD_DIMS = {
-  landscape: { w:340, h:250, photoH:160 },
-  portrait:  { w:230, h:320, photoH:210 },
-};
+/* The card takes the painting's own shape: same photo area for every card,
+   so nothing is cropped and no orientation dominates. */
+const esc = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+function photoSize(item){
+  const [rw, rh] = (item.ratio || '4/3').split('/').map(Number);
+  const r = rw / rh, AREA = 52000;
+  const scale = Math.min(1, 320 / Math.sqrt(AREA * r), 290 / Math.sqrt(AREA / r));
+  return { photoW: Math.round(Math.sqrt(AREA * r) * scale), photoH: Math.round(Math.sqrt(AREA / r) * scale) };
+}
 function postcardHTML(idx, centerX, centerY){
   const item = photoItems[idx % photoItems.length];
   const pal = palette[idx % palette.length];
@@ -730,17 +741,17 @@ function postcardHTML(idx, centerX, centerY){
   const ox = Math.sin(idx * 7) * 20;
   const oy = Math.cos(idx * 11) * 20;
 
-  const dims = POSTCARD_DIMS[item.orientation === 'portrait' ? 'portrait' : 'landscape'];
-  const { w, h, photoH } = dims;
+  const { photoW, photoH } = photoSize(item);
+  const w = photoW + 30, h = photoH + 105;
   const x = centerX - w/2 + ox;
   const y = centerY - h/2 + oy;
 
   const stampRot = (Math.cos(idx * 5) * 8).toFixed(1);
 
   return `
-    <div class="postcard" data-idx="${idx}" style="left:${x}px; top:${y}px; width:${w}px; height:${h}px; transform: rotate(${rot}deg);">
+    <div class="postcard" data-idx="${idx}" role="button" tabindex="0" aria-label="${esc(item.title)}" style="left:${x}px; top:${y}px; width:${w}px; transform: rotate(${rot}deg);">
       <div class="postcard-lift">
-        <img class="pc-photo" src="${item.photo || svgArt(idx + 10, '#999')}" alt="" style="height:${photoH}px;">
+        <img class="pc-photo" src="${item.photo || svgArt(idx + 10, '#999')}" alt="" draggable="false" style="height:${photoH}px;">
         <div class="pc-content">
           <div class="pc-title">${item.title}</div>
           ${item.artist ? `<div class="pc-artist">${item.artist}</div>` : ''}
@@ -787,33 +798,33 @@ function buildTileHTML(v, baseIdx){
   return html;
 }
 
-let lastNx = -1, lastNy = -1;
-function buildTiles(force){
+/* Tiles are created as they come near the viewport and dropped once well
+   away. Each (tx,ty) always holds the same cards, so nothing on screen ever
+   changes while panning, in any direction, for any distance. */
+const liveTiles = new Map();
+const TILE_MARGIN = 300;
+function syncTiles(){
   const v = VIEWS[currentView];
-  const unitW = v.cols * v.cellW;
-  const unitH = v.rows * v.cellH;
-  const nx = Math.ceil(window.innerWidth / unitW) + 4;
-  const ny = Math.ceil(window.innerHeight / unitH) + 4;
-  // Mobile browser chrome (address bar) collapsing/expanding during a drag
-  // fires `resize` constantly, even though the tile grid it needs almost
-  // never actually changes -- skip the rebuild (which flickers, since it
-  // wipes ~300 DOM nodes) unless the grid size genuinely changed.
-  if (!force && nx === lastNx && ny === lastNy) return;
-  lastNx = nx; lastNy = ny;
-  canvasEl.innerHTML = '';
-  for (let ty = -2; ty < ny - 2; ty++) {
-    for (let tx = -2; tx < nx - 2; tx++) {
+  const unitW = v.cols * v.cellW, unitH = v.rows * v.cellH;
+  const x0 = Math.floor((-panX - TILE_MARGIN) / unitW), x1 = Math.floor((-panX + window.innerWidth + TILE_MARGIN) / unitW);
+  const y0 = Math.floor((-panY - TILE_MARGIN) / unitH), y1 = Math.floor((-panY + window.innerHeight + TILE_MARGIN) / unitH);
+  for (let ty = y0; ty <= y1; ty++) {
+    for (let tx = x0; tx <= x1; tx++) {
+      const key = tx + ',' + ty;
+      if (liveTiles.has(key)) continue;
       const tile = document.createElement('div');
       tile.className = 'tile';
       tile.style.transform = `translate(${tx * unitW}px, ${ty * unitH}px)`;
-      const tileOffset = hashTile(tx, ty);
-      tile.innerHTML = buildTileHTML(v, tileOffset);
+      tile.innerHTML = buildTileHTML(v, hashTile(tx, ty));
       canvasEl.appendChild(tile);
+      liveTiles.set(key, tile);
     }
   }
+  for (const [key, tile] of liveTiles) {
+    const [tx, ty] = key.split(',').map(Number);
+    if (tx < x0 - 1 || tx > x1 + 1 || ty < y0 - 1 || ty > y1 + 1) { tile.remove(); liveTiles.delete(key); }
+  }
 }
-
-buildTiles(true);
 
 /* ============ drag-to-pan with momentum (shared by both views) ============ */
 let panX = 0, panY = 0;
@@ -821,16 +832,13 @@ let isDown = false, startX, startY, startPanX, startPanY, dragMoved = false;
 let lastX = 0, lastY = 0, velocityX = 0, velocityY = 0, lastTime = 0;
 let animId = null;
 
-function currentUnit(){
-  const v = VIEWS[currentView];
-  return { unitW: v.cols * v.cellW, unitH: v.rows * v.cellH };
-}
 function applyPan(){
-  const { unitW, unitH } = currentUnit();
-  const wrappedX = ((panX % unitW) + unitW) % unitW;
-  const wrappedY = ((panY % unitH) + unitH) % unitH;
-  canvasEl.style.transform = `translate(${wrappedX}px, ${wrappedY}px)`;
+  canvasEl.style.transform = `translate(${panX}px, ${panY}px)`;
+  syncTiles();
 }
+/* open with the first card fully in view, centred on phones */
+panX = Math.min(0, window.innerWidth / 2 - VIEWS[currentView].cellW / 2);
+panY = window.innerWidth < 600 ? 40 : 0;
 applyPan();
 
 function pointerDown(x, y){
@@ -942,8 +950,25 @@ viewportEl.addEventListener('wheel', (e) => {
   if (hint) hint.style.opacity = 0;
 }, {passive:false});
 
-let resizeTimer;
-window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(buildTiles, 150); });
+window.addEventListener('resize', syncTiles);
+
+/* Keyboard: arrows pan, Tab moves between cards (brought into view), Enter opens. */
+document.addEventListener('keydown', (e) => {
+  if (document.getElementById('sidebar').classList.contains('open') || document.getElementById('lightbox').classList.contains('open')) return;
+  const step = { ArrowLeft:[160,0], ArrowRight:[-160,0], ArrowUp:[0,160], ArrowDown:[0,-160] }[e.key];
+  if (step) { e.preventDefault(); panX += step[0]; panY += step[1]; applyPan(); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('postcard')) { e.preventDefault(); dragMoved = false; e.target.click(); }
+});
+canvasEl.addEventListener('focusin', (e) => {
+  viewportEl.scrollLeft = viewportEl.scrollTop = 0;   // the browser must not scroll the canvas itself
+  if (!e.target.matches('.postcard:focus-visible')) return;
+  const r = e.target.getBoundingClientRect();
+  if (r.left < 0 || r.top < 70 || r.right > innerWidth || r.bottom > innerHeight) {
+    panX += innerWidth / 2 - (r.left + r.right) / 2;
+    panY += innerHeight / 2 - (r.top + r.bottom) / 2;
+    applyPan();
+  }
+});
 
 /* ============ sidebar ============ */
 canvasEl.addEventListener('click', (e) => {
@@ -993,12 +1018,12 @@ let currentPhotoIdx = null;
 function openPostcardSidebar(item, pal, idx){
   currentPhotoIdx = photoItems.indexOf(item);
   const inner = document.getElementById('sidebarInner');
-  const dims = POSTCARD_DIMS[item.orientation === 'portrait' ? 'portrait' : 'landscape'];
+  const { photoW, photoH } = photoSize(item);
   inner.innerHTML = `
     <div class="sb-postcard-wrap">
-      <div class="postcard" style="transform:rotate(0deg); width:${dims.w}px; height:${dims.h}px;">
+      <div class="postcard" style="transform:rotate(0deg); width:${photoW + 30}px;">
         <div class="postcard-lift" style="transform:none; cursor:default;">
-          <img class="pc-photo" src="${item.photo || svgArt(idx + 10, '#999')}" alt="" style="height:${dims.photoH}px;">
+          <img class="pc-photo" src="${item.photo || svgArt(idx + 10, '#999')}" alt="${item.title}" style="height:auto; aspect-ratio:${photoW}/${photoH};">
           <div class="pc-content">
             <div class="pc-title">${item.title}</div>
             ${item.artist ? `<div class="pc-artist">${item.artist}</div>` : ''}
@@ -1016,7 +1041,7 @@ function openPostcardSidebar(item, pal, idx){
         ${item.artist ? `<div class="sb-meta-item"><div class="sb-meta-label">Artist</div><div class="sb-meta-value">${item.artist}</div></div>` : ''}
         <div class="sb-meta-item"><div class="sb-meta-label">Location</div><div class="sb-meta-value">${item.location}</div></div>
         <div class="sb-meta-item"><div class="sb-meta-label">Date</div><div class="sb-meta-value">${item.date}</div></div>
-        <div class="sb-meta-item"><div class="sb-meta-label">Neighborhood</div><div class="sb-meta-value">${item.byline}</div></div>
+        <div class="sb-meta-item"><div class="sb-meta-label">Museum</div><div class="sb-meta-value">${item.byline}</div></div>
       </div>
     </div>
   `;

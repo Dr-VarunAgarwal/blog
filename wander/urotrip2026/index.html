@@ -152,12 +152,17 @@
     text-align:center; padding:0 24px 60px;
     font-family:var(--mono); font-size:10.5px; color:var(--ink-faint);
   }
+  /* phones: keep the breadcrumb clear of the VA badge */
+  @media(max-width:600px){
+    #top-pill-nav{ max-width:calc(100vw - 92px); white-space:nowrap; }
+    #top-pill-nav .pill-long{ display:none; }
+  }
 </style>
 </head>
 <body>
 
   <nav id="top-pill-nav">
-    <a href="../" class="pill-main">&larr; wander ~ field notes</a>
+    <a href="../" class="pill-main">&larr; wander<span class="pill-long"> ~ field notes</span></a>
     <span class="pill-slash">/</span>
     <span class="pill-current">eUrope</span>
   </nav>
@@ -173,7 +178,7 @@
     <a class="section-card coral" href="amsterdam-postcards/">
       <div class="cover">
         <span class="tag">Postcards</span>
-        <img src="img/28-sunflowers.jpg" alt="">
+        <img src="img/28-sunflowers.jpg" alt="" loading="lazy" decoding="async">
         <span class="label">Museum walls.</span>
       </div>
       <div class="body">
@@ -185,7 +190,7 @@
     <a class="section-card amber" href="amsterdam-film/">
       <div class="cover">
         <span class="tag">On Film</span>
-        <img src="amsterdam-film/img/06-canal-at-dusk.jpg" alt="">
+        <img src="amsterdam-film/img/06-canal-at-dusk.jpg" alt="" loading="lazy" decoding="async">
         <span class="label">Everywhere else.</span>
       </div>
       <div class="body">
@@ -197,7 +202,7 @@
     <a class="section-card crimson" href="berlin/">
       <div class="cover">
         <span class="tag">Contact Sheet</span>
-        <img src="berlin/img/12-skyline-fernsehturm.jpg" alt="">
+        <img src="berlin/img/12-skyline-fernsehturm.jpg" alt="" loading="lazy" decoding="async">
         <span class="label">Berlin, unedited.</span>
       </div>
       <div class="body">
@@ -209,7 +214,7 @@
     <a class="section-card slate" href="east-side-gallery/">
       <div class="cover">
         <span class="tag">The Wall</span>
-        <img src="east-side-gallery/img/15-the-kiss.jpg" alt="">
+        <img src="east-side-gallery/img/15-the-kiss.jpg" alt="" loading="lazy" decoding="async">
         <span class="label">One long wall.</span>
       </div>
       <div class="body">
@@ -221,7 +226,7 @@
     <a class="section-card midnight" href="prague/">
       <div class="cover">
         <span class="tag">The Clock</span>
-        <img src="prague/img/22-the-tower-clock.jpg" alt="">
+        <img src="prague/img/22-the-tower-clock.jpg" alt="" loading="lazy" decoding="async">
         <span class="label">Prague, by the minute.</span>
       </div>
       <div class="body">
@@ -233,7 +238,7 @@
     <a class="section-card teal" href="../street-art/?city=amsterdam">
       <div class="cover">
         <span class="tag">STRAAT</span>
-        <img src="img/47-rainbow-classical-figure.jpg" alt="">
+        <img src="img/47-rainbow-classical-figure.jpg" alt="" loading="lazy" decoding="async">
         <span class="label">A whole warehouse.</span>
       </div>
       <div class="body">
