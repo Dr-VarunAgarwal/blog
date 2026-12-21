@@ -89,6 +89,9 @@
   #contact-badge:hover{ transform:scale(1.08); }
 
   /* ---------- draft banner ---------- */
+  /* visitors see the finished parts only; add ?draft=1 to the address to
+     see what still needs filling in */
+  body:not(.show-draft) .draft-banner, body:not(.show-draft) .words-pending, body:not(.show-draft) .pending-stamp, body:not(.show-draft) .ticket.maybe{ display:none; }
   .draft-banner{
     max-width:760px; margin:6.2rem auto 0; padding:0.7rem 1rem;
     border:1.5px dashed var(--rail); border-radius:6px; color:var(--rail);
@@ -97,6 +100,7 @@
   }
 
   /* ---------- masthead ---------- */
+  body:not(.show-draft) .masthead{ padding-top:6.2rem; }
   .masthead{ max-width:760px; margin:0 auto; padding:2.2rem 1.2rem 0.4rem; }
   .kicker{ font-family:'Special Elite', monospace; font-size:0.76rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--rail); margin:0 0 0.8rem; }
   .masthead h1{ font-weight:400; font-size:clamp(2.2rem,7vw,3.4rem); line-height:1.04; margin:0 0 0.7rem; }
@@ -236,6 +240,7 @@
 </style>
 </head>
 <body>
+<script>if(new URLSearchParams(location.search).has('draft')) document.body.classList.add('show-draft');</script>
 
 <nav id="top-pill-nav">
   <a href="../../" class="pill-main">&larr; wander<span class="pill-long"> ~ field notes</span></a>

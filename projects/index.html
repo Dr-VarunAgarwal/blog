@@ -10,23 +10,48 @@
 <meta property="og:site_name" content="lucidité">
 <meta property="og:url" content="https://blog.varunagarwal.com/projects/">
 <meta property="og:title" content="Projects — lucidité">
+<meta property="og:description" content="Things I built: a playable pocket handheld, and a map of scientific discoveries against the year they reached real life.">
+<meta property="og:image" content="https://blog.varunagarwal.com/projects/lab2life/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.varunagarwal.com/projects/lab2life/cover.jpg">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,480;0,9..144,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root{ --ink:#1b2119; --paper:#f1e7d2; --paper-soft:#e6d9bd; --gold:#c29a4b; --oxblood:#7b3131; --forest:#2f4a3a; }
+  :root{ --ink:#1b2119; --paper:#f1e7d2; --text:#2a241c; --oxblood:#7b3131; --title-blue:#3f7286; }
   *{ box-sizing:border-box; }
-  body{ margin:0; background:var(--paper); color:var(--ink); font:17px/1.55 Georgia,"Times New Roman",serif; }
-  main{ max-width:640px; margin:0 auto; padding:48px 22px 80px; }
-  a.back{ font:13px/1 ui-monospace,Menlo,Consolas,monospace; color:var(--oxblood); text-decoration:none; }
-  h1{ font-size:44px; line-height:1.05; margin:28px 0 8px; font-weight:600; }
-  .lede{ margin:0 0 36px; color:#4a4f45; }
-  ul{ list-style:none; margin:0; padding:0; display:grid; gap:16px; }
-  li a{ display:block; padding:18px 20px; background:var(--paper-soft); border:1px solid rgba(27,33,25,.25); color:inherit; text-decoration:none; }
-  li a:hover{ border-color:var(--oxblood); }
-  .name{ font-size:22px; font-weight:600; }
-  .tag{ float:right; font:12px/1.6 ui-monospace,Menlo,Consolas,monospace; color:var(--forest); }
-  .desc{ margin:6px 0 0; font-size:15.5px; color:#3b4037; }
+  body{ margin:0; background:var(--paper); color:var(--text); font:15px/1.65 'Space Mono', ui-monospace, monospace; }
+  main{ max-width:1140px; margin:0 auto; padding:34px 24px 90px; }
+  .back{ color:var(--oxblood); }
+  h1{ font:480 clamp(60px, 11vw, 124px)/0.95 'Fraunces', Georgia, serif; letter-spacing:-0.04em; color:var(--title-blue); margin:44px 0 14px; }
+  .lede{ margin:0 0 44px; }
+  .project{
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); min-height:400px; margin-bottom:22px;
+    border-radius:10px; overflow:hidden; color:#fff; text-decoration:none;
+  }
+  .brick{ background:#2d55a5; }
+  .l2l{ background:#4d5b39; }
+  .words{ padding:38px 36px 34px; display:flex; flex-direction:column; }
+  h2{ font:480 clamp(34px, 4.4vw, 54px)/1 'Fraunces', Georgia, serif; letter-spacing:-0.02em; margin:0 0 16px; }
+  .words p{ margin:0; max-width:44ch; }
+  .go{ margin-top:auto; padding-top:30px; font-weight:700; text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:2px; }
+  .pic{ position:relative; overflow:hidden; }
+  .pic img{ position:absolute; display:block; height:auto; transition:transform .35s ease; }
+  /* the handheld stands in its panel, cut off by the bottom edge */
+  .brick .pic img{ width:min(300px, 70%); left:50%; top:36px; margin-left:max(-150px, -35%); border-radius:20px 20px 0 0; box-shadow:0 20px 50px rgba(6,18,52,0.6); }
+  .l2l .pic img{ width:145%; max-width:none; left:0; top:40px; border-radius:8px 0 0 0; box-shadow:0 20px 50px rgba(20,26,10,0.55); }
+  .project:hover .pic img{ transform:translateY(-10px); }
+  a:focus-visible{ outline:3px solid var(--oxblood); outline-offset:4px; }
+  @media(max-width:760px){
+    .project{ grid-template-columns:1fr; }
+    .words{ padding:28px 24px 26px; }
+    .pic{ height:270px; order:-1; }
+    .brick .pic img{ top:26px; width:230px; margin-left:-115px; }
+    .l2l .pic img{ top:26px; left:24px; }
+  }
+  @media(prefers-reduced-motion:reduce){ .pic img{ transition:none; } }
 </style>
 </head>
 <body>
@@ -34,12 +59,23 @@
   <a class="back" href="../">&larr; lucidité</a>
   <h1>Projects</h1>
   <p class="lede">Things I built, not just wrote about.</p>
-  <ul>
-    <li><a href="brick/"><span class="tag">Game</span><span class="name">Brick Game</span>
-      <p class="desc">A playable rebuild of the pocket Brick Game handheld: twelve games, ten speeds, ten levels, a clear shell and a battery door that opens. The write-up is in Notes.</p></a></li>
-    <li><a href="lab2life/"><span class="tag">Curation</span><span class="name">Lab2Life</span>
-      <p class="desc">Scientific discoveries set against the year they reached real life.</p></a></li>
-  </ul>
+  <a class="project brick" href="brick/">
+    <div class="words">
+      <h2>Brick Game</h2>
+      <p>A playable rebuild of the pocket Brick Game handheld: twelve games, ten speeds, ten levels, a clear shell and a battery door that opens.</p>
+      <span class="go">Play it</span>
+    </div>
+    <div class="pic"><img src="../notes/brick/img/brick-play.jpg" alt="The blue Brick Game handheld with a game in progress" width="520" height="953"></div>
+  </a>
+  <a class="project l2l" href="lab2life/">
+    <div class="words">
+      <h2>Lab2Life</h2>
+      <p>Scientific discoveries set against the year they reached real life.</p>
+      <span class="go">Explore the timeline</span>
+    </div>
+    <div class="pic"><img src="lab2life/cover.jpg" alt="The Lab2Life opening page" width="1200" height="630"></div>
+  </a>
+  <p>How the handheld was built is <a class="back" href="../notes/brick/">written up in Notes</a>.</p>
 </main>
 </body>
 </html>

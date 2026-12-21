@@ -266,3 +266,15 @@ table.retro-table td{ padding:5px 8px; border:1px solid #808080; vertical-align:
 table.retro-table tbody tr:nth-child(even) td{ background:#F0F0F0; }
 table.retro-table td:first-child{ font-weight:bold; color:var(--rw-blue); width:1.8em; }
 .chart-caption{ font-size:9px; color:#666666; text-align:right; padding:5px 8px; border-top:1px solid #808080; background:#F5F5F5; }
+
+/* phones: the sidebar becomes one compact row of links, so the page itself
+   starts near the top */
+@media(max-width:640px){
+  .sidebar{ padding:6px; }
+  .sidebar .menu-box{ margin-bottom:0; }
+  .sidebar .menu-box + .menu-box, .sidebar .sidebar-root{ display:none; }
+  .sidebar .nav-list{ display:flex; flex-wrap:wrap; gap:6px; }
+  .sidebar .nav-list li, .sidebar .nav-list li.nav-home{ margin:0; padding:0; border:0; flex:1 1 auto; }
+  .sidebar .nav-list a{ padding:8px 6px; text-align:center; }
+  .sidebar .menu-title{ display:none; }
+}

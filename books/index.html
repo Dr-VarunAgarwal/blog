@@ -34,16 +34,10 @@
   text catch-all list, add to DATA_REST the same way.
 
   COVER IMAGES:
-  Pulled from Open Library's cover service (covers.openlibrary.org),
-  keyed by the exact ISBN from your GoodReads export wherever one was
-  available — so these should be your actual editions, not just "a"
-  edition. Two exceptions: "The Wish Maker" points at an Internet
-  Archive scan (archive.org/services/img/...), and "No Friend But the
-  Mountains" points at a Google Books thumbnail whose URL contains a
-  token (imgtk=...) that could eventually expire. "Understanding
-  Comics" and "Daytripper" had no ISBN to key off (Daytripper isn't in
-  your GoodReads library at all), so those still use a best-guess
-  Open Library cover id.
+  Saved in books/covers/, named after the title, so the shelf doesn't
+  depend on another site being up. For a new book, find the cover on
+  openlibrary.org, save it there (about 500px tall) and point `cover`
+  at it.
 
   Zero dependence on Cargo — nothing on this page points back at
   freight.cargo.site.
@@ -593,52 +587,52 @@
   // rather not print it under the title.
 
   const DATA = [
-    { id: 0,  cover: "https://covers.openlibrary.org/b/isbn/9780618084746-L.jpg",
+    { id: 0,  cover: "covers/the-heart-is-a-lonely-hunter.jpg",
       title: "The Heart Is a Lonely Hunter", author: "Carson McCullers", note: "First read of 2026" },
 
-    { id: 1,  cover: "https://covers.openlibrary.org/b/isbn/9780316769174-L.jpg",
+    { id: 1,  cover: "covers/the-catcher-in-the-rye.jpg",
       title: "The Catcher in the Rye", author: "J.D. Salinger", note: "Top spot." },
 
-    { id: 2,  cover: "https://covers.openlibrary.org/b/isbn/9781920769208-L.jpg",
+    { id: 2,  cover: "covers/shantaram.jpg",
       title: "Shantaram", author: "Gregory David Roberts", note: null },
 
-    { id: 3,  cover: "https://covers.openlibrary.org/b/isbn/9781982122799-L.jpg",
+    { id: 3,  cover: "covers/flesh.jpg",
       title: "Flesh", author: "David Szalay", note: "Booker Winner 2025. Random pick." },
 
-    { id: 4,  cover: "https://covers.openlibrary.org/b/isbn/9781594488757-L.jpg",
+    { id: 4,  cover: "covers/the-wish-maker.jpg",
       title: "The Wish Maker", author: "Ali Sethi", note: null },
 
-    { id: 5,  cover: "https://covers.openlibrary.org/b/isbn/9780141182032-L.jpg",
+    { id: 5,  cover: "covers/oranges.jpg",
       title: "Oranges", author: "John McPhee", note: "Can't recall what made me pick this book up. Well a know a couple of things about another fruit now I guess?" },
 
-    { id: 6,  cover: "https://covers.openlibrary.org/b/isbn/9781401203146-L.jpg",
+    { id: 6,  cover: "covers/pride-of-baghdad.jpg",
       title: "Pride of Baghdad", author: "Brian K. Vaughan & Niko Henrichon", note: null },
 
-    { id: 7,  cover: "https://covers.openlibrary.org/b/isbn/9780307377326-L.jpg",
+    { id: 7,  cover: "covers/asterios-polyp.jpg",
       title: "Asterios Polyp", author: "David Mazzucchelli", note: null },
 
-    { id: 8,  cover: "https://covers.openlibrary.org/b/isbn/9781760555382-L.jpg",
+    { id: 8,  cover: "covers/no-friend-but-the-mountains.jpg",
       title: "No Friend But the Mountains", author: "Behrouz Boochani", note: "Written from a prison. Picked it back when it was published - 28.02.2019" },
 
-    { id: 9,  cover: "https://covers.openlibrary.org/b/id/4728270-L.jpg",
+    { id: 9,  cover: "covers/understanding-comics.jpg",
       title: "Understanding Comics", author: "Scott McCloud", note: null },
 
-    { id: 10, cover: "https://covers.openlibrary.org/b/id/6699744-L.jpg",
+    { id: 10, cover: "covers/daytripper.jpg",
       title: "Daytripper", author: "Fábio Moon & Gabriel Bá", note: null },
 
-    { id: 11, cover: "https://covers.openlibrary.org/b/isbn/9780316037709-L.jpg",
+    { id: 11, cover: "covers/ghost-in-the-wires.jpg",
       title: "Ghost in the Wires", author: "Kevin Mitnick", note: null },
 
-    { id: 12, cover: "https://covers.openlibrary.org/b/isbn/9780593135204-L.jpg",
+    { id: 12, cover: "covers/project-hail-mary.jpg",
       title: "Project Hail Mary", author: "Andy Weir", note: "20.12.2025" },
 
-    { id: 13, cover: "https://covers.openlibrary.org/b/isbn/9780141014081-L.jpg",
+    { id: 13, cover: "covers/maus.jpg",
       title: "Maus", author: "Art Spiegelman", note: null },
 
-    { id: 14, cover: "https://covers.openlibrary.org/b/isbn/9780375714832-L.jpg",
+    { id: 14, cover: "covers/persepolis.jpg",
       title: "Persepolis", author: "Marjane Satrapi", note: "RIP." },
 
-    { id: 15, cover: "https://covers.openlibrary.org/b/isbn/9780684833392-L.jpg",
+    { id: 15, cover: "covers/catch-22.jpg",
       title: "Catch-22", author: "Joseph Heller", note: null },
   ];
 
@@ -647,16 +641,16 @@
   // aren't already up in the main shelf above. Swap any of these out
   // freely; just keep cover / title / author.
   const DATA_HIGHLIGHTS = [
-    { cover: "https://covers.openlibrary.org/b/id/12580063-L.jpg", title: "The Godfather", author: "Mario Puzo" },
-    { cover: "https://covers.openlibrary.org/b/id/4735539-L.jpg", title: "1984", author: "George Orwell" },
-    { cover: "https://covers.openlibrary.org/b/isbn/9780060935467-L.jpg", title: "To Kill a Mockingbird", author: "Harper Lee" },
-    { cover: "https://covers.openlibrary.org/b/isbn/9780812988413-L.jpg", title: "When Breath Becomes Air", author: "Paul Kalanithi" },
-    { cover: "https://covers.openlibrary.org/b/isbn/9780805095159-L.jpg", title: "Being Mortal", author: "Atul Gawande" },
-    { cover: "https://covers.openlibrary.org/b/id/9269965-L.jpg", title: "A Game of Thrones", author: "George R.R. Martin" },
-    { cover: "https://covers.openlibrary.org/b/isbn/9780393327342-L.jpg", title: "Fight Club", author: "Chuck Palahniuk" },
-    { cover: "https://covers.openlibrary.org/b/isbn/9780878160181-L.jpg", title: "A Contract with God", author: "Will Eisner" },
-    { cover: "https://covers.openlibrary.org/b/isbn/9780802142818-L.jpg", title: "The Inheritance of Loss", author: "Kiran Desai" },
-    { cover: "https://covers.openlibrary.org/b/isbn/9780861715589-L.jpg", title: "Money, Sex, War, Karma", author: "David R. Loy" },
+    { cover: "covers/the-godfather.jpg", title: "The Godfather", author: "Mario Puzo" },
+    { cover: "covers/1984.jpg", title: "1984", author: "George Orwell" },
+    { cover: "covers/to-kill-a-mockingbird.jpg", title: "To Kill a Mockingbird", author: "Harper Lee" },
+    { cover: "covers/when-breath-becomes-air.jpg", title: "When Breath Becomes Air", author: "Paul Kalanithi" },
+    { cover: "covers/being-mortal.jpg", title: "Being Mortal", author: "Atul Gawande" },
+    { cover: "covers/a-game-of-thrones.jpg", title: "A Game of Thrones", author: "George R.R. Martin" },
+    { cover: "covers/fight-club.jpg", title: "Fight Club", author: "Chuck Palahniuk" },
+    { cover: "covers/a-contract-with-god.jpg", title: "A Contract with God", author: "Will Eisner" },
+    { cover: "covers/the-inheritance-of-loss.jpg", title: "The Inheritance of Loss", author: "Kiran Desai" },
+    { cover: "covers/money-sex-war-karma.jpg", title: "Money, Sex, War, Karma", author: "David R. Loy" },
   ];
 
   // Every other "read" book on GoodReads not pictured above — plain text,
