@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🍪 — lucidité</title>
+<meta name="description" content="A cat, remembered with a cookie emoji — photos by Varun Agarwal.">
+<meta name="theme-color" content="#fdf1e0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="lucidité">
+<meta property="og:url" content="https://blog.varunagarwal.com/preview/paws/cookie/">
+<meta property="og:title" content="🍪 — lucidité">
+<meta property="og:description" content="A cat, remembered with a cookie emoji — photos by Varun Agarwal.">
+<meta property="og:image" content="https://blog.varunagarwal.com/preview/paws/cookie/img/04-wide-awake.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🍪 — lucidité">
+<meta name="twitter:description" content="A cat, remembered with a cookie emoji — photos by Varun Agarwal.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../../favicon-512.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+
+<!--
+  COOKIE PAGE — lives at blog.varunagarwal.com/paws/cookie/, a sibling
+  of the Vanilla gallery at /paws/. Same plain HTML/CSS/JS convention,
+  same DATA-array-add-a-photo pattern (see ../index.html, wander/SETUP.md).
+
+  She wasn't given a name — Varun remembers her by the cookie emoji,
+  so that's the page title, not a name. She lived a short while
+  (roughly May-Aug 2025, per the real photo timestamps); a couple of
+  photos were added to the source album later (with an upload date,
+  not a capture date) and are dated only "2025" here rather than
+  guessing a false precision. No AI-invented narrative/intro copy on
+  this page by design — captions stayed short and factual. The one
+  line under the h1 is real now, though: Varun's own words (2026-09-25)
+  — "Found her at the Mangalore airport. The nicest kitten I ever saw."
+  That's the distinction that matters, not "no copy at all."
+
+  TO ADD A PHOTO:
+  Drop the image into img/, then scroll to the DATA array below, copy
+  an existing entry, paste it as a new line, give it the next id, and
+  fill in img / caption / date. Save, commit. No redeploy step needed.
+
+  THEME — same Baloo 2 + Quicksand / paw-print-cream system as the
+  rest of Paws now carries (2026-09-25, see ../index.html), including
+  the bouncy corner-icon name-reveal on the header links. That's
+  chrome, not tone — this page's own copy stays exactly as restrained
+  as before (no captions rewritten, no intro paragraph added back).
+
+  MORE FUN (2026-09-25, second pass) — corner icons idle-bob, the h1
+  now gets the same hover-wobble/click-burst as her siblings (a
+  physics/interaction touch, not new copy, so it doesn't read as
+  walking back the restraint above), and the photo count ticks up
+  from 0. `pawBurst()` is copied verbatim across every Paws page.
+
+  THIRD PASS (2026-09-25) — accent colours swapped for more saturated
+  versions (see ../index.html for the full reasoning; her own
+  restraint on copy/captions is untouched by this, it's still just
+  paint). Clicking a photo now opens a lightbox instead of just
+  bursting confetti (burst still fires too) — ‹›/arrow keys/swipe
+  move between photos, `?p=N` opens straight to one on load, which is
+  how the hub's "Surprise me" now deep-links to a single photo.
+  Corner icons also flash on `:active` (a touch tap fires that before
+  the link navigates, giving mobile a brief preview `:hover` alone
+  wouldn't). Desktop-only cursor trail (see ../index.html) plus a
+  `buzz()` haptic helper on photo taps/lightbox nav. Added her real
+  tagline the same day, from Varun directly — see the note above the
+  DATA array for why that's different from the "no narrative" rule.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #fdf1e0;
+    --bg-soft: #f7e2bf;
+    --surface: #fffaf1;
+    --ink: #2b2013;
+    --ink-soft: rgba(43,32,19,0.6);
+    --line: rgba(43,32,19,0.16);
+    --gold: #e8a93a;
+    --clay: #d2551a;
+    --caramel: #b8790e;
+    --caramel-deep: #7a4e08;
+    --denim: #1d6f72;
+    --rust: #c23018;
+    --max: 1080px;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin: 0;
+    background-color: var(--bg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%232b2013' opacity='0.05'%3E%3Cellipse cx='32' cy='42' rx='10' ry='7.5'/%3E%3Cellipse cx='20' cy='26' rx='4.4' ry='5.6'/%3E%3Cellipse cx='31' cy='21' rx='4.6' ry='6'/%3E%3Cellipse cx='42' cy='26' rx='4.4' ry='5.6'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 64px 64px;
+    color: var(--ink);
+    font-family: "Quicksand", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: inherit; }
+
+  .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+
+  header.site-header{
+    padding: 1.1rem 1.5rem 0.9rem;
+    border-bottom: 2px dashed var(--line);
+  }
+  header.site-header .wrap{ display: flex; justify-content: space-between; align-items: baseline; }
+  .back-link{
+    font-family: "Baloo 2", sans-serif; font-weight: 600;
+    font-size: 1.15rem; letter-spacing: -0.01em;
+    text-decoration: none; color: inherit;
+    display: inline-block; transition: transform .2s ease;
+  }
+  a.back-link:hover{ transform: translateX(-3px); }
+  .back-link .arrow{ color: var(--ink-soft); margin-right: 0.35rem; }
+  .sibling-links{ display: flex; gap: 0.9rem; }
+
+  .corner-pet{
+    position: relative; display: flex; flex-direction: column; align-items: center;
+    text-decoration: none; padding: 2px;
+  }
+  .corner-pet-icon{
+    font-size: 1.5rem; line-height: 1; display: inline-block;
+    transition: transform .15s ease;
+    animation: pet-idle-bob 2.6s ease-in-out infinite;
+  }
+  .corner-pet:nth-child(2) .corner-pet-icon{ animation-delay: .3s; }
+  .corner-pet:nth-child(3) .corner-pet-icon{ animation-delay: .6s; }
+  @keyframes pet-idle-bob{
+    0%,100%{ transform: translateY(0) rotate(0); }
+    50%{ transform: translateY(-3px) rotate(4deg); }
+  }
+  .corner-pet:hover .corner-pet-icon, .corner-pet:active .corner-pet-icon{ animation: pet-bounce .55s ease; }
+  @keyframes pet-bounce{
+    0%{ transform: translateY(0) scale(1) rotate(0); }
+    30%{ transform: translateY(-9px) scale(1.15) rotate(-8deg); }
+    55%{ transform: translateY(0) scale(0.94) rotate(6deg); }
+    75%{ transform: translateY(-3px) scale(1.04) rotate(-2deg); }
+    100%{ transform: translateY(0) scale(1) rotate(0); }
+  }
+  .corner-pet-name{
+    position: absolute; top: 100%; left: 50%; margin-top: 6px;
+    transform: translateX(-50%) translateY(-4px);
+    font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 0.68rem;
+    white-space: nowrap; color: var(--pet-color, var(--ink));
+    background: var(--surface); padding: 3px 10px; border-radius: 999px;
+    border: 1.5px solid var(--pet-color, var(--ink));
+    opacity: 0; pointer-events: none; z-index: 5;
+    transition: opacity .16s ease, transform .16s ease;
+  }
+  .corner-pet:hover .corner-pet-name, .corner-pet:active .corner-pet-name{
+    opacity: 1; transform: translateX(-50%) translateY(0);
+  }
+  @media(min-width:640px){
+    header.site-header{ padding: 2.5rem 1.5rem 1.5rem; }
+  }
+
+  main{ padding: 1.75rem 0 3rem; }
+  @media(min-width:640px){ main{ padding: 3.5rem 0 5rem; } }
+
+  .hero{ max-width: 62ch; margin: 0 0 2.5rem; }
+  h1.title{
+    font-family: "Baloo 2", sans-serif; font-weight: 700; color: var(--caramel-deep);
+    font-size: clamp(3rem, 12vw, 5rem); line-height: 1;
+    margin: 0 0 0.5rem;
+    display: inline-block; cursor: pointer; user-select: none;
+    transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  h1.title:hover{ transform: rotate(-2deg) scale(1.03); }
+  h1.title:active{ transform: rotate(-2deg) scale(0.96); }
+  .hero p{
+    font-size: 1rem; font-weight: 600; line-height: 1.7;
+    color: var(--ink-soft); margin: 0 0 0.6rem;
+  }
+  .hero .meta{
+    font-family: "Baloo 2", sans-serif; font-weight: 600;
+    font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--caramel);
+  }
+
+  .grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media(min-width:480px){
+    .grid{ grid-template-columns: 1fr 1fr 1fr; gap: 1.2rem; }
+  }
+  @media(min-width:640px){
+    .grid{ grid-template-columns: repeat(4, 1fr); gap: 1.35rem 1.2rem; }
+  }
+  @media(min-width:960px){
+    .grid{ grid-template-columns: repeat(5, 1fr); }
+  }
+
+  figure.photo{
+    margin: 0; break-inside: avoid;
+  }
+  figure.photo .frame{
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--bg-soft);
+    border: 3px solid var(--ink);
+    box-shadow: 3px 3px 0 0 var(--ink);
+    cursor: pointer;
+    transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s ease;
+  }
+  figure.photo:hover .frame{
+    transform: translateY(-3px) rotate(-1deg);
+    box-shadow: 5px 6px 0 0 var(--ink);
+  }
+  figure.photo .frame:active{
+    transform: translateY(0) scale(0.97) rotate(0deg) !important;
+    box-shadow: 1px 1px 0 0 var(--ink) !important;
+  }
+  figure.photo img{
+    display: block; width: 100%; height: auto;
+  }
+  figcaption{
+    margin-top: 0.6rem;
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 0.75rem;
+  }
+  figcaption .cap{
+    font-family: "Baloo 2", sans-serif; font-weight: 600;
+    font-size: 0.95rem; color: var(--ink);
+  }
+  figcaption .date{
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--ink-soft); white-space: nowrap;
+  }
+
+  /* lightbox — click any photo to enlarge it; ‹ › / arrow keys / swipe
+     move between photos; ?p=N on the URL deep-links straight to one
+     (used by the hub's "Surprise me" button and shareable on its own) */
+  .lightbox{
+    position: fixed; inset: 0; z-index: 900;
+    background: rgba(43,32,19,0.9);
+    display: flex; align-items: center; justify-content: center;
+    padding: 3.5rem 1rem;
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s ease;
+  }
+  .lightbox.open{ opacity: 1; pointer-events: auto; }
+  .lb-content{
+    max-width: min(900px, 92vw); max-height: 100%;
+    display: flex; flex-direction: column; align-items: center;
+    transform: scale(0.92); transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .lightbox.open .lb-content{ transform: scale(1); }
+  .lb-content img{
+    max-width: 100%; max-height: 74vh; display: block;
+    border-radius: 16px; border: 4px solid var(--surface);
+    box-shadow: 0 14px 44px rgba(0,0,0,0.4);
+    touch-action: pan-y;
+  }
+  .lb-caption{ margin-top: 1rem; text-align: center; color: var(--surface); }
+  .lb-cap{ font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1.15rem; display: block; }
+  .lb-date{ font-size: 0.68rem; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.7; }
+  .lb-close, .lb-nav{
+    position: fixed; border: none; border-radius: 50%;
+    background: var(--surface); color: var(--ink); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 901; transition: transform .15s cubic-bezier(.34,1.56,.64,1);
+  }
+  .lb-close{
+    top: 1rem; right: 1rem; width: 42px; height: 42px;
+    font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1.05rem;
+  }
+  .lb-close:hover{ transform: rotate(90deg) scale(1.1); }
+  .lb-nav{
+    top: 50%; transform: translateY(-50%); width: 48px; height: 48px; font-size: 1.6rem;
+  }
+  .lb-nav:hover{ transform: translateY(-50%) scale(1.15); }
+  .lb-nav:active{ transform: translateY(-50%) scale(0.9); }
+  .lb-prev{ left: 0.75rem; }
+  .lb-next{ right: 0.75rem; }
+  @media(max-width:640px){
+    .lb-nav{ width: 40px; height: 40px; font-size: 1.3rem; }
+    .lb-close{ width: 36px; height: 36px; font-size: 0.95rem; }
+  }
+
+  footer{
+    max-width: var(--max); margin: 2rem auto 0; padding: 1.25rem 1.5rem 1.5rem;
+    color: var(--ink-soft); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em;
+    border-top: 2px dashed var(--line);
+    text-align: center;
+  }
+  @media(min-width:640px){
+    footer{ margin: 3rem auto 0; padding: 2rem 1.5rem 3.5rem; }
+  }
+  .footer-site{
+    color: var(--ink); text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .footer-site:hover{ border-bottom-color: var(--caramel); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="back-link" href="../"><span class="arrow">←</span>paws</a>
+    <div class="sibling-links">
+      <a class="corner-pet" href="../vanilla/" style="--pet-color:var(--clay)"><span class="corner-pet-icon">🐕</span><span class="corner-pet-name">Vanilla</span></a>
+      <a class="corner-pet" href="../scrappy/" style="--pet-color:var(--denim)"><span class="corner-pet-icon">🦮</span><span class="corner-pet-name">Scrappy</span></a>
+      <a class="corner-pet" href="../dexter/" style="--pet-color:var(--rust)"><span class="corner-pet-icon">🐾</span><span class="corner-pet-name">Dexter</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1 class="title" id="pageTitle">🍪</h1>
+      <p>Found her at the Mangalore airport. The nicest kitten I ever saw.</p>
+      <span class="meta" id="photo-count"></span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<footer>
+  <a class="footer-site" href="https://varunagarwal.com">varunagarwal.com</a>
+  <p style="margin:0.6rem 0 0;">lucidité, by Varun Agarwal</p>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">›</button>
+  <div class="lb-content">
+    <img id="lbImg" src="" alt="">
+    <div class="lb-caption">
+      <span class="lb-cap" id="lbCap"></span>
+      <span class="lb-date" id="lbDate"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = [
+  {id:1, img:'img/01-first-day.jpg', caption:'First day', date:'May 2025'},
+  {id:2, img:'img/02-settling-in.jpg', caption:'Settling in', date:'Jul 2025'},
+  {id:3, img:'img/03-held.jpg', caption:'Held', date:'Jul 2025'},
+  {id:4, img:'img/04-wide-awake.jpg', caption:'Wide awake', date:'Jul 2025'},
+  {id:5, img:'img/05-sprawled-out.jpg', caption:'Sprawled out', date:'Jul 2025'},
+  {id:6, img:'img/06-hiding-spot.jpg', caption:'Hiding spot', date:'Jul 2025'},
+  {id:7, img:'img/07-napping.jpg', caption:'Napping', date:'Aug 2025'},
+  {id:8, img:'img/08-playing.jpg', caption:'Playing', date:'Aug 2025'},
+  {id:9, img:'img/09-curled-up.jpg', caption:'Curled up', date:'2025'},
+];
+
+const grid = document.getElementById('grid');
+grid.innerHTML = DATA.map((p, i) => `
+  <figure class="photo" data-idx="${i}">
+    <div class="frame">
+      <img src="${p.img}" alt="${p.caption}" loading="lazy">
+    </div>
+    <figcaption>
+      <span class="cap">${p.caption}</span>
+      <span class="date">${p.date}</span>
+    </figcaption>
+  </figure>
+`).join('');
+
+/* count-up instead of just appearing — sets the real value first so a
+   backgrounded tab (rAF never ticks while hidden) still shows the
+   right count, then animates on top of it when rAF does fire */
+(function animateCount(el, target, suffix){
+  el.textContent = target + suffix;
+  const start = performance.now(), dur = 650;
+  function tick(now){
+    const p = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(eased * target) + suffix;
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})(document.getElementById('photo-count'), DATA.length, ' photos');
+
+/* click the title or any photo for a little paw-print confetti burst
+   — same helper copied onto every Paws page, keep in sync if tuned */
+function pawBurst(x, y){
+  for(let i=0; i<12; i++){
+    const el = document.createElement('span');
+    el.textContent = '🐾';
+    el.style.cssText = `position:fixed; left:${x}px; top:${y}px; font-size:${12+Math.random()*12}px; pointer-events:none; z-index:999; opacity:1; transition:transform .7s cubic-bezier(.2,.8,.2,1), opacity .7s ease;`;
+    document.body.appendChild(el);
+    const angle = Math.random()*Math.PI*2, dist = 50+Math.random()*70;
+    requestAnimationFrame(() => {
+      el.style.transform = `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist-30}px) rotate(${Math.random()*360}deg)`;
+      el.style.opacity = '0';
+    });
+    setTimeout(() => el.remove(), 750);
+  }
+}
+document.getElementById('pageTitle').addEventListener('click', (e) => pawBurst(e.clientX, e.clientY));
+
+/* lightbox — click a photo to enlarge it; ‹ › / arrow keys / swipe
+   move between photos; ?p=N deep-links straight to one (the hub's
+   "Surprise me" uses this, and it's shareable on its own) */
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbCap = document.getElementById('lbCap');
+const lbDate = document.getElementById('lbDate');
+let lbIndex = -1;
+
+function buzz(ms){ if (navigator.vibrate) navigator.vibrate(ms); }
+
+function openLightbox(idx){
+  lbIndex = (idx + DATA.length) % DATA.length;
+  const item = DATA[lbIndex];
+  lbImg.src = item.img;
+  lbImg.alt = item.caption;
+  lbCap.textContent = item.caption;
+  lbDate.textContent = item.date || '';
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const url = new URL(window.location);
+  url.searchParams.set('p', lbIndex + 1);
+  history.replaceState(null, '', url);
+}
+function closeLightbox(){
+  lb.classList.remove('open');
+  document.body.style.overflow = '';
+  const url = new URL(window.location);
+  url.searchParams.delete('p');
+  history.replaceState(null, '', url);
+}
+function navLightbox(delta){
+  buzz(8);
+  openLightbox(lbIndex + delta);
+}
+
+document.getElementById('lbClose').addEventListener('click', closeLightbox);
+document.getElementById('lbPrev').addEventListener('click', () => navLightbox(-1));
+document.getElementById('lbNext').addEventListener('click', () => navLightbox(1));
+lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+document.addEventListener('keydown', (e) => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') navLightbox(-1);
+  if (e.key === 'ArrowRight') navLightbox(1);
+});
+let lbTouchX = 0;
+lb.addEventListener('touchstart', (e) => { lbTouchX = e.touches[0].clientX; }, {passive:true});
+lb.addEventListener('touchend', (e) => {
+  const dx = e.changedTouches[0].clientX - lbTouchX;
+  if (Math.abs(dx) > 50) navLightbox(dx > 0 ? -1 : 1);
+}, {passive:true});
+
+grid.addEventListener('click', (e) => {
+  const fig = e.target.closest('.photo');
+  if (!fig) return;
+  pawBurst(e.clientX, e.clientY);
+  buzz(12);
+  openLightbox(parseInt(fig.dataset.idx, 10));
+});
+
+/* deep link: ?p=N opens straight to that photo on load */
+(function(){
+  const p = parseInt(new URLSearchParams(window.location.search).get('p'), 10);
+  if (!isNaN(p) && p >= 1 && p <= DATA.length) openLightbox(p - 1);
+})();
+
+/* desktop-only cursor trail of little paw prints — gated on a real
+   mouse so touch devices (no cursor to trail) don't get it. Same
+   snippet on every Paws page. */
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let lastPaw = 0;
+  document.addEventListener('mousemove', (e) => {
+    const now = Date.now();
+    if (now - lastPaw < 120) return;
+    lastPaw = now;
+    const paw = document.createElement('span');
+    paw.textContent = '🐾';
+    paw.style.cssText = `position:fixed; left:${e.clientX}px; top:${e.clientY}px; font-size:13px; pointer-events:none; z-index:9999; opacity:0.55; transform:translate(-50%,-50%) rotate(${Math.random()*50-25}deg); transition:opacity 1s ease, transform 1s ease;`;
+    document.body.appendChild(paw);
+    requestAnimationFrame(() => {
+      paw.style.opacity = '0';
+      paw.style.transform += ' scale(0.4) translateY(6px)';
+    });
+    setTimeout(() => paw.remove(), 1000);
+  });
+}
+</script>
+
+</body>
+</html>

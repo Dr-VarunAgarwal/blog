@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UDUPI — Wander</title>
+<meta name="description" content="Quiet lakes and backroads around Udupi, Karnataka — plus a night of Bhoota Kola ritual theatre in neighboring Manipal.">
+<meta name="theme-color" content="#0B2B2A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wander">
+<meta property="og:url" content="https://blog.varunagarwal.com/preview/wander/udupi/">
+<meta property="og:title" content="Udupi · Wander">
+<meta property="og:description" content="Quiet lakes and backroads around Udupi, Karnataka — plus a night of Bhoota Kola ritual theatre in neighboring Manipal.">
+<meta property="og:image" content="https://blog.varunagarwal.com/preview/wander/udupi/img/08-kola-frontal-mandala.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Udupi · Wander">
+<meta name="twitter:description" content="Quiet lakes and backroads around Udupi, Karnataka — plus a night of Bhoota Kola ritual theatre in neighboring Manipal.">
+<meta name="twitter:image" content="https://blog.varunagarwal.com/preview/wander/udupi/img/08-kola-frontal-mandala.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../favicon-512.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@500;700;800&family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asphalt:#0B2B2A;
+    --concrete:#152F2A;
+    --concrete-2:#112824;
+    --chalk:#EAF2EE;
+    --chalk-dim:#7FA396;
+    --acid:#4FC3B0;
+    --hot:#E8703A;
+    --tape:#D9C9A3;
+    --line: rgba(79,195,176,0.16);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+  img{ -webkit-touch-callout: none; }
+  html,body{margin:0;padding:0;}
+  body{
+    background-color: var(--asphalt);
+    color:var(--chalk);
+    font-family:'EB Garamond', serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  /* grain overlay */
+  body::before{
+    content:"";
+    position:fixed; inset:0; pointer-events:none; z-index:999;
+    opacity:0.04; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---- masthead: the drone shot, full width, dissolving into the lake ---- */
+  header{
+    position:relative; isolation:isolate; overflow:hidden;
+    min-height:min(82vh, 720px); display:flex; flex-direction:column; justify-content:flex-end;
+    padding:110px 22px 0;
+  }
+  .hero-photo{
+    position:absolute; inset:0; z-index:-1; width:100%; height:100%; object-fit:cover; object-position:center 55%;
+    -webkit-mask-image:linear-gradient(#000 45%, transparent 97%); mask-image:linear-gradient(#000 45%, transparent 97%);
+  }
+  header::after{
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:linear-gradient(180deg, rgba(8,38,38,0.55) 0%, rgba(8,38,38,0) 26%, rgba(8,38,38,0.72) 66%, var(--asphalt) 100%);
+  }
+  .header-top{
+    position:absolute; top:14px; right:18px; z-index:2;
+    display:flex; align-items:center; gap:8px;
+  }
+  .header-mark{
+    display:flex; align-items:center;
+    font-family:'Baloo Tamma 2', sans-serif; font-weight:600; font-size:19px; letter-spacing:0.14em;
+    color:var(--acid);
+    text-shadow:1px 1px 0 rgba(0,0,0,0.5);
+    flex:0 0 auto;
+    transition:font-size .3s ease;
+  }
+  .mode-icon-btn{
+    width:34px; height:34px; border-radius:4px;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--line); background:var(--concrete);
+    color:var(--chalk-dim); font-size:15px; cursor:pointer;
+    flex:0 0 auto; transition:color .2s ease, border-color .2s ease;
+  }
+  .mode-icon-btn.is-fun{ color:var(--acid); border-color:rgba(79,195,176,0.35); }
+  .header-mark{ color:#fff; }
+  .header-inner{ width:100%; max-width:1180px; margin:0 auto; }
+  .eyebrow{ position:absolute; top:20px; left:22px; font-size:15px; color:#fff; }
+  .eyebrow a{ color:#fff; text-decoration:none; border-bottom:1px solid rgba(255,255,255,0.6); }
+  h1{
+    font-family:'Baloo Tamma 2', sans-serif; font-weight:800; font-size:clamp(76px, 17vw, 190px);
+    line-height:0.8; letter-spacing:-0.035em; margin:0; color:#fff;
+  }
+  .kn{ display:block; font-family:'Baloo Tamma 2', sans-serif; font-weight:500; font-size:clamp(24px, 3.4vw, 40px); line-height:1.2; color:#9FE3D6; margin-bottom:6px; }
+  .sub{ font-size:18px; line-height:1.55; max-width:58ch; margin:6px 0 0; color:#DCEDE8; }
+
+  .filters{ display:flex; gap:10px; flex-wrap:wrap; width:100%; max-width:1180px; margin:0 auto; padding:26px 0 0; }
+  .chip{
+    font-family:'Baloo Tamma 2', sans-serif; font-weight:500; font-size:16px; line-height:1;
+    padding:11px 18px 8px; border:0; border-radius:99px; background:rgba(159,227,214,0.13); color:#CDEBE4; cursor:pointer;
+  }
+  .chip:hover{ background:rgba(159,227,214,0.24); }
+  .chip.active{ background:#9FE3D6; color:#06302E; }
+  .count{ width:100%; max-width:1180px; margin:0 auto; font-size:15px; color:#A9CFC6; padding:14px 0 0; }
+  .count b{ font-weight:500; color:#fff; }
+
+  main{ padding:0; }
+  .chapter{ padding:34px 22px 56px; }
+  .chapter > *{ max-width:1180px; margin-left:auto; margin-right:auto; }
+  .chapter-head{ padding:0 0 22px; }
+  .chapter-head h2{ font-family:'Baloo Tamma 2', sans-serif; font-weight:700; font-size:clamp(34px, 5vw, 58px); line-height:1; letter-spacing:-0.02em; margin:0; }
+  .chapter-head p{ margin:2px 0 0; font-size:18px; color:#B5D8D0; }
+  .shore{ display:block; width:100%; max-width:none; height:54px; }
+
+  /* the night of the kola: lamp-black and vermilion, marigolds strung above */
+  .chapter.night{
+    padding-top:0;
+    background:
+      radial-gradient(ellipse 70% 620px at 50% 0, rgba(238,146,32,0.30), transparent 72%),
+      linear-gradient(180deg, #4A0F10 0, #2A090B 520px, #180507 100%);
+  }
+  .toran{
+    max-width:none; margin:0 -22px 40px; height:78px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='78' viewBox='0 0 128 78'%3E%3Cpath d='M0 3Q64 78 128 3' fill='none' stroke='%23F6A71C' stroke-width='11' stroke-linecap='round' stroke-dasharray='.1 9.6'/%3E%3Cpath d='M0 3Q64 78 128 3' fill='none' stroke='%23FFD257' stroke-width='5' stroke-linecap='round' stroke-dasharray='.1 9.6'/%3E%3Cpath d='M0 5v56M128 5v56' stroke='%23E2571B' stroke-width='10' stroke-linecap='round' stroke-dasharray='.1 9'/%3E%3Ccircle cy='66' r='7' fill='%23C2182B'/%3E%3Ccircle cx='128' cy='66' r='7' fill='%23C2182B'/%3E%3C/svg%3E") center top/128px 78px repeat-x;
+  }
+  .night .chapter-head h2{ color:#FFC83D; }
+  .night .chapter-head p{ color:#F3CDB0; }
+
+  /* rows keep every photo at its own shape: wide ones take more of the row */
+  .wall{ display:flex; flex-wrap:wrap; gap:16px; }
+  .card{ --h:300px; flex:calc(var(--ar) * 10) 1 calc(var(--ar) * var(--h)); cursor:pointer; }
+  .wall::after{ content:""; flex:5 1 0; }
+  @media(max-width:640px){ .card{ --h:200px; } .wall{ gap:14px 10px; } .wall::after{ flex-grow:0.01; } }
+  .card .thumb{ border-radius:3px; }
+  .card:hover .thumb, .card:focus-visible .thumb{ outline:3px solid #9FE3D6; outline-offset:3px; }
+  .night .card:hover .thumb, .night .card:focus-visible .thumb{ outline-color:#FFC83D; }
+
+  body.mode-simple .toran, body.mode-simple .shore{ display:none; }
+  body.mode-simple .chapter.night{ background:#1D0708; padding-top:40px; }
+  body.mode-simple .wall{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap:22px 16px; align-items:start; }
+  body.mode-simple .wall::after{ display:none; }
+
+  .thumb{
+    width:100%; min-height:80px;
+    background:var(--concrete-2);
+    position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    -webkit-user-select:none; user-select:none;
+    -webkit-user-drag:none;
+  }
+  .thumb.has-photo{
+    display:block;
+  }
+  .thumb.has-photo.crop{ aspect-ratio:1/1; }
+  .thumb.has-photo img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
+    pointer-events:none; -webkit-user-drag:none;
+  }
+  .thumb .glyph{font-size:38px; opacity:0.85;}
+  .thumb::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(160deg, rgba(255,255,255,0.03), transparent 40%);
+  }
+  .wm-mark{
+    position:absolute; z-index:3; pointer-events:none;
+    bottom:10px; right:10px;
+    width:30px; height:30px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(11,31,29,0.5); backdrop-filter:blur(2px);
+    border:1px solid rgba(234,242,238,0.25);
+    font-family:'Baloo Tamma 2', sans-serif; font-size:11px; letter-spacing:0.08em;
+    color:rgba(234,242,238,0.8);
+  }
+  .video-badge{
+    position:absolute; top:8px; right:8px;
+    background:rgba(0,0,0,0.55); color:var(--chalk);
+    font-size:9px; letter-spacing:0.08em; padding:3px 7px; border-radius:3px;
+    border:1px solid rgba(234,242,238,0.2);
+  }
+
+  .meta{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .meta .title{ flex:1 0 100%; font-size:20px; line-height:1.2; }
+  .meta{ padding:7px 1px 6px; font-size:15px; color:#B5D8D0; }
+  .meta:empty{ display:none; }
+  .night .meta{ color:#EBC3A4; }
+  .meta .title{ color:var(--chalk); }
+  .tag{ font-size:14px; padding:3px 11px; border-radius:99px; background:rgba(159,227,214,0.13); color:#CDEBE4; }
+
+  /* description drawer */
+  .scrim{
+    position:fixed; inset:0; background:rgba(5,12,11,0.75);
+    opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:100;
+    backdrop-filter: blur(2px);
+  }
+  .scrim.open{opacity:1; pointer-events:auto;}
+  .drawer{
+    position:fixed; left:0; right:0; bottom:0; z-index:101;
+    background:var(--concrete);
+    border-top:1px solid var(--line);
+    border-radius:14px 14px 0 0;
+    padding:22px 20px 28px;
+    transform:translateY(100%);
+    transition:transform .32s cubic-bezier(.2,.8,.2,1);
+    max-height:78vh; overflow-y:auto;
+    box-shadow:0 -20px 50px rgba(0,0,0,0.5);
+  }
+  .drawer.open{transform:translateY(0);}
+  .drawer-handle{
+    width:36px; height:4px; background:var(--line); border-radius:4px; margin:0 auto 16px;
+  }
+  .drawer .thumb{margin-bottom:16px;}
+  /* the opened photo always fits on screen, whatever its shape */
+  .drawer .thumb.has-photo{ width:min(100%, calc(56vh * (var(--ar, 1)))); margin:0 auto 16px; }
+  @media(min-width:860px){
+    .drawer{ max-width:820px; margin:0 auto; border-radius:14px 14px 0 0; }
+  }
+  .card:focus-visible, .chip:focus-visible, .drawer-close:focus-visible{ outline:2px solid currentColor; outline-offset:4px; }
+  .drawer-close{
+    position:absolute; top:16px; right:16px;
+    background:none; border:1px solid var(--line); color:var(--chalk-dim);
+    width:30px; height:30px; border-radius:100px; font-size:14px; cursor:pointer;
+  }
+  .d-loc{font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--chalk-dim); display:flex; justify-content:space-between; align-items:center;}
+  .d-loc .date{color:rgba(234,242,238,0.35); font-style:normal; letter-spacing:0.06em;}
+  .d-title{font-family:'EB Garamond',serif; font-weight:600; font-size:26px; text-transform:none; margin:6px 0 2px; line-height:1.1;}
+  .d-notes{font-size:13.5px; line-height:1.65; color:var(--chalk); white-space:pre-line;}
+  .d-notes:empty{display:none;}
+  .d-tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:16px;}
+
+  footer{
+    background:#180507; text-align:center; padding:34px 16px 60px; color:var(--chalk); font-size:16px;
+  }
+  footer a{color:var(--acid); text-decoration:none;}
+
+  .empty{
+    text-align:center; padding:60px 20px; color:var(--chalk-dim); font-size:12px;
+  }
+  .tags, .d-tags{ gap:8px; }
+  .d-loc, .d-loc .date{ font-size:15px; letter-spacing:0; text-transform:none; color:var(--chalk); }
+  .d-notes{ font-size:17px; }
+  .d-tags .tag{ text-transform:none; }
+  @media(prefers-reduced-motion:reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <img class="hero-photo" src="img/01-lake-boats-aerial.jpg" alt="">
+  <div class="header-top">
+    <button class="mode-icon-btn is-fun" id="modeIconBtn" title="Toggle fun / simple mode" aria-label="Toggle fun or simple layout">✦</button>
+    <span class="header-mark">VA</span>
+  </div>
+  <div class="header-inner">
+    <div class="title-block">
+      <div class="eyebrow"><a href="../">← wander ~ field notes</a> / udupi</div>
+      <span class="kn" lang="kn">ಉಡುಪಿ</span>
+      <h1>Udupi</h1>
+    </div>
+    <div class="sub">Quiet lakes and backroads around Udupi, Karnataka — palm-lined water, evening walks, one drone shot that got lucky. Plus a night of Bhoota Kola, spirit-worship ritual theatre, at a shrine in neighboring Manipal. Tap in to browse.</div>
+  </div>
+
+  <div class="filters" id="filters"></div>
+  <div class="count" id="count"></div>
+</header>
+
+<main>
+  <div id="wall"></div>
+  <div class="empty" id="empty" style="display:none;">Nothing matches that combo yet. Clear a filter.</div>
+</main>
+
+<footer>
+  Udupi, Karnataka
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Photo details">
+  <div class="drawer-handle"></div>
+  <button class="drawer-close" id="drawerClose" aria-label="Close">✕</button>
+  <div class="thumb" id="dThumb"><span class="glyph" id="dGlyph"></span></div>
+  <div class="d-loc" id="dLoc"></div>
+  <div class="d-title" id="dTitle"></div>
+  <div class="d-notes" id="dNotes"></div>
+  <div class="d-tags" id="dTags"></div>
+</div>
+
+<script>
+/* ============================================================
+   DATA — one object per photo/video.
+
+   img       — file path in img/
+   type      — "photo" | "video"
+   category  — one of the CATEGORIES below
+   location  — plain text
+   notes     — YOUR words only. Leave "" and nothing shows
+               until you write something. Claude never edits this.
+   altText   — optional, Claude's description of the piece. Used as
+               the image's accessible name (aria-label) for screen
+               readers — never shown as visible copy on the page.
+   tags      — short labels, freely organised
+   ratio     — "width/height" of the actual image file, used so the
+               photo displays at its true proportions.
+   order     — controls display sequence, lowest first.
+   colorFrame— optional "r,g,b" string for a colour-sampled frame accent.
+   date      — optional ISO date/time string, pulled from EXIF.
+   ============================================================ */
+const CATEGORIES = [
+  {id:'landscape',   label:'Landscape'},
+  {id:'trail',        label:'Trail'},
+  {id:'golden-hour',  label:'Golden Hour'},
+  {id:'kola',         label:'Bhoota Kola'},
+];
+
+const GLYPHS = {'landscape':'🌊','trail':'🌳','golden-hour':'🌅','kola':'🎭'};
+
+const MONOGRAM_TEXT = 'VA';
+
+const DATA = [
+  {id:1, img:'img/01-lake-boats-aerial.jpg', type:'photo', category:'landscape', title:'', location:'Udupi, Karnataka, India', notes:"", altText:"Drone shot over a small backwater — a couple of narrow wooden boats pulled up on the bank, palms crowding right to the waterline. First flight with the new drone, from the look of the framing.", tags:['drone','aerial','boats'], ratio:'1280/722', date:'2025-08-24T11:09:27', order:1, colorFrame:'98,148,231'},
+  {id:2, img:'img/02-lake-island-framed-trees.jpg', type:'photo', category:'landscape', title:'', location:'Udupi, Karnataka, India', notes:"", altText:"Overcast lake view framed through a tree trunk in the foreground — a small tree-covered island sitting in the middle of the water.", tags:['framed shot','island','overcast'], ratio:'964/1280', date:'2025-08-03T18:02:11', order:2},
+  {id:3, img:'img/03-lake-island-wide.jpg', type:'photo', category:'landscape', title:'', location:'Udupi, Karnataka, India', notes:"", altText:"Wider view of the same kind of lake and island, different visit — grey sky, water down a little, more of the bank exposed.", tags:['wide shot','island','overcast'], ratio:'1280/964', date:'2026-02-21T17:34:00', order:3},
+  {id:4, img:'img/04-walking-path-leaves.jpg', type:'photo', category:'trail', title:'', location:'Udupi, Karnataka, India', notes:"", altText:"Paved walking path cutting through a stand of trees, yellow fallen leaves scattered across the tarmac — looks like a lakeside park path.", tags:['walking path','fallen leaves','trees'], ratio:'964/1280', date:'2026-02-25T18:03:52', order:4},
+  {id:5, img:'img/05-sunset-lake.jpg', type:'photo', category:'golden-hour', title:'', location:'Udupi, Karnataka, India', notes:"", altText:"Sun going down over the same lake, shot through tree branches with a bit of a lens flare — same walk as the path shot, a few minutes later by the look of the light.", tags:['sunset','silhouette','lake'], ratio:'964/1280', date:'2026-02-25T18:18:15', order:5, colorFrame:'140,82,52'},
+  {id:6, img:'img/06-kola-canopy-crowd.jpg', type:'photo', category:'kola', title:'', location:'Manipal, Karnataka, India', notes:"", altText:"Wide view up into a temple pandal's decorated canopy — dense rows of marigold and rose garlands hanging down, fairy lights strung between them, a crowd gathered underneath for a Bhoota Kola ritual performance at night.", tags:['bhoota kola','pandal','night'], ratio:'1280/720', date:'2026-03-14T22:47:25', order:6},
+  {id:7, img:'img/07-kola-arms-raised.jpg', type:'photo', category:'kola', title:'', location:'Manipal, Karnataka, India', notes:"", altText:"A Bhoota Kola performer in a red and gold costume with a yellow-painted mask, arms raised and bangled wrists spread wide, dancing before a large marigold-and-purple flower mandala shaped like a deity's face, ringed by photographers and onlookers.", tags:['bhoota kola','performer','night ritual'], ratio:'1280/720', date:'2026-03-14T22:47:32', order:7},
+  {id:8, img:'img/08-kola-frontal-mandala.jpg', type:'photo', category:'kola', title:'', location:'Manipal, Karnataka, India', notes:"", altText:"The same red-costumed performer standing calmly facing the camera, garlands stacked to the chin, the marigold flower-mandala of a deity's face glowing on the banner behind, priests in pink and orange flanking the altar.", tags:['bhoota kola','shrine','flower mandala'], ratio:'1280/720', date:'2026-03-14T22:48:29', order:8, colorFrame:'197,138,30'},
+  {id:9, img:'img/09-kola-back-turned-hair.jpg', type:'photo', category:'kola', title:'', location:'Manipal, Karnataka, India', notes:"", altText:"A performer with long loose black hair seen from behind, red costume, facing into the flower-mandala shrine — a quieter, more ritual moment between dance sequences.", tags:['bhoota kola','ritual moment'], ratio:'1280/720', date:'2026-03-14T22:53:31', order:9},
+  {id:10, img:'img/10-kola-gold-mask-portrait.jpg', type:'photo', category:'kola', title:'', location:'Manipal, Karnataka, India', notes:"", altText:"Vertical shot of a performer wearing an ornate gold circular headpiece over long black hair, facing away from the camera toward the flower-mandala altar, marigold garlands and fairy lights hanging overhead.", tags:['bhoota kola','gold mask','portrait'], ratio:'720/1280', date:'2026-03-14T22:54:51', order:10, colorFrame:'160,102,0'},
+  {id:11, img:'img/11-kola-second-mask-entering.jpg', type:'photo', category:'kola', title:'', location:'Manipal, Karnataka, India', notes:"", altText:"A different Bhoota Kola performer entering — yellow face paint under a tall orange-fringed gold headdress, red costume — flanked by camera operators and a line of onlookers in front of the same flower-mandala backdrop.", tags:['bhoota kola','new mask','entrance'], ratio:'1280/720', date:'2026-03-14T23:02:09', order:11},
+  {id:12, img:'img/12-kola-procession-dhotis.jpg', type:'photo', category:'kola', title:'', location:'Manipal, Karnataka, India', notes:"", altText:"A line of men in matching pink and orange dhotis and sashes, seen from behind, walking in procession past the flower-mandala shrine as part of the night's rites.", tags:['bhoota kola','procession','ritual attendants'], ratio:'1280/720', date:'2026-03-14T23:04:39', order:12},
+  {id:13, img:'img/13-kola-cymbals-raised.jpg', type:'photo', category:'kola', title:'', location:'Manipal, Karnataka, India', notes:"", altText:"The orange-headdressed performer mid-gesture, holding a pair of gold cymbal-like anklets aloft in front of the crowd and shrine.", tags:['bhoota kola','cymbals','gesture'], ratio:'1280/720', date:'2026-03-14T23:07:42', order:13},
+  {id:14, img:'img/14-kola-grass-skirt-entering.jpg', type:'photo', category:'kola', title:'', location:'Manipal, Karnataka, India', notes:"", altText:"A performer in a dried-grass skirt and red top, wearing an ornate gold headdress with orange fringe, walking into frame past seated onlookers and photographers — a later, different spirit in the same night's kola.", tags:['bhoota kola','grass skirt','entrance'], ratio:'1280/720', date:'2026-03-14T23:15:40', order:14},
+  {id:15, img:'img/15-kola-grass-skirt-dance.jpg', type:'photo', category:'kola', title:'', location:'Manipal, Karnataka, India', notes:"", altText:"The same grass-skirted performer mid-motion, hair swinging, dancing before the flower mandala as the night's rites continue.", tags:['bhoota kola','grass skirt','dance'], ratio:'1280/720', date:'2026-03-14T23:26:15', order:15},
+  {id:16, img:'img/16-kola-altar-canopy-full.jpg', type:'photo', category:'kola', title:'', location:'Manipal, Karnataka, India', notes:"", altText:"A wider view of the garland-hung canopy and flower-mandala altar, a drummer and yellow-clad performer visible at its base, the crowd seated in front under strings of orange and marigold garlands.", tags:['bhoota kola','altar','canopy'], ratio:'1542/2048', order:16},
+  {id:17, img:'img/17-kola-yellow-mask-flanked.jpg', type:'photo', category:'kola', title:'', location:'Manipal, Karnataka, India', notes:"", altText:"A performer with a yellow-painted face, eyes closed, wrapped in layered flower garlands, flanked by a fringed gold headdress structure and a priest holding an oil lamp.", tags:['bhoota kola','yellow mask','close-up'], ratio:'1542/2048', order:17},
+  {id:18, img:'img/18-kola-headdress-priest-back.jpg', type:'photo', category:'kola', title:'', location:'Manipal, Karnataka, India', notes:"", altText:"A performer in a gold headdress and grass skirt seen from behind, standing beside a bare-chested priest in a white dhoti, the fringed marigold arch of the altar rising behind them.", tags:['bhoota kola','priest','ritual moment'], ratio:'1542/2048', order:18, colorFrame:'196,150,40'},
+  {id:19, img:'img/19-kola-grass-skirt-purple-lights.jpg', type:'photo', category:'kola', title:'', location:'Manipal, Karnataka, India', notes:"", altText:"A grass-skirted performer mid-dance beside a drummer, strings of purple fairy lights glowing overhead, a crowd with phones raised watching from the edges.", tags:['bhoota kola','dance','fairy lights'], ratio:'1542/2048', order:19},
+  {id:20, img:'img/20-kola-streetlight-halo.jpg', type:'photo', category:'kola', title:'', location:'Manipal, Karnataka, India', notes:"", altText:"A grass-skirted performer standing still beneath a bright streetlight that haloes the garlanded headdress, purple fairy lights strung across the frame behind, the seated crowd watching below.", tags:['bhoota kola','streetlight','portrait'], ratio:'1542/2048', order:20, colorFrame:'214,178,60'},
+  {id:21, img:'img/21-kola-pandal-wide-dance.jpg', type:'photo', category:'kola', title:'', location:'Manipal, Karnataka, India', notes:"", altText:"A wide view of the full pandal at night, its ceiling strung with lights, a grass-skirted performer dancing at center while a packed crowd watches from plastic chairs on the orange dirt floor.", tags:['bhoota kola','pandal','wide shot'], ratio:'1542/2048', order:21},
+  {id:22, img:'img/22-kola-motion-blur-dance.jpg', type:'photo', category:'kola', title:'', location:'Manipal, Karnataka, India', notes:"", altText:"A long-exposure shot of a grass-skirted performer spinning, the costume blurred into streaks of gold and red motion against the lit canopy and watching crowd.", tags:['bhoota kola','motion blur','dance'], ratio:'1542/2048', order:22},
+  {id:23, img:'img/23-kola-shrine-tower-lit.jpg', type:'photo', category:'kola', title:'', location:'Manipal, Karnataka, India', notes:"", altText:"The shrine's entrance tower lit up in a dense grid of red, green, blue and gold bulbs against the night sky, a crowd gathered beneath its illuminated gateway.", tags:['bhoota kola','shrine','lights'], ratio:'1542/2048', order:23, colorFrame:'190,40,60'},
+];
+
+/* ============================================================
+   Rendering
+   ============================================================ */
+let activeCat = 'all';
+
+function formatDate(iso){
+  if(!iso) return '';
+  const d = new Date(iso);
+  if(isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+}
+
+function renderFilters(){
+  const wrap = document.getElementById('filters');
+  const chips = [{id:'all', label:'All'}, ...CATEGORIES];
+  wrap.innerHTML = chips.map(c => `
+    <button class="chip ${activeCat===c.id?'active':''}" data-cat="${c.id}">${c.label}</button>
+  `).join('');
+  wrap.querySelectorAll('.chip').forEach(el=>{
+    el.onclick = () => { activeCat = el.dataset.cat; renderFilters(); renderWall(); };
+  });
+}
+
+function thumbHTML(item, opts){
+  opts = opts || {};
+  const g = GLYPHS[item.category] || '📍';
+  if(item.img){
+    const cropClass = opts.crop ? ' crop' : '';
+    const label = (item.altText || item.title || item.category || 'photo').replace(/"/g,'&quot;');
+    const ratioStyle = item.ratio && !opts.crop ? ` style="--ar:${item.ratio};aspect-ratio:${item.ratio};${item.colorFrame ? `background:rgb(${item.colorFrame})` : ''}"` : '';
+    return `
+      <div class="thumb has-photo${cropClass}"${ratioStyle}>
+        <img src="${item.img}" alt="${label}" loading="${opts.eager ? 'eager' : 'lazy'}" decoding="async" draggable="false">
+        ${item.type==='video' ? '<div class="video-badge">▶ VIDEO</div>' : ''}
+        <span class="wm-mark">${MONOGRAM_TEXT}</span>
+      </div>
+    `;
+  }
+  return `
+    <div class="thumb">
+      ${item.type==='video' ? '<div class="video-badge">▶ VIDEO</div>' : ''}
+      <span class="glyph" style="font-size:${opts.size||38}px">${g}</span>
+    </div>
+  `;
+}
+
+function formatTime(iso){
+  const d = new Date(iso || '');
+  return isNaN(d.getTime()) ? '' : d.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'}).toLowerCase();
+}
+function formatDay(iso, withYear){
+  return new Date(iso).toLocaleDateString('en-GB', {day:'numeric', month:'long', ...(withYear ? {year:'numeric'} : {})});
+}
+function visibleItems(){
+  const items = DATA
+    .filter(d => activeCat==='all' || d.category===activeCat)
+    .sort((a,b) => (a.order ?? 0) - (b.order ?? 0));
+  document.getElementById('count').innerHTML = `<b>${items.length}</b> photo${items.length===1?'':'s'}`;
+  document.getElementById('empty').style.display = items.length ? 'none' : 'block';
+  return items;
+}
+/* Two chapters: the lakes by day, and the night of the kola. */
+const SHORE = `<svg class="shore" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26Q75 2 150 26T300 26T450 26T600 26T750 26T900 26T1050 26T1200 26V54H0Z" fill="#0F3B38"/><path d="M0 38Q75 16 150 38T300 38T450 38T600 38T750 38T900 38T1050 38T1200 38V54H0Z" fill="#4A0F10"/></svg>`;
+function renderWall(){
+  const items = visibleItems();
+  const day = items.filter(i => i.category !== 'kola'), night = items.filter(i => i.category === 'kola');
+  const wall = document.getElementById('wall');
+  wall.innerHTML =
+    (day.length ? `<section class="chapter">
+      <div class="chapter-head"><h2>Lakes and backroads</h2><p>Udupi</p></div>
+      <div class="wall">${day.map(i => cardHTML(i, i.date ? formatDate(i.date) : '')).join('')}</div>
+    </section>` : '') +
+    (day.length && night.length ? SHORE : '') +
+    (night.length ? `<section class="chapter night">
+      <div class="toran"></div>
+      <div class="chapter-head"><h2>Bhoota Kola</h2><p>Manipal, 14 March 2026</p></div>
+      <div class="wall">${night.map(i => cardHTML(i, formatTime(i.date))).join('')}</div>
+    </section>` : '');
+  wireCards(wall);
+}
+function cardHTML(item, when){
+  return `
+    <div class="card" data-id="${item.id}" role="button" tabindex="0" style="--ar:${item.ratio || '1/1'}">
+      ${thumbHTML(item)}
+      <div class="meta">${item.title ? `<div class="title">${item.title}</div>` : ''}${when ? `<span>${when}</span>` : ''}</div>
+    </div>`;
+}
+function wireCards(root){
+  root.querySelectorAll('.card').forEach(el=>{
+    el.onclick = () => openDrawer(parseInt(el.dataset.id));
+  });
+}
+
+/* ============================================================
+   Colour-sampled frames — refines each flagged card's frame colour by
+   re-reading the actual photo pixels in the browser (never uploads
+   anywhere). The DATA colorFrame value is already a real colour picked
+   from the image, so this only improves on it when it can.
+   ============================================================ */
+
+
+function openDrawer(id){
+  const item = DATA.find(d=>d.id===id);
+  if(!item) return;
+  document.getElementById('dThumb').innerHTML = thumbHTML(item, {size:46, eager:true});
+  document.getElementById('dLoc').innerHTML = `<span>📍 ${item.location}</span>${item.date ? `<span class="date">${formatDate(item.date)}</span>` : ''}`;
+  document.getElementById('dTitle').textContent = item.title || '';
+  document.getElementById('dTitle').style.display = item.title ? 'block' : 'none';
+
+  const notesEl = document.getElementById('dNotes');
+  if(item.notes && item.notes.trim()){
+    notesEl.textContent = item.notes;
+    
+  } else {
+    notesEl.textContent = '';
+  }
+
+
+  document.getElementById('dTags').innerHTML = [
+    `<span class="tag">${CATEGORIES.find(c=>c.id===item.category).label}</span>`,
+    ...item.tags.map(t=>`<span class="tag">${t}</span>`)
+  ].join('');
+
+  document.getElementById('scrim').classList.add('open');
+  document.getElementById('drawer').classList.add('open');
+  drawerFocus(true);
+}
+
+function closeDrawer(){
+  document.getElementById('scrim').classList.remove('open');
+  document.getElementById('drawer').classList.remove('open');
+  drawerFocus(false);
+}
+
+document.getElementById('scrim').onclick = closeDrawer;
+document.getElementById('drawerClose').onclick = closeDrawer;
+
+/* Keyboard: Enter/Space opens a card, Escape closes, focus goes back where it was. */
+let drawerReturn = null;
+function drawerFocus(open){
+  const d = document.getElementById('drawer');
+  if(open){
+    if(d.inert) drawerReturn = document.activeElement;
+    d.inert = false;
+    d.scrollTop = 0;
+    document.getElementById('drawerClose').focus({preventScroll:true});
+  } else {
+    d.inert = true;
+    if(drawerReturn && drawerReturn.isConnected) drawerReturn.focus({preventScroll:true});
+    drawerReturn = null;
+  }
+}
+document.getElementById('drawer').inert = true;
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape' && !document.getElementById('drawer').inert) closeDrawer();
+  if((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')){ e.preventDefault(); e.target.click(); }
+});
+
+
+/* ============================================================
+   Fun / Simple mode — single icon button, cycles between the two.
+   ============================================================ */
+const MODE_ICONS = {fun:'✦', simple:'▦'};
+function setMode(mode){
+  document.body.classList.toggle('mode-simple', mode === 'simple');
+  const btn = document.getElementById('modeIconBtn');
+  btn.textContent = MODE_ICONS[mode];
+  btn.classList.toggle('is-fun', mode === 'fun');
+  btn.title = mode === 'fun' ? 'Fun layout — tap for simple' : 'Simple layout — tap for fun';
+  try{ localStorage.setItem('wanderMode', mode); }catch(e){}
+}
+document.getElementById('modeIconBtn').onclick = () => {
+  const next = document.body.classList.contains('mode-simple') ? 'fun' : 'simple';
+  setMode(next);
+};
+let savedMode = 'fun';
+try{ savedMode = localStorage.getItem('wanderMode') || 'fun'; }catch(e){}
+setMode(savedMode);
+
+renderFilters();
+renderWall();
+
+document.addEventListener('contextmenu', (e) => { if(e.target.closest('.thumb')) e.preventDefault(); });
+document.addEventListener('dragstart', (e) => { if(e.target.closest('.thumb')) e.preventDefault(); });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paws — lucidité</title>
+<meta name="description" content="Pets — photos by Varun Agarwal.">
+<meta name="theme-color" content="#fdf1e0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="lucidité">
+<meta property="og:url" content="https://blog.varunagarwal.com/preview/paws/">
+<meta property="og:title" content="Paws — lucidité">
+<meta property="og:description" content="Pets — photos by Varun Agarwal.">
+<meta property="og:image" content="https://blog.varunagarwal.com/preview/paws/vanilla/img/10-recent-closeup.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Paws — lucidité">
+<meta name="twitter:description" content="Pets — photos by Varun Agarwal.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../favicon-512.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+<!--
+  PAWS HUB — lives at blog.varunagarwal.com/paws/. Lists every pet as
+  its own sibling gallery (vanilla/, cookie/, scrappy/, dexter/), same
+  pattern as the main blog hub one level up listing
+  books/wander/notes/paws. Plain HTML, no build step, no DATA array —
+  short enough (a handful of pets) that a new entry is just a copy of
+  an existing <a class="pet-card"> block, or a new <li> in the
+  "Coming soon" list for one not built yet (no dashed box currently —
+  re-add one, matching the markup in git history, whenever a next pet
+  is announced but not yet built).
+
+  TO ADD A LIVE PET:
+  Copy an existing .pet-card block, point href/img at the new
+  gallery, pick a --card-color not already used by a sibling card.
+  Grid widens at 640/900/1200px — recheck those breakpoints still
+  read cleanly once there are more than 4 cards.
+
+  TO ADD A "COMING SOON" PET:
+  Add a new <li> to the .upcoming-items list (re-add the surrounding
+  .upcoming-card wrap if it isn't there — removed 2026-09-25 when its
+  last placeholder, Dexter, went live).
+
+  THEME — deliberately its own thing, not a recolor of the main blog
+  hub one level up (2026-09-25, per Varun: "a whole new pet theme
+  separate from what we have for the blog homepage"). Blog uses
+  Fraunces italic serif + Space Mono on a flat paper cream; Paws uses
+  Baloo 2 (bouncy, rounded, no italic) + Quicksand on a warmer
+  vanilla-cream with a tiled paw-print watermark, thicker "sticker"
+  borders/shadows, and cards that tilt on hover instead of just
+  lifting. Same --clay/--caramel/--denim/--rust per-pet accents as
+  before (still grounded in each pet's own real photos, see their own
+  page comments) — only the shared chrome around them changed. Same
+  swap applies on all 4 pet subpages, including a new bouncy
+  corner-icon / name-reveal treatment on their header cross-links.
+
+  MORE FUN (2026-09-25, second pass, per Varun: "add more fun") —
+  click "Paws." for a little paw-print confetti burst (same helper
+  copied onto every pet subpage, click their own h1); cards get a
+  satisfying squish on `:active`, not just a hover tilt.
+
+  THIRD PASS (2026-09-25, per Varun's feedback in one message):
+  - Colours — swapped the 4 per-pet accents for more saturated
+    versions at roughly the same lightness (so white card-body text
+    and h1-on-cream contrast both still hold) — "muddy brown/grey"
+    read as not fun; kept the same CSS var names so every page's own
+    accent choice (still grounded in that pet's real photos) didn't
+    need re-deriving, just brighter paint.
+  - "🎲 Surprise me" now jumps to one random PHOTO, not just a random
+    pet's hub page — picks a random pet + a random index within a
+    small hardcoded `{slug: photoCount}` map (kept in sync by hand;
+    there's no shared manifest across these self-contained pages) and
+    lands on `<pet>/?p=<n>`, which every gallery page now reads on
+    load to auto-open its lightbox (see each page's own comment).
+  - Scrappy's cover swapped from `12-on-the-rocks.jpg` (a nice view,
+    but no clear look at him) to `07-in-harness.jpg` — sitting,
+    attentive, looking at camera; better "meet Scrappy" material.
+  - Desktop-only cursor trail of small 🐾 following the mouse, gated
+    on `(hover: hover) and (pointer: fine)` so touch devices (no real
+    cursor to trail) don't get it — same snippet on every page.
+
+  FOURTH PASS (2026-09-25, same day, Varun sent this mid-edit) — the
+  hero paragraph is now his own words, replacing the placeholder
+  tagline: "A place for all the 4-legged friends that gave me the
+  privilege of their company. Here and beyond the rainbow bridge...".
+  Confirms what Cookie's page already implied (she'd died) and extends
+  it — some others here may have too; nothing on any page states that
+  outright per-pet unless Varun says so himself, this line is the one
+  place it's acknowledged, in his words. Each pet subpage got its own
+  real tagline the same way (see each page's own comment) — replacing
+  the AI-drafted placeholders. Photo grids also went denser/smaller
+  (2 cols mobile up to 5 at desktop, was 1-3) per his note that the
+  photos read too large.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #fdf1e0;
+    --bg-soft: #f7e2bf;
+    --surface: #fffaf1;
+    --ink: #2b2013;
+    --ink-soft: rgba(43,32,19,0.6);
+    --ink-faint: rgba(43,32,19,0.4);
+    --line: rgba(43,32,19,0.16);
+    --gold: #e8a93a;
+    --clay: #d2551a;
+    --caramel: #b8790e;
+    --denim: #1d6f72;
+    --rust: #c23018;
+    --max: 760px;
+  }
+  *{ box-sizing: border-box; }
+  body{
+    margin: 0;
+    background-color: var(--bg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%232b2013' opacity='0.05'%3E%3Cellipse cx='32' cy='42' rx='10' ry='7.5'/%3E%3Cellipse cx='20' cy='26' rx='4.4' ry='5.6'/%3E%3Cellipse cx='31' cy='21' rx='4.6' ry='6'/%3E%3Cellipse cx='42' cy='26' rx='4.4' ry='5.6'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 64px 64px;
+    color: var(--ink);
+    font-family: "Quicksand", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: inherit; }
+
+  .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+
+  header.site-header{
+    padding: 1.1rem 1.5rem 0.9rem;
+    border-bottom: 2px dashed var(--line);
+  }
+  header.site-header .wrap{ display: flex; justify-content: space-between; align-items: baseline; }
+  .back-link{
+    font-family: "Baloo 2", sans-serif; font-weight: 600;
+    font-size: 1.15rem; letter-spacing: -0.01em;
+    text-decoration: none; color: inherit;
+    transition: transform .2s ease;
+    display: inline-block;
+  }
+  .back-link:hover{ transform: translateX(-3px); }
+  .back-link .arrow{ color: var(--ink-soft); margin-right: 0.35rem; }
+  @media(min-width:640px){
+    header.site-header{ padding: 2.5rem 1.5rem 1.5rem; }
+  }
+
+  main{ padding: 1.75rem 0 3rem; }
+  @media(min-width:640px){ main{ padding: 3.5rem 0 5rem; } }
+
+  .hero{ max-width: 62ch; margin: 0 0 2rem; }
+  h1.title{
+    font-family: "Baloo 2", sans-serif; font-weight: 800;
+    font-size: clamp(2.8rem, 10vw, 4.5rem); line-height: 1;
+    margin: 0 0 0.6rem; color: var(--clay);
+    display: inline-block; cursor: pointer; user-select: none;
+    transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  h1.title:hover{ transform: rotate(-2deg) scale(1.03); }
+  h1.title:active{ transform: rotate(-2deg) scale(0.96); }
+  .hero p{
+    font-size: 1rem; font-weight: 600; line-height: 1.7;
+    color: var(--ink-soft); margin: 0 0 1.4rem;
+  }
+  .surprise-btn{
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 0.95rem;
+    background: var(--ink); color: var(--bg);
+    border: none; border-radius: 999px; padding: 0.6rem 1.3rem;
+    cursor: pointer; box-shadow: 3px 3px 0 0 var(--clay);
+    transition: transform .15s cubic-bezier(.34,1.56,.64,1), box-shadow .15s ease;
+  }
+  .surprise-btn:hover{ transform: translateY(-2px) rotate(-2deg); box-shadow: 4px 5px 0 0 var(--clay); }
+  .surprise-btn:active{ transform: translateY(0) scale(0.95) rotate(0); box-shadow: 1px 1px 0 0 var(--clay); }
+  .surprise-btn .die{ display: inline-block; transition: transform .4s ease; }
+  .surprise-btn:hover .die{ transform: rotate(25deg); }
+
+  .pets{
+    display: flex; gap: 0.85rem; align-items: flex-start;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding: 0 1.5rem;
+    margin: 0; padding: 0 1.5rem 0.75rem;
+  }
+  @media(min-width:640px){
+    .pets{
+      display: grid; grid-template-columns: 1fr 1fr; align-items: start;
+      overflow-x: visible; max-width: 1320px; margin: 0 auto; padding: 0 1.5rem;
+    }
+  }
+  @media(min-width:900px){
+    .pets{ grid-template-columns: 1fr 1fr 1fr; }
+  }
+  @media(min-width:1200px){
+    .pets{ grid-template-columns: 1fr 1fr 1fr 1fr; }
+  }
+
+  .pet-card{
+    display: block; text-decoration: none; color: inherit;
+    flex: 0 0 62%; scroll-snap-align: start;
+    background: var(--card-color);
+    border: 4px solid var(--ink);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 4px 4px 0 0 var(--ink);
+    transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), box-shadow 0.25s ease;
+  }
+  @media(min-width:640px){ .pet-card{ flex: initial; } }
+  .pet-card--vanilla{ --card-color: var(--clay); }
+  .pet-card--cookie{ --card-color: var(--caramel); }
+  .pet-card--scrappy{ --card-color: var(--denim); }
+  .pet-card--dexter{ --card-color: var(--rust); }
+  .pet-card:nth-child(odd):hover{ transform: translateY(-6px) rotate(-2deg); }
+  .pet-card:nth-child(even):hover{ transform: translateY(-6px) rotate(2deg); }
+  .pet-card:hover{
+    box-shadow: 7px 8px 0 0 var(--ink);
+  }
+  .pet-card:active{
+    transform: translateY(-1px) scale(0.97) !important;
+    box-shadow: 2px 2px 0 0 var(--ink) !important;
+  }
+  .pet-cover-wrap{ position: relative; line-height: 0; }
+  .pet-cover{ width: 100%; height: auto; display: block; aspect-ratio: 4/5; object-fit: cover; }
+  .pet-name{
+    position: absolute; left: 0; right: 0; bottom: 0; margin: 0;
+    padding: 0.6rem 1.1rem 0.75rem;
+    background: var(--card-color);
+    font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1.4rem;
+    color: var(--surface); line-height: 1.15;
+  }
+  .pet-card:hover .pet-name{ color: var(--bg); }
+  .pet-card-body{
+    padding: 1rem 1.1rem 1.35rem;
+    background: var(--card-color);
+    color: var(--surface);
+  }
+  .pet-tag{
+    font-family: "Baloo 2", sans-serif; font-weight: 600;
+    font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--bg-soft); display: block; margin-bottom: 0.6rem;
+  }
+  .pet-blurb{
+    font-size: 0.82rem; font-weight: 600; line-height: 1.6; margin: 0;
+    color: rgba(255,250,241,0.85);
+  }
+
+  .upcoming-card{
+    max-width: var(--max); margin: 1.5rem auto 0;
+    padding: 0.85rem 1.1rem;
+    border: 2px dashed var(--line);
+    border-radius: 16px;
+  }
+  @media(min-width:640px){ .upcoming-card{ padding: 1.1rem 1.35rem; } }
+  .upcoming-tag{
+    font-family: "Baloo 2", sans-serif; font-weight: 600;
+    font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--ink-soft); display: block; margin-bottom: 0.7rem;
+  }
+  .upcoming-items{
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: 0.7rem;
+  }
+  @media(min-width:640px){ .upcoming-items{ flex-direction: row; gap: 2rem; } }
+  .upcoming-item{ display: flex; align-items: center; gap: 0.75rem; }
+  .upcoming-item svg{ width: 22px; height: 22px; flex-shrink: 0; color: var(--ink-soft); }
+  .upcoming-name{
+    font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1.05rem;
+    margin: 0; color: var(--ink);
+  }
+
+  footer{
+    max-width: var(--max); margin: 2rem auto 0; padding: 1.25rem 1.5rem 1.5rem;
+    color: var(--ink-soft); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em;
+    border-top: 2px dashed var(--line);
+    text-align: center;
+  }
+  @media(min-width:640px){ footer{ margin: 3rem auto 0; padding: 2rem 1.5rem 3.5rem; } }
+  .footer-site{ color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; }
+  .footer-site:hover{ border-bottom-color: var(--clay); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="back-link" href="https://blog.varunagarwal.com/preview"><span class="arrow">←</span>lucidité</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1 class="title" id="pawsTitle">Paws.</h1>
+      <p>A place for all the 4-legged friends that gave me the privilege of their company. Here and beyond the rainbow bridge. You might have known a few of them if you've been around me.</p>
+      <button class="surprise-btn" id="surpriseBtn"><span class="die">🎲</span> Surprise me</button>
+    </div>
+  </div>
+
+  <div class="pets">
+    <a class="pet-card pet-card--vanilla" href="vanilla/">
+      <div class="pet-cover-wrap">
+        <img class="pet-cover" src="vanilla/img/10-recent-closeup.jpg" alt="" loading="lazy">
+        <p class="pet-name">Vanilluuu.</p>
+      </div>
+      <div class="pet-card-body">
+        <span class="pet-tag">Golden retriever</span>
+        <p class="pet-blurb">Since 2021 — still going, still raiding the fridge.</p>
+      </div>
+    </a>
+    <a class="pet-card pet-card--cookie" href="cookie/">
+      <div class="pet-cover-wrap">
+        <img class="pet-cover" src="cookie/img/04-wide-awake.jpg" alt="" loading="lazy">
+        <p class="pet-name">🍪</p>
+      </div>
+      <div class="pet-card-body">
+        <span class="pet-tag">Cat</span>
+        <p class="pet-blurb">A short while, in 2025.</p>
+      </div>
+    </a>
+    <a class="pet-card pet-card--scrappy" href="scrappy/">
+      <div class="pet-cover-wrap">
+        <img class="pet-cover" src="scrappy/img/07-in-harness.jpg" alt="" loading="lazy">
+        <p class="pet-name">Scrappy.</p>
+      </div>
+      <div class="pet-card-body">
+        <span class="pet-tag">Labrador retriever</span>
+        <p class="pet-blurb">2017-2018, mostly asleep.</p>
+      </div>
+    </a>
+    <a class="pet-card pet-card--dexter" href="dexter/">
+      <div class="pet-cover-wrap">
+        <img class="pet-cover" src="dexter/img/17-against-the-sky.jpg" alt="" loading="lazy">
+        <p class="pet-name">Dexter.</p>
+      </div>
+      <div class="pet-card-body">
+        <span class="pet-tag">Indie dog</span>
+        <p class="pet-blurb">2018-2019. Arrived tiny, left no shoe unchewed.</p>
+      </div>
+    </a>
+  </div>
+
+</main>
+
+<footer>
+  <a class="footer-site" href="https://varunagarwal.com">varunagarwal.com</a>
+  <p style="margin:0.6rem 0 0;">lucidité, by Varun Agarwal</p>
+</footer>
+
+<script>
+/* click "Paws." for a little paw-print confetti burst — same helper
+   copied onto every pet subpage's own h1.title */
+function pawBurst(x, y){
+  for(let i=0; i<12; i++){
+    const el = document.createElement('span');
+    el.textContent = '🐾';
+    el.style.cssText = `position:fixed; left:${x}px; top:${y}px; font-size:${12+Math.random()*12}px; pointer-events:none; z-index:999; opacity:1; transition:transform .7s cubic-bezier(.2,.8,.2,1), opacity .7s ease;`;
+    document.body.appendChild(el);
+    const angle = Math.random()*Math.PI*2, dist = 50+Math.random()*70;
+    requestAnimationFrame(() => {
+      el.style.transform = `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist-30}px) rotate(${Math.random()*360}deg)`;
+      el.style.opacity = '0';
+    });
+    setTimeout(() => el.remove(), 750);
+  }
+}
+document.getElementById('pawsTitle').addEventListener('click', (e) => pawBurst(e.clientX, e.clientY));
+
+/* "surprise me" lands on one random photo, not just a random pet's
+   hub page — hand-kept counts since there's no shared manifest
+   across these self-contained pages (recheck this map when a page
+   gains/loses photos). */
+document.getElementById('surpriseBtn').addEventListener('click', () => {
+  const pets = { 'vanilla/': 18, 'cookie/': 9, 'scrappy/': 14, 'dexter/': 18 };
+  const keys = Object.keys(pets);
+  const pet = keys[Math.floor(Math.random()*keys.length)];
+  const idx = Math.floor(Math.random()*pets[pet]) + 1;
+  window.location.href = pet + '?p=' + idx;
+});
+
+/* desktop-only cursor trail of little paw prints — gated on a real
+   mouse (`hover:hover` + `pointer:fine`) so touch devices, which have
+   no cursor to trail, don't get it. Same snippet on every Paws page. */
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let lastPaw = 0;
+  document.addEventListener('mousemove', (e) => {
+    const now = Date.now();
+    if (now - lastPaw < 120) return;
+    lastPaw = now;
+    const paw = document.createElement('span');
+    paw.textContent = '🐾';
+    paw.style.cssText = `position:fixed; left:${e.clientX}px; top:${e.clientY}px; font-size:13px; pointer-events:none; z-index:9999; opacity:0.55; transform:translate(-50%,-50%) rotate(${Math.random()*50-25}deg); transition:opacity 1s ease, transform 1s ease;`;
+    document.body.appendChild(paw);
+    requestAnimationFrame(() => {
+      paw.style.opacity = '0';
+      paw.style.transform += ' scale(0.4) translateY(6px)';
+    });
+    setTimeout(() => paw.remove(), 1000);
+  });
+}
+</script>
+
+</body>
+</html>

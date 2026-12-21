@@ -1,0 +1,13 @@
+{
+  "_note": "Canonical list of Varun's sites. Single source of truth for nav/site-list links — update here first when a site is added, renamed, or its URL changes. Not a build/CMS dependency; pages may hardcode from this or fetch it at runtime, whichever suits that page.",
+  "sites": [
+    { "key": "blog",    "label": "Home",    "url": "https://blog.varunagarwal.com/preview/",    "role": "hub / entrance" },
+    { "key": "cv",      "label": "CV",      "url": "https://varunagarwal.com/",         "role": "professional profile / CV, separate tone from the personal hub" },
+    { "key": "books",   "label": "Books",   "url": "https://blog.varunagarwal.com/preview/books/",   "role": "reading" },
+    { "key": "wander",  "label": "Wander",  "url": "https://blog.varunagarwal.com/preview/wander/",  "role": "photographs, travel, visual field material — name/framing still evolving, not settled" },
+    { "key": "notes",   "label": "Notes",   "url": "https://blog.varunagarwal.com/preview/notes/",   "role": "gadgets, writeups, essays, miscellaneous interests" },
+    { "key": "projects","label": "Projects","url": "https://blog.varunagarwal.com/preview/projects/", "role": "things built: Brick Game, Lab2Life" },
+    { "key": "contact", "label": "Contact", "url": "https://contact.varunagarwal.com/", "role": "contact / vCard" },
+    { "key": "lab2life","label": "Lab2Life","url": "https://blog.varunagarwal.com/preview/projects/lab2life/","role": "scientific discoveries against the year of their first real-world use" }
+  ]
+}

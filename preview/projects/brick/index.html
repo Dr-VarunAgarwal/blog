@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Brick Game — lucidité</title>
+<meta property="og:image" content="https://blog.varunagarwal.com/preview/notes/brick/img/brick-play.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.varunagarwal.com/preview/notes/brick/img/brick-play.jpg">
+<meta name="description" content="A playable rebuild of the classic pocket Brick Game handheld: twelve cartridges, ten speeds, ten levels, on your phone.">
+<meta name="theme-color" content="#0d0d0f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Brick Game">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="lucidité">
+<meta property="og:url" content="https://blog.varunagarwal.com/preview/projects/brick/">
+<meta property="og:title" content="Brick Game — lucidité">
+<meta property="og:description" content="The 9999-in-1 handheld, rebuilt for modern devices.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="brick.css?v=35">
+</head>
+<body>
+<!--
+  BRICK GAME — a rebuild of the 1990s "9999 in 1" pocket brick handheld.
+  Plain HTML/CSS/JS, no build step. games.js = the cartridges, engine.js = the console.
+  The device is laid out in a fixed 360×760 box and scaled to fit the screen.
+
+  There are four skins (data-layout="a" lightning, "b" kitty, "c" super, "d" screen-only). They share the same
+  controls; CSS decides how each one looks and where it sits. Colours come from CSS variables that
+  engine.js sets from the chosen console colour.
+-->
+<main id="stage">
+  <div id="device" data-layout="a">
+
+    <button class="corner flipbtn" id="flip-open" aria-label="Flip the console over" title="Flip over: battery door and about">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 10v4M12 18v3" /><path d="M8 7.5 3.5 12 8 16.5Z"/><path d="M16 7.5 20.5 12 16 16.5Z"/></svg>
+    </button>
+    <button class="corner cfgbtn" id="help-open" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5.2"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><path d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3M5.4 5.4l2.1 2.1M16.5 16.5l2.1 2.1M18.6 5.4l-2.1 2.1M7.5 16.5l-2.1 2.1"/></svg>
+    </button>
+    <button class="corner fsbtn" id="fs-open" title="Full screen" aria-label="Toggle full screen" aria-pressed="false">
+      <svg class="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      <svg class="i-shrink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+    </button>
+
+    <div class="shell">
+    <i class="bolt l"></i><i class="bolt r"></i>
+    <svg class="decals dl" aria-hidden="true"></svg><svg class="decals dr" aria-hidden="true"></svg>
+    <div class="sframe"></div>
+
+    <div class="lcd-frame">
+      <div class="lcd-screen">
+        <canvas id="lcd" class="lcdc" width="500" height="520" aria-label="Brick Game LCD screen"></canvas>
+      </div>
+    </div>
+
+    <div id="label" class="lbl">CLASSIC</div>
+    <div class="shoulder"></div>
+
+    <button class="fn" data-btn="power" aria-label="On / Off"><i></i><span>ON/OFF</span></button>
+    <button class="fn" data-btn="sound" aria-label="Sound"><i></i><span>SOUND</span></button>
+    <button class="fn" data-btn="sp"    data-l2="PAUSE" aria-label="Start / Pause"><i></i><span data-alt="START">S/P</span></button>
+    <button class="fn" data-btn="reset" aria-label="Reset"><i></i><span>RESET</span></button>
+
+    <div id="dpad" class="dpad" role="group" aria-label="Direction pad">
+      <!-- layout a: four round keys -->
+      <svg class="cross" viewBox="0 0 140 140" aria-hidden="true">
+        <path class="cross-body" d="M54 6 H86 a8 8 0 0 1 8 8 V54 H126 a8 8 0 0 1 8 8 V78 a8 8 0 0 1 -8 8 H94 V126 a8 8 0 0 1 -8 8 H54 a8 8 0 0 1 -8 -8 V86 H14 a8 8 0 0 1 -8 -8 V62 a8 8 0 0 1 8 -8 H46 V14 a8 8 0 0 1 8 -8 Z"/>
+        <circle class="cross-dimple" cx="70" cy="70" r="15"/>
+      </svg>
+      <b class="key up"    data-dir="up"    data-l1="UP"></b>
+      <b class="key right" data-dir="right" data-l1="RIGHT" data-l2="SPEED"></b>
+      <b class="key down"  data-dir="down"  data-l1="DOWN" data-l2="GAME"></b>
+      <b class="key left"  data-dir="left"  data-l1="LEFT" data-l2="LEVEL"></b>
+      <svg class="compass" viewBox="-12 -12 24 24" aria-hidden="true">
+        <path d="M0-9 L3-4 H-3Z M0 9 L3 4 H-3Z M-9 0 L-4-3 V3Z M9 0 L4-3 V3Z"/>
+        <circle r="1.6"/>
+      </svg>
+      <span class="dlab u">UP</span><span class="dlab l">LEFT</span><span class="dlab r">RIGHT</span><span class="dlab d">DOWN</span>
+    </div>
+
+    <button class="rot" data-btn="rotate" aria-label="Rotate / Fire"></button>
+    <button class="rot rot2" data-btn="rotate" aria-label="Rotate / Fire (second button)"></button>
+    <span class="rotlab">ROTATE<b>DIRECTION</b></span>
+
+    <!-- brand art (a: little brick buddy + swoosh, b: kitty) -->
+    <svg class="mascot" viewBox="0 0 80 96" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="28" cy="10" rx="8" ry="4"/><ellipse cx="52" cy="10" rx="8" ry="4"/>
+      <path d="M20 10 V16 M36 10 V16 M44 10 V16 M60 10 V16"/>
+      <rect x="14" y="16" width="52" height="38" rx="7"/>
+      <circle cx="31" cy="33" r="3.6" fill="currentColor" stroke="none"/><circle cx="49" cy="33" r="3.6" fill="currentColor" stroke="none"/>
+      <path d="M30 43 Q40 51 50 43"/>
+      <path d="M14 40 L3 30 M66 40 L77 26"/>
+      <path d="M30 54 L25 76 M50 54 L58 72"/>
+      <ellipse cx="22" cy="82" rx="9" ry="5" fill="currentColor" stroke="none"/><ellipse cx="62" cy="78" rx="9" ry="5" fill="currentColor" stroke="none"/>
+    </svg>
+    <svg class="cat" viewBox="0 0 130 140" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <defs>
+        <mask id="catm-tail" maskUnits="userSpaceOnUse" x="0" y="0" width="130" height="140"><rect width="130" height="140" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="5"><path d="M38 68 C20 94 22 119 40 125 H84 C102 119 104 94 86 68 Z"/><circle cx="86" cy="101" r="13"/></g></mask>
+        <mask id="catm-body" maskUnits="userSpaceOnUse" x="0" y="0" width="130" height="140"><rect width="130" height="140" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="5"><ellipse cx="62" cy="49" rx="38" ry="29"/><circle cx="86" cy="101" r="13"/><ellipse cx="48" cy="100" rx="7" ry="5.5"/><ellipse cx="50" cy="127" rx="11" ry="5.5"/><ellipse cx="76" cy="127" rx="11" ry="5.5"/></g></mask>
+        <mask id="catm-ears" maskUnits="userSpaceOnUse" x="0" y="0" width="130" height="140"><rect width="130" height="140" fill="#fff"/><ellipse cx="62" cy="49" rx="38" ry="29" fill="#000" stroke="#000" stroke-width="5"/></mask>
+      </defs>
+      <path mask="url(#catm-tail)" d="M90 118 C118 122 126 98 112 86"/>
+      <path mask="url(#catm-body)" d="M38 68 C20 94 22 119 40 125 H84 C102 119 104 94 86 68"/>
+      <path mask="url(#catm-ears)" d="M31 40 L27 8 L55 24 M93 40 L97 8 L69 24"/>
+      <ellipse cx="62" cy="49" rx="38" ry="29"/>
+      <path d="M62 24 v7 M54 26 l2 6 M70 26 l-2 6"/>
+      <ellipse class="eye" cx="47" cy="46" rx="3.4" ry="4.8"/><ellipse class="eye" cx="77" cy="46" rx="3.4" ry="4.8"/>
+      <path class="nose" d="M59.5 54 h5 l-2.5 3.4 Z" fill="currentColor"/>
+      <path d="M62 57.4 v3 M62 60.4 q-4 4 -8 1.2 M62 60.4 q4 4 8 1.2"/>
+      <path d="M40 56 l-12 -3 M40 61 l-12 3 M84 56 l12 -3 M84 61 l12 3"/>
+      <ellipse cx="50" cy="127" rx="11" ry="5.5"/><ellipse cx="76" cy="127" rx="11" ry="5.5"/>
+      <circle cx="86" cy="101" r="13"/><path d="M86 94 l6 4.5 -2.3 7 h-7.4 l-2.3 -7 Z M86 94 v-5 M92 98.5 l5.5 -3 M89.7 105.5 l3.8 5 M82.3 105.5 l-3.8 5 M80 98.5 l-5.5 -3"/>
+      <ellipse cx="48" cy="100" rx="7" ry="5.5"/>
+    </svg>
+    <div class="brand"><span>BRICK</span><span>GAME</span></div>
+    <div class="nine">9999IN1</div>
+    <svg class="swoosh" viewBox="0 0 160 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <path d="M2 30 C 40 38, 70 6, 156 22"/>
+      <circle cx="30" cy="30" r="1.8" fill="currentColor" stroke="none"/><circle cx="46" cy="31" r="1.8" fill="currentColor" stroke="none"/>
+    </svg>
+    <svg class="grip" viewBox="0 0 64 50" aria-hidden="true" fill="none" stroke-width="4.5" stroke-linecap="round">
+      <path d="M6 46 L26 6 M20 46 L40 6 M34 46 L54 6 M48 46 L68 6" clip-path="inset(0)"/>
+    </svg>
+    </div>
+  </div>
+
+  <!-- the back of the console: battery door with an About panel; flip over with the corner key -->
+  <div id="back" data-layout="a" aria-hidden="true">
+    <button class="corner flipbtn" id="flip-back" aria-label="Flip the console back to the front" title="Flip back" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 10v4M12 18v3" /><path d="M8 7.5 3.5 12 8 16.5Z"/><path d="M16 7.5 20.5 12 16 16.5Z"/></svg>
+    </button>
+    <div class="shell">
+      <div class="bk-bay" id="bk-bay">
+        <div class="bk-slots">
+          <div class="bk-slot"><i>+</i><i>&minus;</i><svg class="spring" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 38 V34 L9 31 L31 26 L9 21 L31 16 L9 11 L31 6 L20 3 V1"/></svg><s class="plate"></s></div><div class="bk-slot rev"><i>&minus;</i><i>+</i><svg class="spring" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 38 V34 L9 31 L31 26 L9 21 L31 16 L9 11 L31 6 L20 3 V1"/></svg><s class="plate"></s></div>
+        </div>
+        <button type="button" class="bk-bat" data-i="0" data-brand="zapcell" aria-label="Zapcell AA battery, tap to remove"><span class="in"><i class="nub"></i><i class="band"></i><u class="pl">+</u><b class="bname">ZAPCELL</b><b class="spec">AA 1.5V</b><u class="mi">&minus;</u></span></button>
+        <button type="button" class="bk-bat" data-i="1" data-brand="voltix" aria-label="Voltix AA battery, tap to remove"><span class="in"><i class="nub"></i><i class="band"></i><u class="pl">+</u><b class="bname">VOLTIX</b><b class="spec">AA 1.5V</b><u class="mi">&minus;</u></span></button>
+        <p class="bk-req" aria-hidden="true">REQUIRES 2 AA BATTERIES<small>(NOT INCLUDED)</small></p>
+        <div class="bk-lower">
+          <p class="bk-hint" id="bk-hint">Tap a battery to take it out.</p>
+          <div class="bk-egg" id="bk-egg">
+            <div class="bk-qc" aria-hidden="true"><b>QC</b><span>PASSED</span><em>No. 7</em></div>
+            <button type="button" class="bk-note" id="bk-note" aria-label="Handwritten note inside the battery bay. Tap for another.">9999 in 1*<small>*12, honestly</small></button>
+          </div>
+          <p class="bk-ver bk-ver2">Version <span class="ver-n">?</span></p>
+          <button type="button" class="bk-btn" id="bk-close">Close the door</button>
+        </div>
+      </div>
+      <div class="bk-door" id="bk-door">
+        <div class="bk-ridges"><em></em><em></em><em></em></div>
+        <div class="bk-grille" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h2>BRICK GAME</h2>
+        <div class="bk-sub">9999 IN 1</div>
+        <p>A playable rebuild of the pocket brick handheld: twelve games, ten speeds and ten levels, made to fit in your phone.</p>
+        <p>Made by <b>Varun Agarwal</b>.</p>
+        <a class="bk-link" id="bk-blog" href="https://blog.varunagarwal.com/preview/" target="_blank" rel="noopener">Visit my blog <span aria-hidden="true">&#8599;</span></a>
+        <p class="bk-fine">Original code, art and sounds. Not affiliated with any manufacturer or game company.</p>
+        <p class="bk-ver">Version <span class="ver-n">?</span></p>
+        <button type="button" class="bk-btn" id="bk-open">Open the battery door</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="help" hidden>
+    <div class="card" role="dialog" aria-modal="false" aria-labelledby="help-title">
+      <button id="help-close" aria-label="Close">&times;</button>
+      <h2 id="help-title" class="sr-only">Brick Game settings</h2>
+      <div class="tabs" id="help-tabs" role="tablist">
+        <button type="button" role="tab" data-tab="style" aria-selected="true">Customise</button>
+        <button type="button" role="tab" data-tab="play" aria-selected="false">Play</button>
+        <button type="button" role="tab" data-tab="help" aria-selected="false">Help</button>
+      </div>
+
+      <div class="panes">
+      <section data-pane="style">
+        <div class="dk-top">
+          <div class="cap" id="live-cap"></div>
+          <div class="dk-tex">
+            <button type="button" class="bgbtn" id="bg-pick" aria-label="Change the backdrop behind the console" title="Backdrop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+            <span>Texture</span>
+            <div class="seg mini" id="tex-pick">
+              <button type="button" data-tex="1">On</button>
+              <button type="button" data-tex="0">Off</button>
+            </div>
+          </div>
+        </div>
+        <div class="carousel">
+          <button type="button" class="car-btn prev" id="skin-prev" aria-label="Previous console">&#8249;</button>
+          <div class="skins" id="skin-pick" role="listbox" aria-label="Consoles"></div>
+          <button type="button" class="car-btn next" id="skin-next" aria-label="Next console">&#8250;</button>
+        </div>
+        <div class="dots" id="skin-dots" hidden></div>
+        <div class="dk-rows">
+          <div class="srow"><span>Body<em id="val-body"></em></span><div class="swatches strip" id="colour-pick"></div></div>
+          <div class="srow"><span>Buttons<em id="val-key"></em></span><div class="swatches strip" id="key-pick"></div></div>
+          <div class="srow"><span>Screen<em id="val-tint"></em></span><div class="swatches strip" id="tint-pick"></div></div>
+          <div class="srow"><span>Mascot</span><div class="mascots" id="mascot-pick"></div></div>
+        </div>
+      </section>
+
+      <section data-pane="play" hidden>
+        <div class="opt" id="fs-row"><div class="optl">Display <span class="hint">hide the browser bars</span></div>
+          <div class="seg" id="fs-pick">
+            <button type="button" data-fs="0">Windowed</button>
+            <button type="button" data-fs="1">Full screen</button>
+          </div>
+        </div>
+        <p class="fsnote" id="fs-note" hidden>On iPhone, Safari can&rsquo;t go full screen from a web page. Use Share &rarr; Add to Home Screen and open it from there: no browser bars.</p>
+        <div class="opt"><div class="optl">Haptics <span class="hint">buzz on every press</span></div>
+          <div class="seg" id="haptic-pick">
+            <button type="button" data-hap="0">Off</button>
+            <button type="button" data-hap="1">On</button>
+          </div>
+        </div>
+        <p class="fsnote" id="haptic-note"></p>
+        <div class="opt"><div class="optl">Classic keys <span class="hint">D-pad on the Classic screen</span></div>
+          <div class="seg" id="menu-pick">
+            <button type="button" data-menu="orig">Original</button>
+            <button type="button" data-menu="quick">Quick</button>
+          </div>
+        </div>
+        <p class="fsnote">The D-pad on the Classic screen, where you pick game, speed and level. <b>Original</b>: LEFT level, RIGHT speed, DOWN/UP game (as printed on the console). <b>Quick</b>: LEFT/RIGHT game, UP/DOWN speed, ROTATE level.</p>
+        <h3>Reset</h3>
+        <div class="resetrow">
+          <button type="button" class="linkbtn" id="refresh-app">Refresh app</button>
+          <button type="button" class="linkbtn danger" id="wipe-data">Erase data</button>
+        </div>
+        <p class="fsnote"><b>Refresh</b> clears the saved copy of the page and loads the latest version (your skin and scores stay). Use it if anything looks half-updated. <b>Erase</b> also deletes your skin, colours and high scores.</p>
+      </section>
+
+      <section data-pane="help" hidden>
+        <p class="lede">Press <b>ON/OFF</b>, pick a game, speed and level on the Classic screen (see <i>Classic keys</i> under Play), and hit <b>S/P</b> to start.</p>
+        <button type="button" class="linkbtn" id="replay-welcome">Play the welcome tour</button>
+        <h3><span id="help-games-n">12</span> games</h3>
+        <ol id="help-games"></ol>
+        <h3>Controls</h3>
+        <table>
+          <tr><th></th><th>On the device</th><th>Keyboard</th></tr>
+          <tr><td>Move</td><td>D-pad (slide a thumb across it)</td><td>Arrows / WASD</td></tr>
+          <tr><td>Rotate / fire / drop the bar</td><td>ROTATE</td><td>Space, Z, X</td></tr>
+          <tr><td>Start / pause</td><td>S/P</td><td>Enter, P</td></tr>
+          <tr><td>Sound</td><td>SOUND</td><td>M</td></tr>
+          <tr><td>Back to Home</td><td>RESET</td><td>R</td></tr>
+          <tr><td>Power</td><td>ON/OFF</td><td>O, Esc</td></tr>
+        </table>
+        <h3>Notes</h3>
+        <ul>
+          <li><b>Speed</b> is how fast things move; <b>level</b> changes the challenge (Brick Fall starts with garbage rows, Snake gets obstacles, Brick Breaker gets more bricks&hellip;). In Brick Fall, &uarr; is a hard drop.</li>
+          <li>Hold ROTATE in Snake or Road Racer for a turbo boost.</li>
+          <li>On iPhone the ringer switch silences web audio.</li>
+        </ul>
+      </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<noscript><p style="color:#ddd;font:16px system-ui;padding:2rem">Brick Game needs JavaScript.</p></noscript>
+<script src="games.js?v=35"></script>
+<script src="mascots.js?v=35"></script>
+<script src="engine.js?v=35"></script>
+<script src="back.js?v=35"></script>
+<script src="welcome.js?v=35"></script>
+</body>
+</html>

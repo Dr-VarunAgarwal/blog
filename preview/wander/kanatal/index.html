@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KANATAL — Wander</title>
+<meta name="description" content="A day climbing into the Garhwal Himalaya to Kanatal — ridgeline viewpoints, a terraced valley village, smoke haze from a hillside fire, and an evening into dawn at a hillside homestay.">
+<meta name="theme-color" content="#7FA0A6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wander">
+<meta property="og:url" content="https://blog.varunagarwal.com/preview/wander/kanatal/">
+<meta property="og:title" content="Kanatal · Wander">
+<meta property="og:description" content="A day climbing into the Garhwal Himalaya to Kanatal — ridgeline viewpoints, a terraced valley village, smoke haze from a hillside fire, and an evening into dawn at a hillside homestay.">
+<meta property="og:image" content="https://blog.varunagarwal.com/preview/wander/kanatal/img/17-golden-hour-ridge.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kanatal · Wander">
+<meta name="twitter:description" content="A day climbing into the Garhwal Himalaya to Kanatal — ridgeline viewpoints, a terraced valley village, smoke haze from a hillside fire, and an evening into dawn at a hillside homestay.">
+<meta name="twitter:image" content="https://blog.varunagarwal.com/preview/wander/kanatal/img/17-golden-hour-ridge.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../favicon-512.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asphalt:#10160F;
+    --concrete:#1B2419;
+    --concrete-2:#161E14;
+    --chalk:#F0EBDD;
+    --chalk-dim:#8FA085;
+    --acid:#E0954F;
+    --hot:#C1562E;
+    --tape:#C9BB93;
+    --line: rgba(224,149,79,0.16);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+  img{ -webkit-touch-callout: none; }
+  html,body{margin:0;padding:0;}
+  body{
+    background-color: var(--asphalt);
+    color:var(--chalk);
+    font-family:'Karla', sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  /* grain overlay */
+  body::before{
+    content:"";
+    position:fixed; inset:0; pointer-events:none; z-index:999;
+    opacity:0.04; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---- masthead: three ridges, haze between them ---- */
+  header{
+    position:relative; background:linear-gradient(180deg, #7FA0A6 0%, #A9BDB6 48%, #D9D3BC 100%);
+    padding:92px 22px 0; color:#16221D; overflow:hidden;
+  }
+  .header-top{
+    position:absolute; top:14px; right:18px; z-index:2;
+    display:flex; align-items:center; gap:8px;
+  }
+  .header-mark{
+    display:flex; align-items:center;
+    font-family:'Fraunces', serif; font-weight:600; font-size:19px; letter-spacing:0.1em;
+    color:var(--acid);
+    text-shadow:1px 1px 0 rgba(0,0,0,0.5);
+    flex:0 0 auto;
+    transition:font-size .3s ease;
+  }
+  .mode-icon-btn{
+    width:34px; height:34px; border-radius:4px;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--line); background:var(--concrete);
+    color:var(--chalk-dim); font-size:15px; cursor:pointer;
+    flex:0 0 auto; transition:color .2s ease, border-color .2s ease;
+  }
+  .mode-icon-btn.is-fun{ color:var(--acid); border-color:rgba(224,149,79,0.35); }
+  .header-mark{ color:#16221D; text-shadow:none; }
+  .header-inner{ max-width:1080px; margin:0 auto; }
+  .eyebrow{ position:absolute; top:20px; left:22px; font-size:15px; }
+  .eyebrow a{ color:#16221D; text-decoration:none; border-bottom:1px solid currentColor; }
+  h1{
+    font-family:'Fraunces', serif; font-weight:600; font-size:clamp(64px, 15vw, 172px); line-height:0.9; letter-spacing:-0.045em; margin:0;
+    color:#16221D;
+  }
+  .sub{ font-size:18px; line-height:1.5; max-width:56ch; margin:18px 0 0; color:#1D2C26; }
+  .ridges{ display:block; width:calc(100% + 44px); height:clamp(150px, 24vw, 320px); margin:-10px -22px -1px; }
+
+  main{ padding:0; }
+  .trailbar{ background:#26403D; padding:6px 22px 30px; }
+  .filters{ display:flex; gap:8px 24px; flex-wrap:wrap; justify-content:center; }
+  .chip{
+    font-family:'Karla', sans-serif; font-weight:500; font-size:16px; padding:8px 2px; border:0; background:none; color:#C9D8CC; cursor:pointer;
+    border-bottom:3px solid transparent;
+  }
+  .chip:hover{ color:#fff; }
+  .chip.active{ color:#fff; border-bottom-color:#F2C14B; }
+  .count{ text-align:center; font-size:15px; color:#C9D8CC; padding:10px 0 0; }
+  .count b{ font-weight:500; color:#fff; }
+
+  /* ---- the trail: one line down the page, the sky behind it keeping time ---- */
+  .stop{ background:linear-gradient(180deg, var(--sky), var(--sky-next)); padding:0 22px; }
+  .stop-in{ position:relative; max-width:1080px; margin:0 auto; padding:18px 0 34px; }
+  .stop-in::before{
+    content:""; position:absolute; top:0; bottom:0; left:50%; margin-left:-1.5px; width:3px;
+    background:repeating-linear-gradient(180deg, #F2E9D0 0 13px, transparent 13px 24px); opacity:0.75;
+  }
+  /* roadside distance-stone colours, as on the marker in photo 01 */
+  .board{
+    position:relative; z-index:1; width:fit-content; max-width:min(100%, 420px); margin:22px auto 34px; padding:11px 24px 12px;
+    background:#F2C14B; color:#1B1A12; text-align:center; border-radius:3px; border-bottom:7px solid #17150F;
+  }
+  .board h2{ font-family:'Fraunces', serif; font-weight:600; font-size:25px; line-height:1.1; margin:0; letter-spacing:-0.01em; }
+  .board p{ font-size:15px; margin:3px 0 0; }
+  .leg{ display:grid; grid-template-columns:1fr 1fr; column-gap:104px; grid-auto-flow:dense; }
+  .card{ position:relative; cursor:pointer; margin-bottom:34px; }
+  .card.left{ grid-column:1; }
+  .card.right{ grid-column:2; }
+  .card:nth-child(even){ margin-top:120px; margin-bottom:-60px; }
+  .card::before{ /* waypoint on the line */
+    content:""; position:absolute; top:26px; width:17px; height:17px; border-radius:50%; background:#F2C14B; border:4px solid #17150F; box-sizing:border-box;
+  }
+  .card.left::before{ right:-60.5px; }
+  .card.right::before{ left:-60.5px; }
+  .leg:has(.card:nth-child(2)){ padding-bottom:60px; }
+  .leg:not(:has(.card:nth-child(2))) .card{ margin-bottom:10px; }
+  .card .thumb{ box-shadow:0 14px 34px -12px rgba(0,0,0,0.6); }
+  .card:hover .thumb, .card:focus-visible .thumb{ outline:3px solid #F2C14B; outline-offset:4px; }
+  @media(max-width:700px){
+    .stop-in{ padding-left:34px; }
+    .stop-in::before{ left:7px; }
+    .board{ margin:14px 0 24px; text-align:left; padding:10px 18px 11px; }
+    .board h2{ font-size:22px; }
+    .leg{ display:block; padding-bottom:0 !important; }
+    .card, .card:nth-child(even){ margin:0 0 28px; }
+    .card:nth-child(n)::before{ left:-34px; right:auto; top:16px; }
+  }
+
+  body.mode-simple .ridges, body.mode-simple .stop-in::before, body.mode-simple .card::before{ display:none; }
+  body.mode-simple header{ padding-bottom:30px; }
+  body.mode-simple .trailbar{ padding-top:20px; }
+  body.mode-simple .stop{ background:#1C2B28; }
+  body.mode-simple .stop-in{ padding-left:0; }
+  body.mode-simple .board{ background:none; color:var(--chalk); border:0; padding:0; margin:14px 0 16px; text-align:left; }
+  body.mode-simple .leg{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap:22px 18px; align-items:start; padding:0 !important; }
+  body.mode-simple .card:nth-child(n){ grid-column:auto; margin:0; }
+
+  .thumb{
+    width:100%; min-height:80px;
+    background:var(--concrete-2);
+    position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    -webkit-user-select:none; user-select:none;
+    -webkit-user-drag:none;
+  }
+  .thumb.has-photo{
+    display:block;
+  }
+  .thumb.has-photo.crop{ aspect-ratio:1/1; }
+  .thumb.has-photo img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
+    pointer-events:none; -webkit-user-drag:none;
+  }
+  .thumb .glyph{font-size:38px; opacity:0.85;}
+  .thumb::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(160deg, rgba(255,255,255,0.03), transparent 40%);
+  }
+  .wm-mark{
+    position:absolute; z-index:3; pointer-events:none;
+    bottom:10px; right:10px;
+    width:30px; height:30px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(16,22,15,0.5); backdrop-filter:blur(2px);
+    border:1px solid rgba(240,235,221,0.25);
+    font-family:'Fraunces', serif; font-size:11px; letter-spacing:0.06em;
+    color:rgba(240,235,221,0.8);
+  }
+  .video-badge{
+    position:absolute; top:8px; right:8px;
+    background:rgba(0,0,0,0.55); color:var(--chalk);
+    font-size:9px; letter-spacing:0.08em; padding:3px 7px; border-radius:3px;
+    border:1px solid rgba(240,235,221,0.2);
+  }
+
+  .meta{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .meta .title{ flex:1 0 100%; font-size:20px; line-height:1.2; }
+  .meta{ padding:8px 0 0; font-size:16px; color:#F5EFDF; }
+  .meta .cat{ opacity:0.86; }
+  .meta .title{ font-family:'Fraunces', serif; font-weight:600; }
+  .tag{ font-size:14px; padding:3px 10px; border-radius:3px; background:rgba(242,193,75,0.14); color:#F0DDAE; }
+
+  /* description drawer */
+  .scrim{
+    position:fixed; inset:0; background:rgba(6,10,5,0.75);
+    opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:100;
+    backdrop-filter: blur(2px);
+  }
+  .scrim.open{opacity:1; pointer-events:auto;}
+  .drawer{
+    position:fixed; left:0; right:0; bottom:0; z-index:101;
+    background:var(--concrete);
+    border-top:1px solid var(--line);
+    border-radius:14px 14px 0 0;
+    padding:22px 20px 28px;
+    transform:translateY(100%);
+    transition:transform .32s cubic-bezier(.2,.8,.2,1);
+    max-height:78vh; overflow-y:auto;
+    box-shadow:0 -20px 50px rgba(0,0,0,0.5);
+  }
+  .drawer.open{transform:translateY(0);}
+  .drawer-handle{
+    width:36px; height:4px; background:var(--line); border-radius:4px; margin:0 auto 16px;
+  }
+  .drawer .thumb{margin-bottom:16px;}
+  /* the opened photo always fits on screen, whatever its shape */
+  .drawer .thumb.has-photo{ width:min(100%, calc(56vh * (var(--ar, 1)))); margin:0 auto 16px; }
+  @media(min-width:860px){
+    .drawer{ max-width:820px; margin:0 auto; border-radius:14px 14px 0 0; }
+  }
+  .card:focus-visible, .chip:focus-visible, .drawer-close:focus-visible{ outline:2px solid currentColor; outline-offset:4px; }
+  .drawer-close{
+    position:absolute; top:16px; right:16px;
+    background:none; border:1px solid var(--line); color:var(--chalk-dim);
+    width:30px; height:30px; border-radius:100px; font-size:14px; cursor:pointer;
+  }
+  .d-loc{font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--chalk-dim); display:flex; justify-content:space-between; align-items:center;}
+  .d-loc .date{color:rgba(240,235,221,0.35); font-style:normal; letter-spacing:0.05em;}
+  .d-title{font-family:'Fraunces',serif; font-weight:600; font-size:26px; text-transform:none; margin:6px 0 2px; line-height:1.1;}
+  .d-notes{font-size:13.5px; line-height:1.65; color:var(--chalk); white-space:pre-line;}
+  .d-notes:empty{display:none;}
+  .d-tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:16px;}
+
+  footer{
+    background:#1C1512; text-align:center; padding:34px 16px 60px; color:var(--chalk); font-size:16px;
+  }
+  footer a{color:var(--acid); text-decoration:none;}
+
+  .empty{
+    text-align:center; padding:60px 20px; color:var(--chalk-dim); font-size:12px;
+  }
+  .tags, .d-tags{ gap:8px; }
+  .d-loc, .d-loc .date{ font-size:15px; letter-spacing:0; text-transform:none; color:var(--chalk); }
+  .d-notes{ font-size:17px; }
+  .d-tags .tag{ text-transform:none; }
+  @media(prefers-reduced-motion:reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="header-top">
+    <button class="mode-icon-btn is-fun" id="modeIconBtn" title="Toggle fun / simple mode" aria-label="Toggle fun or simple layout">✦</button>
+    <span class="header-mark">VA</span>
+  </div>
+  <div class="header-inner">
+    <div class="title-block">
+      <div class="eyebrow"><a href="../">← wander ~ field notes</a> / kanatal</div>
+      <h1>Kanatal</h1>
+    </div>
+    <div class="sub">A day climbing into the Garhwal Himalaya — ridgeline viewpoints, a terraced valley village, smoke haze from a hillside fire, and an evening (into the next dawn) at a homestay above the tree line. Tap in to browse.</div>
+  </div>
+
+  <svg class="ridges" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#8FA39A" d="M0 150L90 112L170 138L262 74L330 108L420 60L520 118L610 92L720 34L806 88L880 66L985 120L1080 80L1180 128L1290 84L1370 116L1440 92V320H0Z"/>
+    <path fill="#57756C" d="M0 214L120 170L210 200L318 142L402 186L500 158L610 210L716 150L830 204L930 172L1040 216L1150 160L1262 206L1350 178L1440 204V320H0Z"/>
+    <path fill="#26403D" d="M0 262L60 244L150 270L262 226L330 252L452 214L560 264L690 236L800 276L905 232L1012 262L1130 218L1236 262L1330 240L1440 268V320H0Z"/>
+  </svg>
+</header>
+<div class="trailbar">
+  <div class="filters" id="filters"></div>
+  <div class="count" id="count"></div>
+</div>
+
+<main>
+  <div id="wall"></div>
+  <div class="empty" id="empty" style="display:none;">Nothing matches that combo yet. Clear a filter.</div>
+</main>
+
+<footer>
+  Kanatal, Uttarakhand
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Photo details">
+  <div class="drawer-handle"></div>
+  <button class="drawer-close" id="drawerClose" aria-label="Close">✕</button>
+  <div class="thumb" id="dThumb"><span class="glyph" id="dGlyph"></span></div>
+  <div class="d-loc" id="dLoc"></div>
+  <div class="d-title" id="dTitle"></div>
+  <div class="d-notes" id="dNotes"></div>
+  <div class="d-tags" id="dTags"></div>
+</div>
+
+<script>
+/* ============================================================
+   DATA — one object per photo/video.
+
+   img       — file path in img/
+   type      — "photo" | "video"
+   category  — one of the CATEGORIES below
+   location  — plain text
+   notes     — YOUR words only. Leave "" and nothing shows
+               until you write something. Claude never edits this.
+   altText   — optional, Claude's description of the piece. Used as
+               the image's accessible name (aria-label) for screen
+               readers — never shown as visible copy on the page.
+   tags      — short labels, freely organised
+   ratio     — "width/height" of the actual image file, used so the
+               photo displays at its true proportions.
+   order     — controls display sequence, lowest first.
+   colorFrame— optional "r,g,b" string for a colour-sampled frame accent.
+   date      — optional ISO date/time string, pulled from EXIF.
+   ============================================================ */
+const CATEGORIES = [
+  {id:'ridgeline',  label:'Ridgeline'},
+  {id:'village',    label:'Village'},
+  {id:'sky',        label:'Sky'},
+  {id:'homestay',   label:'Homestay'},
+];
+
+const GLYPHS = {'ridgeline':'🏔️','village':'🏘️','sky':'🌅','homestay':'🐐'};
+
+const MONOGRAM_TEXT = 'VA';
+
+const DATA = [
+  {id:1, img:'img/02-nihal-danda-ridge.jpg', type:'photo', category:'ridgeline', title:'', location:'Nihal Danda, Uttarakhand, India', notes:"", altText:"View from a rocky ridge at Nihal Danda, looking out over hazy layered mountain ranges and a valley below under a clear blue sky.", tags:['ridge','panorama','haze'], ratio:'960/1280', date:'2019-01-16T12:48:37', order:1},
+  {id:2, img:'img/01-hillside-village-trail-marker.jpg', type:'photo', category:'village', title:'', location:'Nihal Danda, Uttarakhand, India', notes:"", altText:"A red-and-yellow painted trail marker post on a rocky hillside, with a small cluster of village houses and terraced fields visible on the forested slope beyond.", tags:['trail marker','village','hillside'], ratio:'960/1280', date:'2019-01-16T12:56:20', order:2},
+  {id:3, img:'img/06-dhanaulti-valley-village.jpg', type:'photo', category:'village', title:'', location:'Pujar Gaon, Dhanaulti, Uttarakhand, India', notes:"", altText:"A village of white and colourfully-roofed houses scattered across a terraced valley floor, framed by steep forested mountains on both sides.", tags:['village','valley','terraces'], ratio:'1280/960', date:'2019-01-16T13:43:07', order:3},
+  {id:4, img:'img/07-terraced-hillside-green-roof.jpg', type:'photo', category:'village', title:'', location:'Dhanaulti, Uttarakhand, India', notes:"", altText:"A small building with a bright green corrugated roof on a stepped, terraced hillside, with a row of mountains rising in the background.", tags:['terraces','green roof','hillside'], ratio:'1280/960', date:'2019-01-16T13:45:36', order:4},
+  {id:5, img:'img/03-saklana-pine-trail.jpg', type:'photo', category:'ridgeline', title:'', location:'Saklana Range, Uttarakhand, India', notes:"", altText:"A cluster of tall pine trees on a grassy hillside overlooking a forested valley, under a partly clouded sky.", tags:['pine forest','viewpoint'], ratio:'960/1280', date:'2019-01-16T13:51:35', order:5},
+  {id:6, img:'img/08-wooden-window-detail.jpg', type:'photo', category:'village', title:'', location:'Dhanaulti, Uttarakhand, India', notes:"", altText:"Close-up of an old, weathered wooden window with vertical iron bars, set into a whitewashed stone wall stained with age.", tags:['architecture','detail','rustic'], ratio:'960/1280', date:'2019-01-16T13:54:04', order:6},
+  {id:7, img:'img/09-school-sign.jpg', type:'photo', category:'village', title:'', location:'Dhanaulti, Uttarakhand, India', notes:"", altText:"A hand-painted sign reading \"You know your child is in the right school when she names the dog Comet because he is fast and has a tail,\" propped against a dark wooden wall.", tags:['sign','roadside','humour'], ratio:'960/1280', date:'2019-01-16T13:59:08', order:7},
+  {id:8, img:'img/04-roadside-mountain-stop.jpg', type:'photo', category:'ridgeline', title:'', location:'Chamba, Uttarakhand, India', notes:"", altText:"A lone tree silhouetted on a dirt roadside pull-off, with a car's wing mirror visible at the frame's edge and layered mountains stretching into haze beyond.", tags:['roadside','viewpoint'], ratio:'960/1280', date:'2019-01-16T14:32:22', order:8},
+  {id:9, img:'img/05-chamba-mountain-range.jpg', type:'photo', category:'ridgeline', title:'', location:'Chamba, Uttarakhand, India', notes:"", altText:"A wide view of a forested mountain range under a partly cloudy sky, seen from a roadside stop near Chamba.", tags:['mountain range','viewpoint'], ratio:'960/1280', date:'2019-01-16T14:32:26', order:9},
+  {id:10, img:'img/11-club-mahindra-sunset.jpg', type:'photo', category:'sky', title:'', location:'Club Mahindra Kanatal, Uttarakhand, India', notes:"", altText:"Deodar trees silhouetted against a smoky, glowing orange-pink sky, beside a wooden balcony and chalet-style building.", tags:['haze','silhouette','deodar'], ratio:'960/1280', date:'2019-01-16T15:09:28', order:10, colorFrame:'140,90,52'},
+  {id:11, img:'img/10-wildfire-smoke-plume.jpg', type:'photo', category:'sky', title:'', location:'Club Mahindra Kanatal, Uttarakhand, India', notes:"", altText:"A thick plume of white smoke rising from a hillside fire in a forested valley, backlit by a hazy afternoon sun.", tags:['wildfire','smoke','haze'], ratio:'960/1280', date:'2019-01-16T15:09:32', order:11, colorFrame:'234,184,121'},
+  {id:12, img:'img/12-resort-hillside-view.jpg', type:'photo', category:'homestay', title:'', location:'The Goat Village, Kanatal, Uttarakhand, India', notes:"", altText:"An old metal cart wheel in the foreground of a dry grassy hillside, with a lodge building and hazy mountain ridges visible beyond.", tags:['hillside','homestay'], ratio:'1280/960', date:'2019-01-16T16:45:23', order:12},
+  {id:13, img:'img/13-goat-village-dog.jpg', type:'photo', category:'homestay', title:'', location:'The Goat Village, Kanatal, Uttarakhand, India', notes:"", altText:"A tan and white dog on a leash, looking up and barking, standing on straw-covered ground against a stone wall.", tags:['dog','homestay'], ratio:'960/1280', date:'2019-01-16T17:00:03', order:13, colorFrame:'140,95,63'},
+  {id:14, img:'img/14-goat-village-cottages.jpg', type:'photo', category:'homestay', title:'', location:'The Goat Village, Kanatal, Uttarakhand, India', notes:"", altText:"Two stone-and-thatch cottages with sloped straw roofs perched on a straw-covered hillside terrace, forested ridges receding into haze behind them.", tags:['homestay','thatched roof','cottage'], ratio:'1280/960', date:'2019-01-16T17:00:23', order:14},
+  {id:15, img:'img/15-sunset-over-ridges.jpg', type:'photo', category:'sky', title:'', location:'The Goat Village, Kanatal, Uttarakhand, India', notes:"", altText:"A pink and orange sunset glowing over layered mountain ridges, with the straw roof of a thatched cottage visible in the foreground.", tags:['sunset','ridgeline'], ratio:'960/1280', date:'2019-01-16T17:37:23', order:15, colorFrame:'140,95,57'},
+  {id:16, img:'img/18-full-moon-clouds.jpg', type:'photo', category:'sky', title:'', location:'The Goat Village, Kanatal, Uttarakhand, India', notes:"", altText:"A bright full moon breaking through thick clouds at night, with the twinkling lights of a distant village visible low in the frame.", tags:['moon','night'], ratio:'960/1280', date:'2019-01-16T22:40:16', order:16},
+  {id:17, img:'img/19-night-cottage-village-lights.jpg', type:'photo', category:'homestay', title:'', location:'The Goat Village, Kanatal, Uttarakhand, India', notes:"", altText:"A thatched cottage roof at night, lit from one side, with the scattered lights of a distant village glowing across a dark valley beyond.", tags:['night','homestay','village lights'], ratio:'960/1280', date:'2019-01-16T22:41:00', order:17, colorFrame:'140,110,52'},
+  {id:18, img:'img/16-greenhouse-dusk-ridges.jpg', type:'photo', category:'ridgeline', title:'', location:'The Goat Village, Kanatal, Uttarakhand, India', notes:"", altText:"A small greenhouse structure on a hillside terrace at dawn, with layered blue-grey mountain ridges fading into haze beyond.", tags:['dawn','ridgeline'], ratio:'1280/960', date:'2019-01-17T07:07:33', order:18},
+  {id:19, img:'img/17-golden-hour-ridge.jpg', type:'photo', category:'ridgeline', title:'', location:'The Goat Village, Kanatal, Uttarakhand, India', notes:"", altText:"Warm golden morning light raking across a forested ridge, with hazy mountains receding toward the horizon.", tags:['dawn','golden hour','ridgeline'], ratio:'1280/960', date:'2019-01-17T07:23:49', order:19, colorFrame:'168,99,72'},
+];
+
+/* ============================================================
+   Rendering
+   ============================================================ */
+let activeCat = 'all';
+
+function formatDate(iso){
+  if(!iso) return '';
+  const d = new Date(iso);
+  if(isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+}
+
+function renderFilters(){
+  const wrap = document.getElementById('filters');
+  const chips = [{id:'all', label:'All'}, ...CATEGORIES];
+  wrap.innerHTML = chips.map(c => `
+    <button class="chip ${activeCat===c.id?'active':''}" data-cat="${c.id}">${c.label}</button>
+  `).join('');
+  wrap.querySelectorAll('.chip').forEach(el=>{
+    el.onclick = () => { activeCat = el.dataset.cat; renderFilters(); renderWall(); };
+  });
+}
+
+function thumbHTML(item, opts){
+  opts = opts || {};
+  const g = GLYPHS[item.category] || '📍';
+  if(item.img){
+    const cropClass = opts.crop ? ' crop' : '';
+    const label = (item.altText || item.title || item.category || 'photo').replace(/"/g,'&quot;');
+    const ratioStyle = item.ratio && !opts.crop ? ` style="--ar:${item.ratio};aspect-ratio:${item.ratio};${item.colorFrame ? `background:rgb(${item.colorFrame})` : ''}"` : '';
+    return `
+      <div class="thumb has-photo${cropClass}"${ratioStyle}>
+        <img src="${item.img}" alt="${label}" loading="${opts.eager ? 'eager' : 'lazy'}" decoding="async" draggable="false">
+        ${item.type==='video' ? '<div class="video-badge">▶ VIDEO</div>' : ''}
+        <span class="wm-mark">${MONOGRAM_TEXT}</span>
+      </div>
+    `;
+  }
+  return `
+    <div class="thumb">
+      ${item.type==='video' ? '<div class="video-badge">▶ VIDEO</div>' : ''}
+      <span class="glyph" style="font-size:${opts.size||38}px">${g}</span>
+    </div>
+  `;
+}
+
+function formatTime(iso){
+  const d = new Date(iso || '');
+  return isNaN(d.getTime()) ? '' : d.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'}).toLowerCase();
+}
+function formatDay(iso, withYear){
+  return new Date(iso).toLocaleDateString('en-GB', {day:'numeric', month:'long', ...(withYear ? {year:'numeric'} : {})});
+}
+function visibleItems(){
+  const items = DATA
+    .filter(d => activeCat==='all' || d.category===activeCat)
+    .sort((a,b) => (a.order ?? 0) - (b.order ?? 0));
+  document.getElementById('count').innerHTML = `<b>${items.length}</b> photo${items.length===1?'':'s'}`;
+  document.getElementById('empty').style.display = items.length ? 'none' : 'block';
+  return items;
+}
+/* The walk in order: a signboard at every change of place, and the sky
+   behind it following the clock from midday, through the night, to dawn. */
+const SKY = [[7,'#4A3A4C'],[7.4,'#7A4A34'],[8,'#5A5A50'],[12.7,'#26403D'],[14,'#33504C'],[15.1,'#544C3A'],[16.7,'#5C4637'],[17.6,'#6E3627'],[18.6,'#2B2136'],[22.6,'#090D18'],[24,'#090D18']];
+function skyAt(iso){
+  const d = new Date(iso), h = d.getHours() + d.getMinutes()/60;
+  return SKY.reduce((best,s) => Math.abs(s[0]-h) < Math.abs(best[0]-h) ? s : best)[1];
+}
+function renderWall(){
+  const items = visibleItems(), stops = [];
+  items.forEach(item => {
+    const name = item.location.replace(/, Uttarakhand.*$/, ''), day = (item.date || '').slice(0,10);
+    const night = new Date(item.date).getHours() >= 20;
+    const last = stops[stops.length-1];
+    if(!last || last.name !== name || last.day !== day || last.night !== night) stops.push({name, day, night, items:[], newDay:!last || last.day !== day});
+    stops[stops.length-1].items.push(item);
+  });
+  let side = 0;
+  const wall = document.getElementById('wall');
+  wall.innerHTML = stops.map((s,i) => {
+    const next = stops[i+1];
+    return `
+    <section class="stop" style="--sky:${skyAt(s.items[0].date)};--sky-next:${skyAt((next ? next.items[0] : s.items[s.items.length-1]).date)}">
+      <div class="stop-in">
+        <div class="board"><h2>${s.name}</h2>${s.newDay ? `<p>${formatDay(s.day, true)}</p>` : ''}</div>
+        <div class="leg">${s.items.map(item => cardHTML(item, side++ % 2 ? 'right' : 'left')).join('')}</div>
+      </div>
+    </section>`;
+  }).join('');
+  wireCards(wall);
+}
+function cardHTML(item, side){
+  return `
+    <div class="card ${side}" data-id="${item.id}" role="button" tabindex="0">
+      ${thumbHTML(item)}
+      <div class="meta">
+        ${item.title ? `<div class="title">${item.title}</div>` : ''}
+        <span>${formatTime(item.date)}</span>
+        <span class="cat">${CATEGORIES.find(c=>c.id===item.category).label}</span>
+      </div>
+    </div>`;
+}
+function wireCards(root){
+  root.querySelectorAll('.card').forEach(el=>{
+    el.onclick = () => openDrawer(parseInt(el.dataset.id));
+  });
+}
+
+/* ============================================================
+   Colour-sampled frames — refines each flagged card's frame colour by
+   re-reading the actual photo pixels in the browser (never uploads
+   anywhere). The DATA colorFrame value is already a real colour picked
+   from the image, so this only improves on it when it can.
+   ============================================================ */
+
+
+function openDrawer(id){
+  const item = DATA.find(d=>d.id===id);
+  if(!item) return;
+  document.getElementById('dThumb').innerHTML = thumbHTML(item, {size:46, eager:true});
+  document.getElementById('dLoc').innerHTML = `<span>📍 ${item.location}</span>${item.date ? `<span class="date">${formatDate(item.date)}</span>` : ''}`;
+  document.getElementById('dTitle').textContent = item.title || '';
+  document.getElementById('dTitle').style.display = item.title ? 'block' : 'none';
+
+  const notesEl = document.getElementById('dNotes');
+  if(item.notes && item.notes.trim()){
+    notesEl.textContent = item.notes;
+    
+  } else {
+    notesEl.textContent = '';
+  }
+
+
+  document.getElementById('dTags').innerHTML = [
+    `<span class="tag">${CATEGORIES.find(c=>c.id===item.category).label}</span>`,
+    ...item.tags.map(t=>`<span class="tag">${t}</span>`)
+  ].join('');
+
+  document.getElementById('scrim').classList.add('open');
+  document.getElementById('drawer').classList.add('open');
+  drawerFocus(true);
+}
+
+function closeDrawer(){
+  document.getElementById('scrim').classList.remove('open');
+  document.getElementById('drawer').classList.remove('open');
+  drawerFocus(false);
+}
+
+document.getElementById('scrim').onclick = closeDrawer;
+document.getElementById('drawerClose').onclick = closeDrawer;
+
+/* Keyboard: Enter/Space opens a card, Escape closes, focus goes back where it was. */
+let drawerReturn = null;
+function drawerFocus(open){
+  const d = document.getElementById('drawer');
+  if(open){
+    if(d.inert) drawerReturn = document.activeElement;
+    d.inert = false;
+    d.scrollTop = 0;
+    document.getElementById('drawerClose').focus({preventScroll:true});
+  } else {
+    d.inert = true;
+    if(drawerReturn && drawerReturn.isConnected) drawerReturn.focus({preventScroll:true});
+    drawerReturn = null;
+  }
+}
+document.getElementById('drawer').inert = true;
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape' && !document.getElementById('drawer').inert) closeDrawer();
+  if((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')){ e.preventDefault(); e.target.click(); }
+});
+
+
+/* ============================================================
+   Fun / Simple mode — single icon button, cycles between the two.
+   ============================================================ */
+const MODE_ICONS = {fun:'✦', simple:'▦'};
+function setMode(mode){
+  document.body.classList.toggle('mode-simple', mode === 'simple');
+  const btn = document.getElementById('modeIconBtn');
+  btn.textContent = MODE_ICONS[mode];
+  btn.classList.toggle('is-fun', mode === 'fun');
+  btn.title = mode === 'fun' ? 'Fun layout — tap for simple' : 'Simple layout — tap for fun';
+  try{ localStorage.setItem('wanderMode', mode); }catch(e){}
+}
+document.getElementById('modeIconBtn').onclick = () => {
+  const next = document.body.classList.contains('mode-simple') ? 'fun' : 'simple';
+  setMode(next);
+};
+let savedMode = 'fun';
+try{ savedMode = localStorage.getItem('wanderMode') || 'fun'; }catch(e){}
+setMode(savedMode);
+
+renderFilters();
+renderWall();
+
+document.addEventListener('contextmenu', (e) => { if(e.target.closest('.thumb')) e.preventDefault(); });
+document.addEventListener('dragstart', (e) => { if(e.target.closest('.thumb')) e.preventDefault(); });
+
+</script>
+
+</body>
+</html>

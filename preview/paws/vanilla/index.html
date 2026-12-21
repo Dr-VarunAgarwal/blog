@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanilluuu. — lucidité</title>
+<meta name="description" content="Vanilla, a golden retriever — photos by Varun Agarwal.">
+<meta name="theme-color" content="#fdf1e0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="lucidité">
+<meta property="og:url" content="https://blog.varunagarwal.com/preview/paws/vanilla/">
+<meta property="og:title" content="Vanilluuu. — lucidité">
+<meta property="og:description" content="Vanilla, a golden retriever — photos by Varun Agarwal.">
+<meta property="og:image" content="https://blog.varunagarwal.com/preview/paws/vanilla/img/10-recent-closeup.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vanilluuu. — lucidité">
+<meta name="twitter:description" content="Vanilla, a golden retriever — photos by Varun Agarwal.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../../favicon-512.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+
+<!--
+  PAWS PAGE — lives at blog.varunagarwal.com/paws/vanilla/, a sibling
+  of /paws/cookie/ and /paws/scrappy/ (and /paws/dexter/ once built)
+  under the /paws/ family hub. Not its own subdomain/repo — corrected
+  2026-09-09, see ../../DECISIONS.md. Plain HTML/CSS/JS, no build
+  step, same DIY convention as the rest of the family (see
+  wander/SETUP.md, books/index.html). Favicons are ../../ references
+  to the blog's own set rather than a duplicated copy.
+
+  TO ADD A PHOTO:
+  Drop the image into img/, then scroll to the DATA array below, copy
+  an existing entry, paste it as a new line, give it the next id, and
+  fill in img / caption / date. Save, commit. No redeploy step needed.
+
+  Photos pulled from a shared Google Photos album ("Vanilla") and
+  selected/downloaded by Claude in this session — a curated subset,
+  not the whole album. Captions are short and factual (AI-drafted
+  placeholders); Varun should feel free to rewrite them in his own
+  voice.
+
+  THEME — Baloo 2 + Quicksand on a paw-print-watermarked cream, own
+  thing entirely from the main blog hub's Fraunces/Space Mono paper
+  look (2026-09-25, see ../index.html's own comment for the full
+  reasoning). The header's sibling-link icons bounce and reveal that
+  pet's name on hover (`.corner-pet` / `.corner-pet-name`) — colored
+  to that pet's own accent, so all 4 accent vars are declared here
+  even though this page only uses --clay itself.
+
+  MORE FUN (2026-09-25, second pass) — corner icons idle-bob even
+  without hovering; click the h1 or any photo for a little paw-print
+  confetti burst (`pawBurst()`, same helper as every other page —
+  keep them in sync if it's ever tuned); the photo count ticks up
+  from 0 instead of just appearing.
+
+  THIRD PASS (2026-09-25) — accent colours swapped for more saturated
+  versions at roughly the same lightness (see ../index.html for the
+  full reasoning). Clicking a photo now opens a lightbox instead of
+  just bursting confetti (burst still fires too) — ‹›/arrow
+  keys/swipe move between photos, `?p=N` on the URL opens straight to
+  one (index N, 1-based) on load, which is how the hub's "Surprise
+  me" deep-links to a single photo now instead of just a random pet's
+  page. Corner icons also flash their bounce/name-reveal on `:active`
+  (a touch tap fires `:active` before the link navigates, so mobile
+  gets a brief preview it wouldn't get from `:hover` alone). Added a
+  desktop-only cursor trail (see ../index.html) and a `buzz()` haptic
+  helper — light `navigator.vibrate()` pulses on photo taps and
+  lightbox navigation, a no-op on anything that doesn't support it.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #fdf1e0;
+    --bg-soft: #f7e2bf;
+    --surface: #fffaf1;
+    --ink: #2b2013;
+    --ink-soft: rgba(43,32,19,0.6);
+    --line: rgba(43,32,19,0.16);
+    --gold: #e8a93a;
+    --clay: #d2551a;
+    --clay-deep: #9c4415;
+    --caramel: #b8790e;
+    --denim: #1d6f72;
+    --rust: #c23018;
+    --max: 1080px;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin: 0;
+    background-color: var(--bg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%232b2013' opacity='0.05'%3E%3Cellipse cx='32' cy='42' rx='10' ry='7.5'/%3E%3Cellipse cx='20' cy='26' rx='4.4' ry='5.6'/%3E%3Cellipse cx='31' cy='21' rx='4.6' ry='6'/%3E%3Cellipse cx='42' cy='26' rx='4.4' ry='5.6'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 64px 64px;
+    color: var(--ink);
+    font-family: "Quicksand", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: inherit; }
+
+  .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+
+  header.site-header{
+    padding: 1.1rem 1.5rem 0.9rem;
+    border-bottom: 2px dashed var(--line);
+  }
+  header.site-header .wrap{ display: flex; justify-content: space-between; align-items: baseline; }
+  .back-link{
+    font-family: "Baloo 2", sans-serif; font-weight: 600;
+    font-size: 1.15rem; letter-spacing: -0.01em;
+    text-decoration: none; color: inherit;
+    display: inline-block; transition: transform .2s ease;
+  }
+  a.back-link:hover{ transform: translateX(-3px); }
+  .back-link .arrow{ color: var(--ink-soft); margin-right: 0.35rem; }
+  .sibling-links{ display: flex; gap: 0.9rem; }
+
+  /* bouncy corner icons — hover to bounce the glyph and reveal the
+     pet's name in a little pill below it. --pet-color set per link. */
+  .corner-pet{
+    position: relative; display: flex; flex-direction: column; align-items: center;
+    text-decoration: none; padding: 2px;
+  }
+  .corner-pet-icon{
+    font-size: 1.5rem; line-height: 1; display: inline-block;
+    transition: transform .15s ease;
+    animation: pet-idle-bob 2.6s ease-in-out infinite;
+  }
+  .corner-pet:nth-child(2) .corner-pet-icon{ animation-delay: .3s; }
+  .corner-pet:nth-child(3) .corner-pet-icon{ animation-delay: .6s; }
+  @keyframes pet-idle-bob{
+    0%,100%{ transform: translateY(0) rotate(0); }
+    50%{ transform: translateY(-3px) rotate(4deg); }
+  }
+  .corner-pet:hover .corner-pet-icon, .corner-pet:active .corner-pet-icon{ animation: pet-bounce .55s ease; }
+  @keyframes pet-bounce{
+    0%{ transform: translateY(0) scale(1) rotate(0); }
+    30%{ transform: translateY(-9px) scale(1.15) rotate(-8deg); }
+    55%{ transform: translateY(0) scale(0.94) rotate(6deg); }
+    75%{ transform: translateY(-3px) scale(1.04) rotate(-2deg); }
+    100%{ transform: translateY(0) scale(1) rotate(0); }
+  }
+  .corner-pet-name{
+    position: absolute; top: 100%; left: 50%; margin-top: 6px;
+    transform: translateX(-50%) translateY(-4px);
+    font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 0.68rem;
+    white-space: nowrap; color: var(--pet-color, var(--ink));
+    background: var(--surface); padding: 3px 10px; border-radius: 999px;
+    border: 1.5px solid var(--pet-color, var(--ink));
+    opacity: 0; pointer-events: none; z-index: 5;
+    transition: opacity .16s ease, transform .16s ease;
+  }
+  .corner-pet:hover .corner-pet-name, .corner-pet:active .corner-pet-name{
+    opacity: 1; transform: translateX(-50%) translateY(0);
+  }
+  @media(min-width:640px){
+    header.site-header{ padding: 2.5rem 1.5rem 1.5rem; }
+  }
+
+  main{ padding: 1.75rem 0 3rem; }
+  @media(min-width:640px){ main{ padding: 3.5rem 0 5rem; } }
+
+  .hero{ max-width: 62ch; margin: 0 0 2.5rem; }
+  h1.title{
+    font-family: "Baloo 2", sans-serif; font-weight: 800;
+    font-size: clamp(2.8rem, 9vw, 4.5rem); line-height: 1;
+    margin: 0 0 0.6rem; color: var(--clay-deep);
+    display: inline-block; cursor: pointer; user-select: none;
+    transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  h1.title:hover{ transform: rotate(-2deg) scale(1.03); }
+  h1.title:active{ transform: rotate(-2deg) scale(0.96); }
+  .hero p{
+    font-size: 1rem; font-weight: 600; line-height: 1.7;
+    color: var(--ink-soft); margin: 0 0 0.4rem;
+  }
+  .hero .meta{
+    font-family: "Baloo 2", sans-serif; font-weight: 600;
+    font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--clay);
+  }
+
+  .grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media(min-width:480px){
+    .grid{ grid-template-columns: 1fr 1fr 1fr; gap: 1.2rem; }
+  }
+  @media(min-width:640px){
+    .grid{ grid-template-columns: repeat(4, 1fr); gap: 1.35rem 1.2rem; }
+  }
+  @media(min-width:960px){
+    .grid{ grid-template-columns: repeat(5, 1fr); }
+  }
+
+  figure.photo{
+    margin: 0; break-inside: avoid;
+  }
+  figure.photo .frame{
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--bg-soft);
+    border: 3px solid var(--ink);
+    box-shadow: 3px 3px 0 0 var(--ink);
+    cursor: pointer;
+    transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s ease;
+  }
+  figure.photo:hover .frame{
+    transform: translateY(-3px) rotate(-1deg);
+    box-shadow: 5px 6px 0 0 var(--ink);
+  }
+  figure.photo .frame:active{
+    transform: translateY(0) scale(0.97) rotate(0deg) !important;
+    box-shadow: 1px 1px 0 0 var(--ink) !important;
+  }
+  figure.photo img{
+    display: block; width: 100%; height: auto;
+  }
+  figcaption{
+    margin-top: 0.6rem;
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 0.75rem;
+  }
+  figcaption .cap{
+    font-family: "Baloo 2", sans-serif; font-weight: 600;
+    font-size: 0.95rem; color: var(--ink);
+  }
+  figcaption .date{
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--ink-soft); white-space: nowrap;
+  }
+
+  /* lightbox — click any photo to enlarge it; ‹ › / arrow keys / swipe
+     move between photos; ?p=N on the URL deep-links straight to one
+     (used by the hub's "Surprise me" button and shareable on its own) */
+  .lightbox{
+    position: fixed; inset: 0; z-index: 900;
+    background: rgba(43,32,19,0.9);
+    display: flex; align-items: center; justify-content: center;
+    padding: 3.5rem 1rem;
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s ease;
+  }
+  .lightbox.open{ opacity: 1; pointer-events: auto; }
+  .lb-content{
+    max-width: min(900px, 92vw); max-height: 100%;
+    display: flex; flex-direction: column; align-items: center;
+    transform: scale(0.92); transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .lightbox.open .lb-content{ transform: scale(1); }
+  .lb-content img{
+    max-width: 100%; max-height: 74vh; display: block;
+    border-radius: 16px; border: 4px solid var(--surface);
+    box-shadow: 0 14px 44px rgba(0,0,0,0.4);
+    touch-action: pan-y;
+  }
+  .lb-caption{ margin-top: 1rem; text-align: center; color: var(--surface); }
+  .lb-cap{ font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1.15rem; display: block; }
+  .lb-date{ font-size: 0.68rem; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.7; }
+  .lb-close, .lb-nav{
+    position: fixed; border: none; border-radius: 50%;
+    background: var(--surface); color: var(--ink); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 901; transition: transform .15s cubic-bezier(.34,1.56,.64,1);
+  }
+  .lb-close{
+    top: 1rem; right: 1rem; width: 42px; height: 42px;
+    font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1.05rem;
+  }
+  .lb-close:hover{ transform: rotate(90deg) scale(1.1); }
+  .lb-nav{
+    top: 50%; transform: translateY(-50%); width: 48px; height: 48px; font-size: 1.6rem;
+  }
+  .lb-nav:hover{ transform: translateY(-50%) scale(1.15); }
+  .lb-nav:active{ transform: translateY(-50%) scale(0.9); }
+  .lb-prev{ left: 0.75rem; }
+  .lb-next{ right: 0.75rem; }
+  @media(max-width:640px){
+    .lb-nav{ width: 40px; height: 40px; font-size: 1.3rem; }
+    .lb-close{ width: 36px; height: 36px; font-size: 0.95rem; }
+  }
+
+  footer{
+    max-width: var(--max); margin: 2rem auto 0; padding: 1.25rem 1.5rem 1.5rem;
+    color: var(--ink-soft); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em;
+    border-top: 2px dashed var(--line);
+    text-align: center;
+  }
+  @media(min-width:640px){
+    footer{ margin: 3rem auto 0; padding: 2rem 1.5rem 3.5rem; }
+  }
+  .footer-site{
+    color: var(--ink); text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .footer-site:hover{ border-bottom-color: var(--clay); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="back-link" href="../"><span class="arrow">←</span>paws</a>
+    <div class="sibling-links">
+      <a class="corner-pet" href="../cookie/" style="--pet-color:var(--caramel)"><span class="corner-pet-icon">🍪</span><span class="corner-pet-name">Cookie</span></a>
+      <a class="corner-pet" href="../scrappy/" style="--pet-color:var(--denim)"><span class="corner-pet-icon">🦮</span><span class="corner-pet-name">Scrappy</span></a>
+      <a class="corner-pet" href="../dexter/" style="--pet-color:var(--rust)"><span class="corner-pet-icon">🐾</span><span class="corner-pet-name">Dexter</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1 class="title" id="pageTitle">Vanilluuu.</h1>
+      <p>The best gift ever. Nothing tops this.</p>
+      <span class="meta" id="photo-count"></span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<footer>
+  <a class="footer-site" href="https://varunagarwal.com">varunagarwal.com</a>
+  <p style="margin:0.6rem 0 0;">lucidité, by Varun Agarwal</p>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">›</button>
+  <div class="lb-content">
+    <img id="lbImg" src="" alt="">
+    <div class="lb-caption">
+      <span class="lb-cap" id="lbCap"></span>
+      <span class="lb-date" id="lbDate"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = [
+  {id:2, img:'img/02-ride-home.jpg', caption:'The ride back', date:'Oct 2021'},
+  {id:11, img:'img/day-one.jpg', caption:'Day one', date:'Oct 2021'},
+  {id:12, img:'img/new-paws.jpg', caption:'New paws', date:'Oct 2021'},
+  {id:13, img:'img/morning-face.jpg', caption:'Morning face', date:'Oct 2021'},
+  {id:14, img:'img/sharing-dessert.jpg', caption:'Sharing dessert', date:'Oct 2021'},
+  {id:15, img:'img/paws-up.jpg', caption:'Paws up', date:'Oct 2021'},
+  {id:16, img:'img/fridge-raid.jpg', caption:'Fridge raid', date:'Oct 2021'},
+  {id:17, img:'img/movie-night.jpg', caption:'Movie night', date:'Nov 2021'},
+  {id:18, img:'img/dashboard-view.jpg', caption:'Dashboard view', date:'Nov 2021'},
+  {id:19, img:'img/curled-up-bed.jpg', caption:'Curled up', date:'Nov 2021'},
+  {id:3, img:'img/03-keeping-watch.jpg', caption:'Keeping watch', date:'Dec 2023'},
+  {id:4, img:'img/04-morning-walk.jpg', caption:'Morning walk', date:'Aug 2024'},
+  {id:5, img:'img/05-toy-excavation.jpg', caption:'Toy excavation', date:'Aug 2024'},
+  {id:6, img:'img/06-face-licking.jpg', caption:'Unrequested kisses', date:'Aug 2024'},
+  {id:7, img:'img/07-backseat.jpg', caption:'Backseat', date:'Aug 2025'},
+  {id:8, img:'img/08-floor-moment.jpg', caption:'Floor moment', date:'Aug 2025'},
+  {id:9, img:'img/09-waiting.jpg', caption:'Waiting by the door', date:'May 2025'},
+  {id:10, img:'img/10-recent-closeup.jpg', caption:'Still going strong', date:'Jan 2026'},
+];
+
+const grid = document.getElementById('grid');
+grid.innerHTML = DATA.map((p, i) => `
+  <figure class="photo" data-idx="${i}">
+    <div class="frame">
+      <img src="${p.img}" alt="${p.caption}" loading="lazy">
+    </div>
+    <figcaption>
+      <span class="cap">${p.caption}</span>
+      <span class="date">${p.date}</span>
+    </figcaption>
+  </figure>
+`).join('');
+
+/* count-up instead of just appearing — sets the real value first so a
+   backgrounded tab (rAF never ticks while hidden) still shows the
+   right count, then animates on top of it when rAF does fire */
+(function animateCount(el, target, suffix){
+  el.textContent = target + suffix;
+  const start = performance.now(), dur = 650;
+  function tick(now){
+    const p = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(eased * target) + suffix;
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})(document.getElementById('photo-count'), DATA.length, ' photos');
+
+/* click the title or any photo for a little paw-print confetti burst
+   — same helper copied onto every Paws page, keep in sync if tuned */
+function pawBurst(x, y){
+  for(let i=0; i<12; i++){
+    const el = document.createElement('span');
+    el.textContent = '🐾';
+    el.style.cssText = `position:fixed; left:${x}px; top:${y}px; font-size:${12+Math.random()*12}px; pointer-events:none; z-index:999; opacity:1; transition:transform .7s cubic-bezier(.2,.8,.2,1), opacity .7s ease;`;
+    document.body.appendChild(el);
+    const angle = Math.random()*Math.PI*2, dist = 50+Math.random()*70;
+    requestAnimationFrame(() => {
+      el.style.transform = `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist-30}px) rotate(${Math.random()*360}deg)`;
+      el.style.opacity = '0';
+    });
+    setTimeout(() => el.remove(), 750);
+  }
+}
+document.getElementById('pageTitle').addEventListener('click', (e) => pawBurst(e.clientX, e.clientY));
+
+/* lightbox — click a photo to enlarge it; ‹ › / arrow keys / swipe
+   move between photos; ?p=N deep-links straight to one (the hub's
+   "Surprise me" uses this, and it's shareable on its own) */
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbCap = document.getElementById('lbCap');
+const lbDate = document.getElementById('lbDate');
+let lbIndex = -1;
+
+function buzz(ms){ if (navigator.vibrate) navigator.vibrate(ms); }
+
+function openLightbox(idx){
+  lbIndex = (idx + DATA.length) % DATA.length;
+  const item = DATA[lbIndex];
+  lbImg.src = item.img;
+  lbImg.alt = item.caption;
+  lbCap.textContent = item.caption;
+  lbDate.textContent = item.date || '';
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const url = new URL(window.location);
+  url.searchParams.set('p', lbIndex + 1);
+  history.replaceState(null, '', url);
+}
+function closeLightbox(){
+  lb.classList.remove('open');
+  document.body.style.overflow = '';
+  const url = new URL(window.location);
+  url.searchParams.delete('p');
+  history.replaceState(null, '', url);
+}
+function navLightbox(delta){
+  buzz(8);
+  openLightbox(lbIndex + delta);
+}
+
+document.getElementById('lbClose').addEventListener('click', closeLightbox);
+document.getElementById('lbPrev').addEventListener('click', () => navLightbox(-1));
+document.getElementById('lbNext').addEventListener('click', () => navLightbox(1));
+lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+document.addEventListener('keydown', (e) => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') navLightbox(-1);
+  if (e.key === 'ArrowRight') navLightbox(1);
+});
+let lbTouchX = 0;
+lb.addEventListener('touchstart', (e) => { lbTouchX = e.touches[0].clientX; }, {passive:true});
+lb.addEventListener('touchend', (e) => {
+  const dx = e.changedTouches[0].clientX - lbTouchX;
+  if (Math.abs(dx) > 50) navLightbox(dx > 0 ? -1 : 1);
+}, {passive:true});
+
+grid.addEventListener('click', (e) => {
+  const fig = e.target.closest('.photo');
+  if (!fig) return;
+  pawBurst(e.clientX, e.clientY);
+  buzz(12);
+  openLightbox(parseInt(fig.dataset.idx, 10));
+});
+
+/* deep link: ?p=N opens straight to that photo on load */
+(function(){
+  const p = parseInt(new URLSearchParams(window.location.search).get('p'), 10);
+  if (!isNaN(p) && p >= 1 && p <= DATA.length) openLightbox(p - 1);
+})();
+
+/* desktop-only cursor trail of little paw prints — gated on a real
+   mouse so touch devices (no cursor to trail) don't get it. Same
+   snippet on every Paws page. */
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let lastPaw = 0;
+  document.addEventListener('mousemove', (e) => {
+    const now = Date.now();
+    if (now - lastPaw < 120) return;
+    lastPaw = now;
+    const paw = document.createElement('span');
+    paw.textContent = '🐾';
+    paw.style.cssText = `position:fixed; left:${e.clientX}px; top:${e.clientY}px; font-size:13px; pointer-events:none; z-index:9999; opacity:0.55; transform:translate(-50%,-50%) rotate(${Math.random()*50-25}deg); transition:opacity 1s ease, transform 1s ease;`;
+    document.body.appendChild(paw);
+    requestAnimationFrame(() => {
+      paw.style.opacity = '0';
+      paw.style.transform += ' scale(0.4) translateY(6px)';
+    });
+    setTimeout(() => paw.remove(), 1000);
+  });
+}
+</script>
+
+</body>
+</html>
