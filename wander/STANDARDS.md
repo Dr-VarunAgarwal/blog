@@ -136,6 +136,9 @@ through for variety.
   on every tile, as of 2026-09-24) — use `tile.openstreetmap.org` with
   OSM attribution (one layer; OSM tiles carry their own labels). skye/
   and glasgow-edinburgh/ switched over 2026-09-25.
+  **Photo size is a design choice:** the photos on these walk pages are
+  meant to be large, even taller than the screen. Don't shrink or pair
+  them to fit.
 - `kind:'postcards'` — an infinite drag-to-pan canvas of postcard/stamp
   tiles that hash-tile forever in every direction, like
   `urotrip2026/amsterdam-postcards/` ("eUrope"). For a trip still in
