@@ -56,7 +56,7 @@
   /* ---------- masthead ---------- */
   .masthead{ position:relative; height:64vh; min-height:420px; overflow:hidden; }
   .masthead img{
-    width:100%; height:100%; object-fit:cover; object-position:center 4%; display:block;
+    width:100%; height:100%; object-fit:cover; display:block;
   }
   .masthead::after{
     content:""; position:absolute; inset:0;
@@ -176,6 +176,7 @@
   }
 
   /* ---------- photo blocks — the photography is the point, so give it room ---------- */
+  /* large on purpose: photos here may be taller than the screen */
   .shot{ margin:0 0 1.1rem; }
   .shot .mount{
     position:relative; background:var(--paper);
@@ -204,18 +205,6 @@
   .shot--medium{ max-width:600px; margin-left:auto; margin-right:auto; }
   .scene::after{ content:""; display:table; clear:both; }
 
-  /* no photo is ever taller than the screen; portraits that follow one
-     another sit side by side (see pairPortraits) */
-  .shot--wide{ --fit:calc(86vh * (var(--ar, 1.5))); }
-  .shot--wide, .shot--wide.breakout{ max-width:min(1320px, var(--fit)); }
-  .shot--medium{ max-width:min(600px, calc(86vh * (var(--ar, 1.5)))); }
-  @media(min-width:700px){
-    .shot-pair{
-      display:flex; gap:1.1rem; clear:both; width:min(94vw, calc(172vh * 0.6)); max-width:1080px;
-      margin:0 0 1.1rem 50%; transform:translateX(-50%); align-items:flex-start;
-    }
-    .shot-pair .shot{ flex:1; width:auto; min-width:0; margin:0; transform:none; }
-  }
   .mount:focus-visible{ outline:2px solid currentColor; outline-offset:3px; }
 
   .detail{
@@ -523,26 +512,6 @@ function formatDate(iso){
   return d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
 }
 
-// Portraits placed one after another share a row on wider screens (two at a
-// time, order kept) instead of each taking a whole screen.
-function pairPortraits(){
-  const isPortrait = el => {
-    if(!el || !el.matches('.shot--wide[data-id]')) return false;
-    const d = DATA.find(x => x.id === +el.dataset.id);
-    if(!d || !d.ratio) return false;
-    const [w, h] = d.ratio.split('/').map(Number);
-    return w < h;
-  };
-  document.querySelectorAll('.shot--wide[data-id]').forEach(a => {
-    const b = a.nextElementSibling;
-    if(a.closest('.shot-pair') || !isPortrait(a) || !isPortrait(b)) return;
-    const row = document.createElement('div');
-    row.className = 'shot-pair';
-    a.before(row);
-    row.append(a, b);
-  });
-}
-
 function hydrateShots(){
   document.querySelectorAll('.shot[data-id]').forEach(el => {
     const item = DATA.find(d => d.id === parseInt(el.dataset.id, 10));
@@ -553,7 +522,7 @@ function hydrateShots(){
     img.loading = 'lazy'; img.decoding = 'async';
     img.src = item.img;
     img.alt = item.altText || item.title || item.location || '';
-    if(item.ratio){ mount.style.aspectRatio = item.ratio; el.style.setProperty('--ar', item.ratio); }
+    if(item.ratio) mount.style.aspectRatio = item.ratio;
     if(item.colorFrame){
       mount.style.setProperty('--frame-color', `rgb(${item.colorFrame})`);
       mount.dataset.colorFrame = '1';
@@ -585,7 +554,6 @@ function hydrateShots(){
     }
   });
 
-  pairPortraits();
 
   // masthead — the Scott Monument / Princes Street shot, else first photo
   const heroItem = DATA.find(d => d.id === 12) || DATA[0];
