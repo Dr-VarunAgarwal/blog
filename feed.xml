@@ -6,7 +6,14 @@
   <atom:link href="https://blog.varunagarwal.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>New things filed across Varun Agarwal's sites: photos, books, notes.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 22 Nov 2026 18:30:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 02:50:10 GMT</lastBuildDate>
+  <item>
+    <title>Notes: RC Mini Boats</title>
+    <link>https://rc-mini-boats.vdatabase.workers.dev/</link>
+    <guid isPermaLink="false">https://rc-mini-boats.vdatabase.workers.dev/#2027-01-02</guid>
+    <pubDate>Sat, 02 Jan 2027 02:50:10 GMT</pubDate>
+    <description>&lt;p&gt;Small remote-control boats, in 3D, in your browser. Nine boats and ten places to drive them, from Lake Como and Loch Ness to Dal Lake and the Kerala backwaters. Race, fish, run small deliveries, or send friends a link and share the water, up to six boats at a time.&lt;/p&gt;</description>
+  </item>
   <item>
     <title>Projects: Lab2Life</title>
     <link>https://blog.varunagarwal.com/projects/lab2life/</link>
@@ -209,13 +216,6 @@
     <guid isPermaLink="false">https://blog.varunagarwal.com/wander/concerts/#2026-08-08</guid>
     <pubDate>Sat, 08 Aug 2026 14:23:01 GMT</pubDate>
     <description>&lt;p&gt;&lt;img src=&quot;https://blog.varunagarwal.com/wander/concerts/img/green-day.jpg&quot; alt=&quot;&quot;&gt;&lt;/p&gt;&lt;p&gt;Every gig I've stood in a crowd for — artist by artist. — 16 shows&lt;/p&gt;</description>
-  </item>
-  <item>
-    <title>Wander: Khajuraho</title>
-    <link>https://blog.varunagarwal.com/wander/khajuraho/</link>
-    <guid isPermaLink="false">https://blog.varunagarwal.com/wander/khajuraho/#2026-08-08</guid>
-    <pubDate>Sat, 08 Aug 2026 14:07:32 GMT</pubDate>
-    <description>&lt;p&gt;&lt;img src=&quot;https://blog.varunagarwal.com/wander/khajuraho/img/11-dusk-two-temples-pink-sky.jpg&quot; alt=&quot;&quot;&gt;&lt;/p&gt;&lt;p&gt;Sandstone temple towers, carved friezes and dusk skies over two days in Madhya Pradesh. — 26 pieces · MP 🇮🇳&lt;/p&gt;</description>
   </item>
 </channel>
 </rss>
